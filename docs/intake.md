@@ -115,6 +115,15 @@ New photography, paid ads, filming or writing course lessons. Flag anything beyo
 
 The developer asked to start the build and reuse as much as possible from the WordPress site. The live site (read only, via its public REST API and pages) is the source for copy, photos, bio and credential statements, offers, testimonials, social links and brand colors/fonts. The extracted material lives in `content/wordpress/`. Whatever the site doesn't have stays `[NEEDED: ...]`. The design-approval gate before any styling is unchanged.
 
+### Answered from the WordPress site (see `content/wordpress/inventory.md`)
+
+- Challenge (on Square, no dates shown): General Admission $97, VIP $197 "includes live Q & A". **Confirm still current.**
+- Brand: teal `#236672`, plum-black `#221825`, blue-grey `#8BA6B1`, aqua `#7FD9E4`, off-white `#F5F3F1`; Playfair Display + Source Sans 3; logo is a PNG seal (no vector, no favicon).
+- Social: Facebook and Instagram links are `#` (dead); YouTube @anitaleeconsulting works; no LinkedIn.
+- Testimonials: 3 on /shop (book/brunch, 2 via Amazon), none with documented permission. None for clinician offers.
+- Credentials: none stated beyond "speaker, entrepreneur, and author" and "three decades in healthcare" (Square page).
+- No blog posts exist.
+
 ## Open questions (missing from the brief)
 
 Answers go here as they arrive. Work that doesn't depend on them proceeds with `[NEEDED: ...]` placeholders.
