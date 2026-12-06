@@ -111,6 +111,10 @@ New photography, paid ads, filming or writing course lessons. Flag anything beyo
 4. Remaining pages, member area, styled calculator/quiz, integrations, tracking, schema, redirects.
 5. QA, SEO and analytics review; access tests (signed out, member without course, member with course, refunded); direct URL/API attacks on paid content; fix and recheck; design log; launch checklist.
 
+## Decision 2026-12-06: build without waiting on answers
+
+The developer asked to start the build and reuse as much as possible from the WordPress site. The live site (read only, via its public REST API and pages) is the source for copy, photos, bio and credential statements, offers, testimonials, social links and brand colors/fonts. The extracted material lives in `content/wordpress/`. Whatever the site doesn't have stays `[NEEDED: ...]`. The design-approval gate before any styling is unchanged.
+
 ## Open questions (missing from the brief)
 
 Answers go here as they arrive. Work that doesn't depend on them proceeds with `[NEEDED: ...]` placeholders.
