@@ -88,7 +88,7 @@ Next.js App Router (16.2.4 in this repo; read `node_modules/next/dist/docs/` bef
 
 ## Known problems to fix
 
-No email capture; no testimonials; empty shop; dead social links; unclear offers; no blog; challenge signup sends people to Square; duplicate `/home` URL; missing alt text.
+No email capture; no testimonials; empty shop (correction from research: the shop lists 3 faith/grief products — a journal, a tumbler and her book "Grieving with Grace"; only the cart is empty); dead social links; unclear offers; no blog; challenge signup sends people to Square; duplicate `/home` URL; missing alt text.
 
 ## Out of scope
 
