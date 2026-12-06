@@ -1,0 +1,369 @@
+{
+  "docs": [
+    {
+      "kind": "page",
+      "slug": "privacy-2",
+      "url": "https://anitaleeconsulting.com/privacy-2/",
+      "file": "pages/privacy-2.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "privacy",
+      "url": "https://anitaleeconsulting.com/privacy/",
+      "file": "pages/privacy.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "terms",
+      "url": "https://anitaleeconsulting.com/terms/",
+      "file": "pages/terms.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "terms-2",
+      "url": "https://anitaleeconsulting.com/terms-2/",
+      "file": "pages/terms-2.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "my-account",
+      "url": "https://anitaleeconsulting.com/my-account/",
+      "file": "pages/my-account.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "checkout",
+      "url": "https://anitaleeconsulting.com/checkout/",
+      "file": "pages/checkout.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "cart",
+      "url": "https://anitaleeconsulting.com/cart/",
+      "file": "pages/cart.md",
+      "links": [
+        {
+          "href": "https://anitaleeconsulting.com/product/29-11-speaks-tumbler/",
+          "text": ""
+        },
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/pages?context=view&per_page=100&page=1&add-to-cart=65",
+          "text": "Add to cart"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/product/29-11-speaks-journal/",
+          "text": ""
+        },
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/pages?context=view&per_page=100&page=1&add-to-cart=63",
+          "text": "Add to cart"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/product/grieving-with-grace/",
+          "text": ""
+        },
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/pages?context=view&per_page=100&page=1&add-to-cart=61",
+          "text": "Add to cart"
+        }
+      ],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "shop",
+      "url": "https://anitaleeconsulting.com/shop/",
+      "file": "pages/shop.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "about",
+      "url": "https://anitaleeconsulting.com/about/",
+      "file": "pages/about.md",
+      "links": [
+        {
+          "href": "https://anitaleeconsulting.com/consulting",
+          "text": "Explore Consulting"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Book a Consultation"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/speaking",
+          "text": "Request Speaking Info"
+        }
+      ],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "home",
+      "url": "https://anitaleeconsulting.com/",
+      "file": "pages/home.md",
+      "links": [
+        {
+          "href": "https://anitaleeconsulting.com/consulting",
+          "text": "Explore Consulting"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/speaking",
+          "text": "Book Speaking"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/about",
+          "text": "Learn More"
+        },
+        {
+          "href": "https://square.link/u/hb2bCiyX",
+          "text": "Register Here"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/consulting",
+          "text": "View Consulting"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/speaking",
+          "text": "See Speaking"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Contact Anita"
+        }
+      ],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "speaking",
+      "url": "https://anitaleeconsulting.com/speaking/",
+      "file": "pages/speaking.md",
+      "links": [
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Book Anita Lee"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Contact Us"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        },
+        {
+          "href": "#popmake-181",
+          "text": "Book the Discovery Call"
+        }
+      ],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "consulting",
+      "url": "https://anitaleeconsulting.com/consulting/",
+      "file": "pages/consulting.md",
+      "links": [
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Start a Conversation"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Contact Us"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Contact Us"
+        },
+        {
+          "href": "https://anitaleeconsulting.com/contact",
+          "text": "Contact Us"
+        }
+      ],
+      "forms": []
+    },
+    {
+      "kind": "page",
+      "slug": "contact",
+      "url": "https://anitaleeconsulting.com/contact/",
+      "file": "pages/contact.md",
+      "links": [
+        {
+          "href": "mailto:info@anitaleeconsulting.com",
+          "text": "Email Anita Lee"
+        },
+        {
+          "href": "#",
+          "text": "Instagram"
+        },
+        {
+          "href": "#",
+          "text": "Facebook"
+        },
+        {
+          "href": "https://youtube.com/@anitaleeconsulting",
+          "text": "YouTube"
+        }
+      ],
+      "forms": [
+        "[FORM field-field_f5d84e76: fields = First Name* | Last Name* | Email* | Message*; submit = \"Submit\"]"
+      ]
+    },
+    {
+      "kind": "product",
+      "slug": "29-11-speaks-tumbler",
+      "url": "https://anitaleeconsulting.com/product/29-11-speaks-tumbler/",
+      "file": "products/29-11-speaks-tumbler.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "product",
+      "slug": "29-11-speaks-journal",
+      "url": "https://anitaleeconsulting.com/product/29-11-speaks-journal/",
+      "file": "products/29-11-speaks-journal.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "product",
+      "slug": "grieving-with-grace",
+      "url": "https://anitaleeconsulting.com/product/grieving-with-grace/",
+      "file": "products/grieving-with-grace.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "popup",
+      "slug": "book-a-discovery-call",
+      "url": "https://anitaleeconsulting.com/?post_type=popup&p=181",
+      "file": "popups/book-a-discovery-call.md",
+      "links": [],
+      "forms": []
+    },
+    {
+      "kind": "popup",
+      "slug": "example-auto-opening-announcement-popup",
+      "url": "https://anitaleeconsulting.com/?post_type=popup&p=180",
+      "file": "popups/example-auto-opening-announcement-popup.md",
+      "links": [],
+      "forms": []
+    }
+  ],
+  "header": {
+    "markdown": "- [Facebook](#)\n- [Instagram](#)\n\n![](https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo.png)\n\nAnita Lee Consulting\n\n- [Home](https://anitaleeconsulting.com/home)\n- [About](https://anitaleeconsulting.com/about)\n- [Consulting](https://anitaleeconsulting.com/consulting)\n- [Speaking](https://anitaleeconsulting.com/speaking)\n- [Contact](https://anitaleeconsulting.com/contact)\n- [Shop](https://anitaleeconsulting.com/shop)\n\n[https://anitaleeconsulting.com/my-account/](https://anitaleeconsulting.com/my-account/)\n\n0\n",
+    "images": [
+      {
+        "src": "https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo.png",
+        "alt": "",
+        "kind": "img",
+        "wpId": 204,
+        "width": 2000,
+        "height": 2000,
+        "srcset": "https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo.png 2000w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-300x300.png 300w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-1024x1024.png 1024w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-150x150.png 150w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-768x768.png 768w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-1536x1536.png 1536w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-600x600.png 600w, https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-100x100.png 100w"
+      }
+    ],
+    "links": [
+      {
+        "href": "#",
+        "text": "Facebook"
+      },
+      {
+        "href": "#",
+        "text": "Instagram"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/home",
+        "text": "Home"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/about",
+        "text": "About"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/consulting",
+        "text": "Consulting"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/speaking",
+        "text": "Speaking"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/contact",
+        "text": "Contact"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/shop",
+        "text": "Shop"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/my-account/",
+        "text": ""
+      }
+    ],
+    "forms": []
+  },
+  "footer": {
+    "markdown": "Align·Build·Create\n\n- [Home](https://anitaleeconsulting.com/home)\n- [About](https://anitaleeconsulting.com/about)\n- [Consulting](https://anitaleeconsulting.com/consulting)\n- [Speaking](https://anitaleeconsulting.com/speaking)\n- [Contact](https://anitaleeconsulting.com/contact)\n- [Shop](https://anitaleeconsulting.com/shop)\n",
+    "images": [],
+    "links": [
+      {
+        "href": "https://anitaleeconsulting.com/home",
+        "text": "Home"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/about",
+        "text": "About"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/consulting",
+        "text": "Consulting"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/speaking",
+        "text": "Speaking"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/contact",
+        "text": "Contact"
+      },
+      {
+        "href": "https://anitaleeconsulting.com/shop",
+        "text": "Shop"
+      }
+    ],
+    "forms": []
+  },
+  "icons": []
+}

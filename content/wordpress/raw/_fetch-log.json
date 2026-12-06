@@ -1,0 +1,135 @@
+[
+  {
+    "name": "pages",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/pages?context=view&per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 13
+  },
+  {
+    "name": "posts",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/posts?context=view&per_page=100&page=1",
+    "status": 200,
+    "totalPages": 0,
+    "count": 0
+  },
+  {
+    "name": "media",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/media?context=view&per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 61
+  },
+  {
+    "name": "categories",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/categories?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 1
+  },
+  {
+    "name": "tags",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/tags?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 0,
+    "count": 0
+  },
+  {
+    "name": "users",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/users?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 1
+  },
+  {
+    "name": "types",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/types?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": null
+  },
+  {
+    "name": "taxonomies",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": null
+  },
+  {
+    "name": "product",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 3
+  },
+  {
+    "name": "product_cat",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_cat?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 4
+  },
+  {
+    "name": "product_tag",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 22
+  },
+  {
+    "name": "wc_store_products",
+    "url": "https://anitaleeconsulting.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 3
+  },
+  {
+    "name": "popups",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/popups?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 2
+  },
+  {
+    "name": "comments",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/comments?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 0,
+    "count": 0
+  },
+  {
+    "name": "menu_items",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/menu-items?per_page=100&page=1",
+    "status": 401,
+    "totalPages": 1,
+    "count": null
+  },
+  {
+    "name": "navigation",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/navigation?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 1,
+    "count": 1
+  },
+  {
+    "name": "blocks",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/blocks?per_page=100&page=1",
+    "status": 200,
+    "totalPages": 0,
+    "count": 0
+  },
+  {
+    "name": "template_parts",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/template-parts?per_page=100&page=1",
+    "status": 401,
+    "totalPages": 1,
+    "count": null
+  },
+  {
+    "name": "font_families",
+    "url": "https://anitaleeconsulting.com/wp-json/wp/v2/font-families?per_page=100&page=1",
+    "status": 401,
+    "totalPages": 1,
+    "count": null
+  }
+]

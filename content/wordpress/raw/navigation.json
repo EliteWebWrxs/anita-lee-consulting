@@ -1,0 +1,70 @@
+[
+  {
+    "id": 8,
+    "date": "2026-06-08T21:35:44",
+    "date_gmt": "2026-06-08T21:35:44",
+    "guid": {
+      "rendered": "https://anitaleeconsulting.com/main-navigation/"
+    },
+    "modified": "2026-11-17T12:21:44",
+    "modified_gmt": "2026-11-17T17:21:44",
+    "slug": "main-navigation",
+    "status": "publish",
+    "type": "wp_navigation",
+    "link": "https://anitaleeconsulting.com/main-navigation/",
+    "title": {
+      "rendered": "Main Navigation"
+    },
+    "content": {
+      "rendered": "<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/home\"><span class=\"wp-block-navigation-item__label\">Home</span></a></li>\n<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/about\"><span class=\"wp-block-navigation-item__label\">About</span></a></li>\n<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/consulting\"><span class=\"wp-block-navigation-item__label\">Consulting</span></a></li>\n<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/speaking\"><span class=\"wp-block-navigation-item__label\">Speaking</span></a></li>\n<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/contact\"><span class=\"wp-block-navigation-item__label\">Contact</span></a></li>\n<li class=\"wp-block-navigation-item wp-block-navigation-link\"><a class=\"wp-block-navigation-item__content\"  href=\"/shop\"><span class=\"wp-block-navigation-item__label\">Shop</span></a></li>",
+      "protected": false
+    },
+    "template": "",
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/navigation/8",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/navigation"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/types/wp_navigation"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 3,
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/navigation/8/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 237,
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/navigation/8/revisions/237"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/media?parent=8"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

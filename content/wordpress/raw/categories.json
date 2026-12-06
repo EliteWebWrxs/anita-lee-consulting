@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "count": 0,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/category/uncategorized/",
+    "name": "Uncategorized",
+    "slug": "uncategorized",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"noindex, max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/category/uncategorized/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/categories\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/category\\/uncategorized\\/#listItem\",\"name\":\"Uncategorized\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/category\\/uncategorized\\/#listItem\",\"position\":2,\"name\":\"Uncategorized\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/categories\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/categories\\/\",\"name\":\"Uncategorized - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/categories\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "Uncategorized - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/category/uncategorized/",
+      "robots": "noindex, max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/categories/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/category/uncategorized/#listItem",
+                  "name": "Uncategorized"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/category/uncategorized/#listItem",
+                "position": 2,
+                "name": "Uncategorized",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/categories/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/categories/",
+            "name": "Uncategorized - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/categories/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tUncategorized\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Uncategorized",
+        "link": "https://anitaleeconsulting.com/category/uncategorized/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/categories/1",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/posts?categories=1"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

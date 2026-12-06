@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "name": "anita2911",
+    "url": "https://anitaleeconsulting.com",
+    "description": "",
+    "link": "https://anitaleeconsulting.com/author/anita2911/",
+    "slug": "anita2911",
+    "avatar_urls": {
+      "24": "https://secure.gravatar.com/avatar/80501cd1bc4fa48278da25f725c291c73f6ff3878a548b063c76a93bb8f4d57a?s=24&d=mm&r=g",
+      "48": "https://secure.gravatar.com/avatar/80501cd1bc4fa48278da25f725c291c73f6ff3878a548b063c76a93bb8f4d57a?s=48&d=mm&r=g",
+      "96": "https://secure.gravatar.com/avatar/80501cd1bc4fa48278da25f725c291c73f6ff3878a548b063c76a93bb8f4d57a?s=96&d=mm&r=g"
+    },
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/users/1",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/users"
+        }
+      ]
+    }
+  }
+]

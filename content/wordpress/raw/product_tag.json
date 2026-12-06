@@ -1,0 +1,3346 @@
+[
+  {
+    "id": 20,
+    "count": 0,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/book/",
+    "name": "book",
+    "slug": "book",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/book/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/book\\/#listItem\",\"name\":\"book\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/book\\/#listItem\",\"position\":3,\"name\":\"book\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"book - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "book - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/book/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/book/#listItem",
+                  "name": "book"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/book/#listItem",
+                "position": 3,
+                "name": "book",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "book - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tbook\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "book",
+        "link": "https://anitaleeconsulting.com/product-tag/book/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/20",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=20"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/comfort-gift/",
+    "name": "comfort gift",
+    "slug": "comfort-gift",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/comfort-gift/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/comfort-gift\\/#listItem\",\"name\":\"comfort gift\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/comfort-gift\\/#listItem\",\"position\":3,\"name\":\"comfort gift\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"comfort gift - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "comfort gift - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/comfort-gift/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/comfort-gift/#listItem",
+                  "name": "comfort gift"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/comfort-gift/#listItem",
+                "position": 3,
+                "name": "comfort gift",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "comfort gift - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tcomfort gift\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "comfort gift",
+        "link": "https://anitaleeconsulting.com/product-tag/comfort-gift/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/39",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=39"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/coping-with-loss/",
+    "name": "coping with loss",
+    "slug": "coping-with-loss",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/coping-with-loss/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/coping-with-loss\\/#listItem\",\"name\":\"coping with loss\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/coping-with-loss\\/#listItem\",\"position\":3,\"name\":\"coping with loss\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"coping with loss - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "coping with loss - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/coping-with-loss/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/coping-with-loss/#listItem",
+                  "name": "coping with loss"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/coping-with-loss/#listItem",
+                "position": 3,
+                "name": "coping with loss",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "coping with loss - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tcoping with loss\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "coping with loss",
+        "link": "https://anitaleeconsulting.com/product-tag/coping-with-loss/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/40",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=40"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/daily-journal/",
+    "name": "daily journal",
+    "slug": "daily-journal",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/daily-journal/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/daily-journal\\/#listItem\",\"name\":\"daily journal\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/daily-journal\\/#listItem\",\"position\":3,\"name\":\"daily journal\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"daily journal - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "daily journal - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/daily-journal/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/daily-journal/#listItem",
+                  "name": "daily journal"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/daily-journal/#listItem",
+                "position": 3,
+                "name": "daily journal",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "daily journal - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tdaily journal\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "daily journal",
+        "link": "https://anitaleeconsulting.com/product-tag/daily-journal/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/27",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=27"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/daily-motivation/",
+    "name": "daily motivation",
+    "slug": "daily-motivation",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/daily-motivation/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/daily-motivation\\/#listItem\",\"name\":\"daily motivation\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/daily-motivation\\/#listItem\",\"position\":3,\"name\":\"daily motivation\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"daily motivation - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "daily motivation - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/daily-motivation/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/daily-motivation/#listItem",
+                  "name": "daily motivation"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/daily-motivation/#listItem",
+                "position": 3,
+                "name": "daily motivation",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "daily motivation - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tdaily motivation\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "daily motivation",
+        "link": "https://anitaleeconsulting.com/product-tag/daily-motivation/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/34",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=34"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/encouragement-gift/",
+    "name": "encouragement gift",
+    "slug": "encouragement-gift",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/encouragement-gift/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/encouragement-gift\\/#listItem\",\"name\":\"encouragement gift\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/encouragement-gift\\/#listItem\",\"position\":3,\"name\":\"encouragement gift\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"encouragement gift - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "encouragement gift - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/encouragement-gift/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/encouragement-gift/#listItem",
+                  "name": "encouragement gift"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/encouragement-gift/#listItem",
+                "position": 3,
+                "name": "encouragement gift",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "encouragement gift - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tencouragement gift\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "encouragement gift",
+        "link": "https://anitaleeconsulting.com/product-tag/encouragement-gift/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/37",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=37"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/encourangement/",
+    "name": "encourangement",
+    "slug": "encourangement",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/encourangement/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/encourangement\\/#listItem\",\"name\":\"encourangement\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/encourangement\\/#listItem\",\"position\":3,\"name\":\"encourangement\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"encourangement - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "encourangement - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/encourangement/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/encourangement/#listItem",
+                  "name": "encourangement"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/encourangement/#listItem",
+                "position": 3,
+                "name": "encourangement",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "encourangement - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tencourangement\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "encourangement",
+        "link": "https://anitaleeconsulting.com/product-tag/encourangement/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/41",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=41"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/goal-setting/",
+    "name": "goal setting",
+    "slug": "goal-setting",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/goal-setting/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/goal-setting\\/#listItem\",\"name\":\"goal setting\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/goal-setting\\/#listItem\",\"position\":3,\"name\":\"goal setting\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"goal setting - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "goal setting - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/goal-setting/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/goal-setting/#listItem",
+                  "name": "goal setting"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/goal-setting/#listItem",
+                "position": 3,
+                "name": "goal setting",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "goal setting - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgoal setting\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "goal setting",
+        "link": "https://anitaleeconsulting.com/product-tag/goal-setting/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/25",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=25"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/",
+    "name": "goal-setter gift",
+    "slug": "goal-setter-gift",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/goal-setter-gift/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/goal-setter-gift\\/#listItem\",\"name\":\"goal-setter gift\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/goal-setter-gift\\/#listItem\",\"position\":3,\"name\":\"goal-setter gift\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"goal-setter gift - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "goal-setter gift - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/#listItem",
+                  "name": "goal-setter gift"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/#listItem",
+                "position": 3,
+                "name": "goal-setter gift",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "goal-setter gift - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgoal-setter gift\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "goal-setter gift",
+        "link": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/33",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=33"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/grief/",
+    "name": "grief",
+    "slug": "grief",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/grief/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief\\/#listItem\",\"name\":\"grief\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief\\/#listItem\",\"position\":3,\"name\":\"grief\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"grief - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "grief - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/grief/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/grief/#listItem",
+                  "name": "grief"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/grief/#listItem",
+                "position": 3,
+                "name": "grief",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "grief - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgrief\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "grief",
+        "link": "https://anitaleeconsulting.com/product-tag/grief/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/21",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=21"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/grief-journey/",
+    "name": "grief journey",
+    "slug": "grief-journey",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/grief-journey/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief-journey\\/#listItem\",\"name\":\"grief journey\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief-journey\\/#listItem\",\"position\":3,\"name\":\"grief journey\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"grief journey - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "grief journey - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/grief-journey/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/grief-journey/#listItem",
+                  "name": "grief journey"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/grief-journey/#listItem",
+                "position": 3,
+                "name": "grief journey",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "grief journey - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgrief journey\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "grief journey",
+        "link": "https://anitaleeconsulting.com/product-tag/grief-journey/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/43",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=43"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/grief-support/",
+    "name": "grief support",
+    "slug": "grief-support",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/grief-support/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief-support\\/#listItem\",\"name\":\"grief support\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grief-support\\/#listItem\",\"position\":3,\"name\":\"grief support\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"grief support - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "grief support - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/grief-support/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/grief-support/#listItem",
+                  "name": "grief support"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/grief-support/#listItem",
+                "position": 3,
+                "name": "grief support",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "grief support - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgrief support\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "grief support",
+        "link": "https://anitaleeconsulting.com/product-tag/grief-support/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/42",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=42"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/grieving/",
+    "name": "grieving",
+    "slug": "grieving",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/grieving/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grieving\\/#listItem\",\"name\":\"grieving\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/grieving\\/#listItem\",\"position\":3,\"name\":\"grieving\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"grieving - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "grieving - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/grieving/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/grieving/#listItem",
+                  "name": "grieving"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/grieving/#listItem",
+                "position": 3,
+                "name": "grieving",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "grieving - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tgrieving\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "grieving",
+        "link": "https://anitaleeconsulting.com/product-tag/grieving/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/22",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=22"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/",
+    "name": "hot and cold tumbler",
+    "slug": "hot-and-cold-tumbler",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/hot-and-cold-tumbler\\/#listItem\",\"name\":\"hot and cold tumbler\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/hot-and-cold-tumbler\\/#listItem\",\"position\":3,\"name\":\"hot and cold tumbler\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"hot and cold tumbler - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "hot and cold tumbler - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/#listItem",
+                  "name": "hot and cold tumbler"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/#listItem",
+                "position": 3,
+                "name": "hot and cold tumbler",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "hot and cold tumbler - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\thot and cold tumbler\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "hot and cold tumbler",
+        "link": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/30",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=30"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/inspirational-gift/",
+    "name": "inspirational gift",
+    "slug": "inspirational-gift",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/inspirational-gift/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/inspirational-gift\\/#listItem\",\"name\":\"inspirational gift\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/inspirational-gift\\/#listItem\",\"position\":3,\"name\":\"inspirational gift\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"inspirational gift - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "inspirational gift - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/inspirational-gift/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/inspirational-gift/#listItem",
+                  "name": "inspirational gift"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/inspirational-gift/#listItem",
+                "position": 3,
+                "name": "inspirational gift",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "inspirational gift - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tinspirational gift\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "inspirational gift",
+        "link": "https://anitaleeconsulting.com/product-tag/inspirational-gift/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/36",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=36"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/lined-journal/",
+    "name": "lined journal",
+    "slug": "lined-journal",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/lined-journal/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/lined-journal\\/#listItem\",\"name\":\"lined journal\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/lined-journal\\/#listItem\",\"position\":3,\"name\":\"lined journal\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"lined journal - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "lined journal - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/lined-journal/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/lined-journal/#listItem",
+                  "name": "lined journal"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/lined-journal/#listItem",
+                "position": 3,
+                "name": "lined journal",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "lined journal - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tlined journal\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "lined journal",
+        "link": "https://anitaleeconsulting.com/product-tag/lined-journal/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/24",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=24"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/loss-and-healing/",
+    "name": "loss and healing",
+    "slug": "loss-and-healing",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/loss-and-healing/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/loss-and-healing\\/#listItem\",\"name\":\"loss and healing\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/loss-and-healing\\/#listItem\",\"position\":3,\"name\":\"loss and healing\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"loss and healing - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "loss and healing - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/loss-and-healing/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/loss-and-healing/#listItem",
+                  "name": "loss and healing"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/loss-and-healing/#listItem",
+                "position": 3,
+                "name": "loss and healing",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "loss and healing - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tloss and healing\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "loss and healing",
+        "link": "https://anitaleeconsulting.com/product-tag/loss-and-healing/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/38",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=38"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/",
+    "name": "motivational drinkware",
+    "slug": "motivational-drinkware",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/motivational-drinkware/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/motivational-drinkware\\/#listItem\",\"name\":\"motivational drinkware\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/motivational-drinkware\\/#listItem\",\"position\":3,\"name\":\"motivational drinkware\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"motivational drinkware - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "motivational drinkware - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/#listItem",
+                  "name": "motivational drinkware"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/#listItem",
+                "position": 3,
+                "name": "motivational drinkware",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "motivational drinkware - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tmotivational drinkware\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "motivational drinkware",
+        "link": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/35",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=35"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/",
+    "name": "motivational gift plans and purpose",
+    "slug": "motivational-gift-plans-and-purpose",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/motivational-gift-plans-and-purpose\\/#listItem\",\"name\":\"motivational gift plans and purpose\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/motivational-gift-plans-and-purpose\\/#listItem\",\"position\":3,\"name\":\"motivational gift plans and purpose\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"motivational gift plans and purpose - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "motivational gift plans and purpose - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/#listItem",
+                  "name": "motivational gift plans and purpose"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/#listItem",
+                "position": 3,
+                "name": "motivational gift plans and purpose",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "motivational gift plans and purpose - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\tmotivational gift plans and purpose\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "motivational gift plans and purpose",
+        "link": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/28",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=28"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/reflection-journal/",
+    "name": "reflection journal",
+    "slug": "reflection-journal",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/reflection-journal/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/reflection-journal\\/#listItem\",\"name\":\"reflection journal\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/reflection-journal\\/#listItem\",\"position\":3,\"name\":\"reflection journal\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"reflection journal - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "reflection journal - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/reflection-journal/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/reflection-journal/#listItem",
+                  "name": "reflection journal"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/reflection-journal/#listItem",
+                "position": 3,
+                "name": "reflection journal",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "reflection journal - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\treflection journal\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "reflection journal",
+        "link": "https://anitaleeconsulting.com/product-tag/reflection-journal/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/26",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=26"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/reusable-straw/",
+    "name": "reusable straw",
+    "slug": "reusable-straw",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/reusable-straw/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/reusable-straw\\/#listItem\",\"name\":\"reusable straw\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/reusable-straw\\/#listItem\",\"position\":3,\"name\":\"reusable straw\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"reusable straw - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "reusable straw - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/reusable-straw/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/reusable-straw/#listItem",
+                  "name": "reusable straw"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/reusable-straw/#listItem",
+                "position": 3,
+                "name": "reusable straw",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "reusable straw - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\treusable straw\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "reusable straw",
+        "link": "https://anitaleeconsulting.com/product-tag/reusable-straw/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/31",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=31"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "count": 1,
+    "description": "",
+    "link": "https://anitaleeconsulting.com/product-tag/travel-tumbler/",
+    "name": "travel tumbler",
+    "slug": "travel-tumbler",
+    "taxonomy": "product_tag",
+    "meta": [],
+    "aioseo_head": "\n\t\t<!-- All in One SEO 5.0.6.2 - aioseo.com -->\n\t<meta name=\"robots\" content=\"max-image-preview:large\" />\n\t<link rel=\"canonical\" href=\"https://anitaleeconsulting.com/product-tag/travel-tumbler/\" />\n\t\t<meta name=\"generator\" content=\"All in One SEO (AIOSEO) 5.0.6.2\" />\n\t\t<script type=\"application/ld+json\" class=\"aioseo-schema\">\n\t\t\t{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\",\"itemListElement\":[{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"position\":2,\"name\":\"Shop\",\"item\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/\",\"nextItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/travel-tumbler\\/#listItem\",\"name\":\"travel tumbler\"},\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#listItem\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/product-tag\\/travel-tumbler\\/#listItem\",\"position\":3,\"name\":\"travel tumbler\",\"previousItem\":{\"@type\":\"ListItem\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/shop\\/#listItem\",\"name\":\"Shop\"}}]},{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#collectionpage\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/\",\"name\":\"travel tumbler - Anita Lee Consulting\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/wp-json\\/wp\\/v2\\/product_tag\\/#breadcrumblist\"}},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\"},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#website\",\"url\":\"https:\\/\\/anitaleeconsulting.com\\/\",\"name\":\"Anita Lee Consulting\",\"description\":\"Align\\u00b7Build\\u00b7Create\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https:\\/\\/anitaleeconsulting.com\\/#organization\"}}]}\n\t\t</script>\n\t\t<!-- All in One SEO -->\n\n",
+    "aioseo_head_json": {
+      "title": "travel tumbler - Anita Lee Consulting",
+      "description": "",
+      "canonical_url": "https://anitaleeconsulting.com/product-tag/travel-tumbler/",
+      "robots": "max-image-preview:large",
+      "keywords": "",
+      "webmasterTools": {
+        "miscellaneous": ""
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://anitaleeconsulting.com/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://anitaleeconsulting.com/shop/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/product-tag/travel-tumbler/#listItem",
+                  "name": "travel tumbler"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://anitaleeconsulting.com/product-tag/travel-tumbler/#listItem",
+                "position": 3,
+                "name": "travel tumbler",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://anitaleeconsulting.com/shop/#listItem",
+                  "name": "Shop"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#collectionpage",
+            "url": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/",
+            "name": "travel tumbler - Anita Lee Consulting",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://anitaleeconsulting.com/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/#breadcrumblist"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://anitaleeconsulting.com/#organization",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "url": "https://anitaleeconsulting.com/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://anitaleeconsulting.com/#website",
+            "url": "https://anitaleeconsulting.com/",
+            "name": "Anita Lee Consulting",
+            "description": "Align·Build·Create",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://anitaleeconsulting.com/#organization"
+            }
+          }
+        ]
+      }
+    },
+    "aioseo_breadcrumb": "<div class=\"aioseo-breadcrumbs\"><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/\" title=\"Home\">Home</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\t<a href=\"https://anitaleeconsulting.com/shop/\" title=\"Shop\">Shop</a>\n\t\t</span><span class=\"aioseo-breadcrumb-separator\">»</span><span class=\"aioseo-breadcrumb\">\n\t\t\ttravel tumbler\n\t\t</span></div>",
+    "aioseo_breadcrumb_json": [
+      {
+        "label": "Home",
+        "link": "https://anitaleeconsulting.com/"
+      },
+      {
+        "label": "Shop",
+        "link": "https://anitaleeconsulting.com/shop/"
+      },
+      {
+        "label": "travel tumbler",
+        "link": "https://anitaleeconsulting.com/product-tag/travel-tumbler/"
+      }
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag/32",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/taxonomies/product_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://anitaleeconsulting.com/wp-json/wp/v2/product?product_tag=32"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

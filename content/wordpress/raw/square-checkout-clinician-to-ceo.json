@@ -1,0 +1,177 @@
+{
+  "fetched_from": "https://square.link/u/hb2bCiyX",
+  "checkout_link_data": {
+    "name": "Clinician to CEO: The MedSpa Profit Plan Challenge",
+    "description": "You learned how to care for patients. But who taught you how to build a business?\n\nThree decades in healthcare taught me something valuable: Clinical expertise is not a business strategy.\n\nThat's why I created From Clinician to CEO: The 5-Day MedSpa Profit Plan Challenge.\n\nFive days focused on business structure, financial clarity, and strategic decisions that turn clinical expertise into a sustainable business.\n\nBecause opening a medspa is one thing. Building one that thrives is another.\n\nYou HELP patients. Now build legacy.\n\nGeneral Admission: $97\n\nVIP: $197 includes live Q & A\n\nYour expertise built your career. Now let's build the business.\n\nREGISTER NOW.",
+    "link_type": "ITEM_LINK",
+    "enabled": true,
+    "source": "DASHBOARD.ONLINE_CHECKOUT",
+    "checkout_button": [],
+    "order_details": {
+      "line_items": [
+        {
+          "uid": "WAHHFBYFBMWSUIWATRXTJ7TJ",
+          "ordinal": 0,
+          "quantity": {
+            "quantity": 1,
+            "quantity_denominator": 0
+          },
+          "item_id": "CNDQ6QNBEBH5YNLVSEUWYAUB"
+        }
+      ]
+    },
+    "allow_tipping": false,
+    "subscription_only": false,
+    "short_url": "https://square.link/u/hb2bCiyX",
+    "long_url": "https://checkout.square.site/merchant/ML06JZ9K1WBZV/checkout/WBFBJCER7UQMTXKSS3I23VTP",
+    "url": "https://square.link/u/hb2bCiyX",
+    "image_ids": [
+      "T4GDJLE5ASY6GRY2DVIDAPK4"
+    ],
+    "redirect_url": "https://anitaleeconsulting.com"
+  },
+  "relatedObjects": [
+    {
+      "type": "ITEM",
+      "id": "CNDQ6QNBEBH5YNLVSEUWYAUB",
+      "updated_at": "2026-11-23T17:32:53.46Z",
+      "created_at": "2026-06-16T22:06:59.65Z",
+      "version": 1795455173460,
+      "is_deleted": false,
+      "present_at_all_locations": false,
+      "present_at_location_ids": [
+        "LHJ9EK0MSS5XG"
+      ],
+      "item_data": {
+        "name": "Clinician to CEO: The MedSpa Profit Plan Challenge",
+        "description": "You learned how to care for patients. But who taught you how to build a business?\n\nThree decades in healthcare taught me something valuable: Clinical expertise is not a business strategy.\n\nThat's why I created From Clinician to CEO: The 5-Day MedSpa Profit Plan Challenge.\n\nFive days focused on business structure, financial clarity, and strategic decisions that turn clinical expertise into a sustainable business.\n\nBecause opening a medspa is one thing. Building one that thrives is another.\n\nYou HELP patients. Now build legacy.\n\nGeneral Admission: $97\n\nVIP: $197 includes live Q & A\n\nYour expertise built your career. Now let's build the business.\n\nREGISTER NOW.",
+        "is_taxable": false,
+        "tax_ids": [
+          "2BIZICMQDUPCH3Y2TKYXQQSX"
+        ],
+        "variations": [
+          {
+            "type": "ITEM_VARIATION",
+            "id": "UJZSQXPVSTDQUQXEYN5RTE7T",
+            "updated_at": "2026-10-24T01:24:34.579Z",
+            "created_at": "2026-06-16T22:06:59.65Z",
+            "version": 1792805074579,
+            "is_deleted": false,
+            "present_at_all_locations": false,
+            "present_at_location_ids": [
+              "LHJ9EK0MSS5XG"
+            ],
+            "item_variation_data": {
+              "item_id": "CNDQ6QNBEBH5YNLVSEUWYAUB",
+              "name": "General Admission",
+              "ordinal": 0,
+              "pricing_type": "FIXED_PRICING",
+              "price_money": {
+                "amount": 9700,
+                "currency": "USD"
+              },
+              "track_inventory": false,
+              "inventory_alert_type": "NONE",
+              "sellable": true,
+              "stockable": true,
+              "channels": [
+                "CH_fB848SCJdB1zYWyKLUMKv6Ol7FRpkc0Swr6OmTR29945o"
+              ]
+            }
+          },
+          {
+            "type": "ITEM_VARIATION",
+            "id": "G7JWFH6QTKK2HUIC5CJFN4JN",
+            "updated_at": "2026-10-24T01:25:33.834Z",
+            "created_at": "2026-10-24T01:24:34.65Z",
+            "version": 1792805133834,
+            "is_deleted": false,
+            "present_at_all_locations": false,
+            "present_at_location_ids": [
+              "LHJ9EK0MSS5XG"
+            ],
+            "item_variation_data": {
+              "item_id": "CNDQ6QNBEBH5YNLVSEUWYAUB",
+              "name": "VIP",
+              "ordinal": 1,
+              "pricing_type": "FIXED_PRICING",
+              "price_money": {
+                "amount": 19700,
+                "currency": "USD"
+              },
+              "track_inventory": false,
+              "sellable": true,
+              "stockable": true,
+              "channels": [
+                "CH_fB848SCJdB1zYWyKLUMKv6Ol7FRpkc0Swr6OmTR29945o"
+              ],
+              "cannot_be_discounted": false
+            }
+          }
+        ],
+        "product_type": "EVENT",
+        "skip_modifier_screen": false,
+        "ecom_visibility": "HIDDEN",
+        "image_ids": [
+          "T4GDJLE5ASY6GRY2DVIDAPK4"
+        ],
+        "event": {
+          "uid": "JQBQXOIV6ZX4QVT2VHVNIJV5",
+          "start_at": "2026-12-15T01:00:00Z",
+          "end_at": "2026-12-19T03:00:00Z",
+          "event_location_time_zone": "America/New_York",
+          "event_location_types": [
+            "ONLINE"
+          ],
+          "all_day_event": false
+        },
+        "description_html": "<p>You learned how to care for patients. <strong>But who taught you how to build a business?</strong></p><p><br></p><p>Three decades in healthcare taught me something valuable: <strong>Clinical expertise is not a business strategy.</strong></p><p><br></p><p>That&#39;s why I created <strong>From Clinician to CEO: The 5-Day MedSpa Profit Plan Challenge</strong>.</p><p><br></p><p>Five days focused on business structure, financial clarity, and strategic decisions that turn clinical expertise into a sustainable business.</p><p><br></p><p>Because <strong>opening a medspa is one thing. Building one that thrives is another.</strong></p><p><br></p><p>You HELP patients. Now build legacy.</p><p><br></p><p><strong>General Admission: $97</strong></p><p><br></p><p><strong>VIP: $197 includes live Q &amp; A</strong></p><p><br></p><p>Your expertise built your career. <strong>Now let&#39;s build the business.</strong></p><p><br></p><p><strong>REGISTER NOW.</strong></p>",
+        "description_plaintext": "You learned how to care for patients. But who taught you how to build a business?\n\nThree decades in healthcare taught me something valuable: Clinical expertise is not a business strategy.\n\nThat's why I created From Clinician to CEO: The 5-Day MedSpa Profit Plan Challenge.\n\nFive days focused on business structure, financial clarity, and strategic decisions that turn clinical expertise into a sustainable business.\n\nBecause opening a medspa is one thing. Building one that thrives is another.\n\nYou HELP patients. Now build legacy.\n\nGeneral Admission: $97\n\nVIP: $197 includes live Q & A\n\nYour expertise built your career. Now let's build the business.\n\nREGISTER NOW.",
+        "channels": [
+          "CH_fB848SCJdB1zYWyKLUMKv6Ol7FRpkc0Swr6OmTR29945o"
+        ],
+        "is_archived": false,
+        "is_alcoholic": false,
+        "cannot_be_discounted": false
+      }
+    },
+    {
+      "type": "IMAGE",
+      "id": "ONGG75AMH2AKYHNTJTHVTWI5",
+      "updated_at": "2026-06-16T22:05:24.369Z",
+      "created_at": "2026-06-16T22:05:24.406Z",
+      "version": 1781647524369,
+      "is_deleted": false,
+      "present_at_all_locations": true,
+      "image_data": {
+        "url": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c85b15fe6483aa0f8fb8d06b262623ac914fbb9d/original.png"
+      }
+    },
+    {
+      "type": "IMAGE",
+      "id": "T4GDJLE5ASY6GRY2DVIDAPK4",
+      "updated_at": "2026-10-24T00:53:35.423Z",
+      "created_at": "2026-10-24T00:53:35.458Z",
+      "version": 1792803215423,
+      "is_deleted": false,
+      "present_at_all_locations": true,
+      "image_data": {
+        "name": "Anita Lee MedSpa CEO Challenge Ad.png",
+        "url": "https://items-images-production.s3.us-west-2.amazonaws.com/files/2317e178debdf53d8f32aa464492f72cf6744909/original.png"
+      }
+    },
+    {
+      "type": "IMAGE",
+      "id": "T4GDJLE5ASY6GRY2DVIDAPK4",
+      "updated_at": "2026-10-24T00:53:35.423Z",
+      "created_at": "2026-10-24T00:53:35.458Z",
+      "version": 1792803215423,
+      "is_deleted": false,
+      "present_at_all_locations": true,
+      "image_data": {
+        "name": "Anita Lee MedSpa CEO Challenge Ad.png",
+        "url": "https://items-images-production.s3.us-west-2.amazonaws.com/files/2317e178debdf53d8f32aa464492f72cf6744909/original.png"
+      }
+    }
+  ]
+}

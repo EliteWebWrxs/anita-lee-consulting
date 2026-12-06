@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This sitemap was dynamically generated on December 6, 2026 at 6:43 pm by All in One SEO v5.0.6.2 - the original SEO plugin for WordPress. -->
+
+<?xml-stylesheet type="text/css" href="//anitaleeconsulting.com/wp-content/plugins/all-in-one-seo-pack/app/Common/Views/sitemap/assets/sitemap.css?ver=5.0.6.2"?>
+<urlset
+	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+	xmlns:xhtml="http://www.w3.org/1999/xhtml"
+	xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/]]></loc>
+		<lastmod><![CDATA[2026-08-28T18:59:44+00:00]]></lastmod>
+		<changefreq><![CDATA[always]]></changefreq>
+		<priority><![CDATA[1]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/07/Coach-Anita-1.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/2214304196.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/07/BrandingAnita-96.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/07/Anita-Lee-Consulting-Founder-1.jpg]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/speaking/]]></loc>
+		<lastmod><![CDATA[2026-07-21T19:27:45+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-with-mic-edited.png]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anitas-hand-with-mic-1-1.png]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Sundresses-and-Sneakers-Brunch-1-1.png]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/1917771195-2.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-Empowerment-Brunch-Audience.png]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/consulting/]]></loc>
+		<lastmod><![CDATA[2026-07-08T13:40:49+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/2219654342-1.jpg]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/contact/]]></loc>
+		<lastmod><![CDATA[2026-06-18T02:13:27+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-in-the-office.png]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/about/]]></loc>
+		<lastmod><![CDATA[2026-06-18T01:39:40+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-1.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/2028295204.jpg]]>			</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/2239981139.jpg]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/shop/]]></loc>
+		<lastmod><![CDATA[2026-06-11T20:48:00+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+		<image:image>
+			<image:loc>
+				<![CDATA[https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-1.jpg]]>			</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/privacy-2/]]></loc>
+		<lastmod><![CDATA[2026-06-09T13:59:45+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/privacy/]]></loc>
+		<lastmod><![CDATA[2026-06-09T13:59:45+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/terms/]]></loc>
+		<lastmod><![CDATA[2026-06-09T13:59:45+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+	</url>
+	<url>
+		<loc><![CDATA[https://anitaleeconsulting.com/terms-2/]]></loc>
+		<lastmod><![CDATA[2026-06-09T13:59:45+00:00]]></lastmod>
+		<changefreq><![CDATA[weekly]]></changefreq>
+		<priority><![CDATA[0.7]]></priority>
+	</url>
+</urlset>

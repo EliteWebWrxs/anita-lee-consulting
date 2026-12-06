@@ -1,0 +1,11 @@
+{
+  "url": "https://anitaleeconsulting.com/wp-json/wp/v2/template-parts?per_page=100&page=1",
+  "status": 401,
+  "body": {
+    "code": "rest_cannot_manage_templates",
+    "message": "Sorry, you are not allowed to access the templates on this site.",
+    "data": {
+      "status": 401
+    }
+  }
+}

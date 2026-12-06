@@ -1,0 +1,835 @@
+[
+  {
+    "url": "https://anitaleeconsulting.com/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/index.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/speaking/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/speaking.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/consulting/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/consulting.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/contact/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/contact.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/about/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/about.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/shop/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/shop.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/privacy-2/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/privacy-2.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/privacy/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/privacy.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/terms/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/terms.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/terms-2/",
+    "source": "sitemap:page-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/terms-2.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product/29-11-speaks-tumbler/",
+    "source": "sitemap:product-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/product__29-11-speaks-tumbler.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product/29-11-speaks-journal/",
+    "source": "sitemap:product-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/product__29-11-speaks-journal.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product/grieving-with-grace/",
+    "source": "sitemap:product-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/product__grieving-with-grace.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-category/books/",
+    "source": "sitemap:product_cat-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-category/journals/",
+    "source": "sitemap:product_cat-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-category/retail/",
+    "source": "sitemap:product_cat-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/grief/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/grieving/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/lined-journal/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/goal-setting/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/reflection-journal/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/daily-journal/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/motivational-gift-plans-and-purpose/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/hot-and-cold-tumbler/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/reusable-straw/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/travel-tumbler/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/goal-setter-gift/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/daily-motivation/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/motivational-drinkware/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/inspirational-gift/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/encouragement-gift/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/loss-and-healing/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/comfort-gift/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/coping-with-loss/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/encourangement/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/grief-support/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/grief-journey/",
+    "source": "sitemap:product_tag-sitemap.xml",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/my-account/",
+    "source": "api:pages",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/my-account.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/checkout/",
+    "source": "api:pages",
+    "status": 302,
+    "location": "https://anitaleeconsulting.com/cart/",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/cart/",
+    "source": "api:pages",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/cart.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/category/uncategorized/",
+    "source": "api:categories",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-category/uncategorized/",
+    "source": "api:product_cat",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/product-tag/book/",
+    "source": "api:product_tag",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/author/anita2911/",
+    "source": "api:users",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?post_type=popup&p=181",
+    "source": "api:popups",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?post_type=popup&p=180",
+    "source": "api:popups",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/clinician-to-ceo-medspa-profit-plan-challenge-hero-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/10/Anita-Lee-MedSpa-CEO-Challenge-Ad-1-edited.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/clinician-to-ceo-medspa-profit-plan-challenge-hero/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/10/Anita-Lee-MedSpa-CEO-Challenge-Ad-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/medspa-profit-plan-challenge-promotional-graphic/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/10/Anita-Lee-MedSpa-CEO-Challenge-Ad.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-logo-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-logo-3/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/08/Anita-Lee-Consulting-Logo.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/brandingsessionpart2-69/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Brandingsessionpart2-69-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/brandingsessionpart2-38/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Brandingsessionpart2-38-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/brandinganita-96/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/BrandingAnita-96-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/brandingsessionpart2-19/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Brandingsessionpart2-19-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-founder-scaled-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Anita-Lee-Consulting-Founder-scaled-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-founder/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Anita-Lee-Consulting-Founder-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/coach-anita-scaled-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Coach-Anita-scaled-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/coach-anita/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/07/Coach-Anita-scaled.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-in-the-office/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-in-the-office.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-with-mic-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-with-mic-edited.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sundresses-and-sneakers-brunch-1-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Sundresses-and-Sneakers-Brunch-1-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sundresses-and-sneakers-brunch-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Sundresses-and-Sneakers-Brunch-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anitas-hand-with-mic-1-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anitas-hand-with-mic-1-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anitas-hand-with-mic-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anitas-hand-with-mic-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anitas-hand-with-mic/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anitas-hand-with-mic.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sundresses-and-sneakers-meet-and-greet/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Sundresses-and-Sneakers-Meet-and-Greet.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sundresses-and-sneakers-brunch/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Sundresses-and-Sneakers-Brunch.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-logo-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-Consulting-Logo-1.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-consulting-logo/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-Consulting-Logo.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-1/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?attachment_id=66",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/29-11-Speaks-Tumbler-scaled.jpeg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?attachment_id=64",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/29-11-Speaks-Journal-scaled.jpeg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?attachment_id=62",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Grieving-With-Grace-scaled.jpeg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/woocommerce-placeholder/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/woocommerce-placeholder.webp",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/intent_vs_intention_short_/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/intent_vs_intention_short_.mp4",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-lee-empowerment-brunch-audience/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-Lee-Empowerment-Brunch-Audience.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/anita-with-mic/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/Anita-with-mic.png",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/white-collar-workers-are-meeting-at-meeting-room/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1479926256.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/multiethnic-journalists-during-press-campaign-in-conference-room/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2148305653.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/cheerful-female-pharmacist-talks-with-customer/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/694241016.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/man-with-resume-under-his-arm-arrives-for-interview/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/536080863.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/senior-businessman-holding-digital-tablet-and-looking-at-camera/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2238187758.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/business-people-applauding-presentation-at-diversity-conference-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2239981139-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/group-of-business-people-gather-together-for-business-meeting-and-presentation/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1610442836.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/business-people-having-corporate-meeting-in-modern-conference-room/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2248787456.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/group-of-white-collar-workers-are-meeting-in-meeting-room/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2214304196.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/professional-businesswoman-on-phone-in-modern-office-holding-clipboard-and-looking-out-window/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2275672551.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/from-the-other-side/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/520943574.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/confident-business-woman-smiling-in-modern-office-corridor-casual-yet-professional-portrait/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2248839026.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/presenting-a-new-business-concept/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1728140476.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/coworkers-talking-on-business-meeting-on-office/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2028295204.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/arab-guide-addressing-diverse-tourists-in-auditorium/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2260203801.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/business-people-applauding-presentation-at-diversity-conference/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2239981139.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/creative-team-brainstorming-with-sticky-notes-in-office/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2277412745.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/african-american-and-caucasian-project-managers-using-kanban-technique/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1467012427.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/inspirational-female-keynote-speaker/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2220417534.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/hispanic-woman-politician-gesturing-while-addressing-voters-at-podium/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2271564087.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/wide-shot-of-multiethnic-business-team-talking-at-meeting-table-3/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1917771195-2.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/discussions-between-business-colleagues-3/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2219654342-2.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/positive-audience-reactions/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2220417111.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/business-conference-participants-listening-to-a-young-womans-speech/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1436667813.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/discussions-between-business-colleagues-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2219654342-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/wide-shot-of-multiethnic-business-team-talking-at-meeting-table-2/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1917771195-1.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/discussions-between-business-colleagues/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/2219654342.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/wide-shot-of-multiethnic-business-team-talking-at-meeting-table/",
+    "source": "api:media (attachment page)",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/wp-content/uploads/2026/06/1917771195.jpg",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/home/",
+    "source": "probe",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/home",
+    "source": "probe",
+    "status": 301,
+    "location": "https://anitaleeconsulting.com/",
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/blog/",
+    "source": "probe",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/feed/",
+    "source": "probe",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/feed.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/comments/feed/",
+    "source": "probe",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/comments__feed.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/events/",
+    "source": "probe",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/clinician-to-ceo/",
+    "source": "probe",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sample-page/",
+    "source": "probe",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/hello-world/",
+    "source": "probe",
+    "status": 404,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/wp-login.php",
+    "source": "probe",
+    "status": 200,
+    "location": null,
+    "saved": null
+  },
+  {
+    "url": "https://anitaleeconsulting.com/?s=test",
+    "source": "probe",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/index.html"
+  },
+  {
+    "url": "https://anitaleeconsulting.com/sitemap.rss",
+    "source": "probe",
+    "status": 200,
+    "location": null,
+    "saved": "raw/html/sitemap.rss.html"
+  }
+]

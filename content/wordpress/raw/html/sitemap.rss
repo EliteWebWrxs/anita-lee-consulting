@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This sitemap was dynamically generated on December 6, 2026 at 6:47 pm by All in One SEO v5.0.6.2 - the original SEO plugin for WordPress. -->
+
+<?xml-stylesheet type="text/css" href="//anitaleeconsulting.com/wp-content/plugins/all-in-one-seo-pack/app/Common/Views/sitemap/assets/sitemap.css?ver=5.0.6.2"?>
+
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+
+		<title>Anita Lee Consulting</title>
+		<link><![CDATA[https://anitaleeconsulting.com]]></link>
+		<description><![CDATA[Anita Lee Consulting]]></description>
+		<lastBuildDate><![CDATA[Fri, 28 Aug 2026 18:59:44 +0000]]></lastBuildDate>
+		<docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+		<atom:link href="https://anitaleeconsulting.com/sitemap.rss" rel="self" type="application/rss+xml" />
+		<ttl><![CDATA[60]]></ttl>
+
+		<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/]]></link>
+			<title>Home</title>
+			<pubDate><![CDATA[Fri, 28 Aug 2026 18:59:44 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/speaking/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/speaking/]]></link>
+			<title>Speaking</title>
+			<pubDate><![CDATA[Tue, 21 Jul 2026 19:27:45 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/consulting/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/consulting/]]></link>
+			<title>Consulting</title>
+			<pubDate><![CDATA[Wed, 08 Jul 2026 13:40:49 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/contact/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/contact/]]></link>
+			<title>Contact</title>
+			<pubDate><![CDATA[Thu, 18 Jun 2026 02:13:27 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/about/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/about/]]></link>
+			<title>About</title>
+			<pubDate><![CDATA[Thu, 18 Jun 2026 01:39:40 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/shop/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/shop/]]></link>
+			<title>Shop</title>
+			<pubDate><![CDATA[Thu, 11 Jun 2026 20:48:00 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/product/grieving-with-grace/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/product/grieving-with-grace/]]></link>
+			<title>Grieving with Grace</title>
+			<pubDate><![CDATA[Wed, 10 Jun 2026 17:27:23 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/product/29-11-speaks-journal/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/product/29-11-speaks-journal/]]></link>
+			<title>29-11 Speaks Journal</title>
+			<pubDate><![CDATA[Wed, 10 Jun 2026 17:27:23 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/product/29-11-speaks-tumbler/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/product/29-11-speaks-tumbler/]]></link>
+			<title>29-11 Speaks Tumbler</title>
+			<pubDate><![CDATA[Wed, 10 Jun 2026 17:27:23 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/terms-2/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/terms-2/]]></link>
+			<title>Terms and Conditions</title>
+			<pubDate><![CDATA[Tue, 09 Jun 2026 13:59:45 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/terms/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/terms/]]></link>
+			<title>Terms and Conditions</title>
+			<pubDate><![CDATA[Tue, 09 Jun 2026 13:59:45 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/privacy/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/privacy/]]></link>
+			<title>Privacy Policy</title>
+			<pubDate><![CDATA[Tue, 09 Jun 2026 13:59:45 +0000]]></pubDate>
+		</item>
+					<item>
+			<guid><![CDATA[https://anitaleeconsulting.com/privacy-2/]]></guid>
+			<link><![CDATA[https://anitaleeconsulting.com/privacy-2/]]></link>
+			<title>Privacy Policy</title>
+			<pubDate><![CDATA[Tue, 09 Jun 2026 13:59:45 +0000]]></pubDate>
+		</item>
+				</channel>
+</rss>
