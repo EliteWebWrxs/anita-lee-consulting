@@ -1,0 +1,122 @@
+from,to,status,notes
+/home,/,301,Duplicate home. Live server already 301s to / (verified). Keep.
+/home/,/,301,Same as /home.
+/about/,/about,301,About. Trailing slash dropped (new site uses no trailing slash).
+/consulting/,/consulting,301,Consulting. Trailing slash dropped (new site uses no trailing slash).
+/speaking/,/speaking,301,Speaking. Trailing slash dropped (new site uses no trailing slash).
+/contact/,/contact,301,Contact form page. Trailing slash dropped (new site uses no trailing slash).
+/privacy/,/privacy,301,Legal. Content must be rewritten before launch (research 2.2).
+/privacy-2/,/privacy,301,"Duplicate privacy page. Live server returns 200 (duplicate content), so a redirect is needed."
+/terms/,/terms,301,Legal.
+/terms-2/,/terms,301,Duplicate terms page.
+/my-account/,/sign-in,301,WooCommerce account page. Only 301 if the member area ships; else 410.
+/cart/,,410,WooCommerce cart. No equivalent. Gone. (Handled by proxy; next.config redirects cannot return 410.)
+/checkout/,,410,WooCommerce checkout. No equivalent. New checkout is Stripe-hosted.
+/shop/,,410,"DEFAULT = shop retired. If Anita keeps the book, change to 301 /books/grieving-with-grace. If a shop is kept, 301 /shop."
+/shop/feed/,,410,Shop RSS feed.
+/product/29-11-speaks-journal/,,410,"Off-strategy journal. Gone. If Anita sells it elsewhere, 301 there instead. [NEEDED: decision]"
+/product/29-11-speaks-tumbler/,,410,"Off-strategy tumbler. Gone. If Anita sells it elsewhere, 301 there instead. [NEEDED: decision]"
+/product/grieving-with-grace/,,410,DEFAULT = retired. Change to 301 /books/grieving-with-grace if she keeps selling the book. [NEEDED: decision]
+/product-category/books/,,410,Product category archive (in sitemap). Thin; no equivalent.
+/product-category/journals/,,410,Product category archive (in sitemap). Thin; no equivalent.
+/product-category/retail/,,410,Product category archive (in sitemap). Thin; no equivalent.
+/product-category/uncategorized/,,410,"Product category archive (not in sitemap, exists in API)."
+/product-tag/book/,,410,Product tag archive (thin).
+/product-tag/comfort-gift/,,410,Product tag archive (thin).
+/product-tag/coping-with-loss/,,410,Product tag archive (thin).
+/product-tag/daily-journal/,,410,Product tag archive (thin).
+/product-tag/daily-motivation/,,410,Product tag archive (thin).
+/product-tag/encouragement-gift/,,410,Product tag archive (thin).
+/product-tag/encourangement/,,410,Product tag archive (thin).
+/product-tag/goal-setting/,,410,Product tag archive (thin).
+/product-tag/goal-setter-gift/,,410,Product tag archive (thin).
+/product-tag/grief/,,410,Product tag archive (thin).
+/product-tag/grief-journey/,,410,Product tag archive (thin).
+/product-tag/grief-support/,,410,Product tag archive (thin).
+/product-tag/grieving/,,410,Product tag archive (thin).
+/product-tag/hot-and-cold-tumbler/,,410,Product tag archive (thin).
+/product-tag/inspirational-gift/,,410,Product tag archive (thin).
+/product-tag/lined-journal/,,410,Product tag archive (thin).
+/product-tag/loss-and-healing/,,410,Product tag archive (thin).
+/product-tag/motivational-drinkware/,,410,Product tag archive (thin).
+/product-tag/motivational-gift-plans-and-purpose/,,410,Product tag archive (thin).
+/product-tag/reflection-journal/,,410,Product tag archive (thin).
+/product-tag/reusable-straw/,,410,Product tag archive (thin).
+/product-tag/travel-tumbler/,,410,Product tag archive (thin).
+/category/uncategorized/,/blog,301,Category archive; noindex on live site. No posts exist.
+/author/anita2911/,/about,301,Author archive (200 on live site). Person entity lives on /about.
+/feed/,/blog/feed.xml,301,Sitewide RSS. New blog feed. Only keep if the feed ships; else 410.
+/comments/feed/,,410,Comments feed; comments not used.
+/sitemap_index.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/wp-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/page-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/post-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/product-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/product_cat-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/product_tag-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
+/sitemap.rss,,410,"AIOSEO RSS sitemap, listed in old robots.txt."
+/?post_type=popup&p=181,/book,301,"Popup Maker ""Book A Discovery Call"". Needs query-string matching (has: query). Low value; can be dropped."
+/?post_type=popup&p=180,,410,Popup Maker sample popup. Query-string match.
+/clinician-to-ceo-medspa-profit-plan-challenge-hero-2/,/clinician-to-ceo,301,Challenge promo image attachment page.
+/clinician-to-ceo-medspa-profit-plan-challenge-hero/,/clinician-to-ceo,301,Challenge promo image attachment page.
+/medspa-profit-plan-challenge-promotional-graphic/,/clinician-to-ceo,301,Challenge promo image attachment page.
+/anita-lee-consulting-logo-1/,/,301,Logo attachment page.
+/anita-lee-consulting-logo-3/,/,301,Logo attachment page.
+/brandingsessionpart2-69/,/about,301,Portrait/branding photo attachment page.
+/brandingsessionpart2-38/,/about,301,Portrait/branding photo attachment page.
+/brandinganita-96/,/about,301,Portrait/branding photo attachment page.
+/brandingsessionpart2-19/,/about,301,Portrait/branding photo attachment page.
+/anita-lee-consulting-founder-scaled-1/,/about,301,Portrait/branding photo attachment page.
+/anita-lee-consulting-founder/,/about,301,Portrait/branding photo attachment page.
+/coach-anita-scaled-1/,/about,301,Portrait/branding photo attachment page.
+/coach-anita/,/about,301,Portrait/branding photo attachment page.
+/anita-in-the-office/,/about,301,Portrait/branding photo attachment page.
+/anita-with-mic-2/,/speaking,301,Speaking/event photo attachment page.
+/sundresses-and-sneakers-brunch-1-1/,/speaking,301,Speaking/event photo attachment page.
+/sundresses-and-sneakers-brunch-2/,/speaking,301,Speaking/event photo attachment page.
+/anitas-hand-with-mic-1-1/,/speaking,301,Speaking/event photo attachment page.
+/anitas-hand-with-mic-2/,/speaking,301,Speaking/event photo attachment page.
+/anitas-hand-with-mic/,/speaking,301,Speaking/event photo attachment page.
+/sundresses-and-sneakers-meet-and-greet/,/speaking,301,Speaking/event photo attachment page.
+/sundresses-and-sneakers-brunch/,/speaking,301,Speaking/event photo attachment page.
+/anita-lee-consulting-logo-2/,/,301,Logo attachment page.
+/anita-lee-consulting-logo/,/,301,Logo attachment page.
+/anita-lee-1/,/about,301,Portrait/branding photo attachment page.
+/anita-lee/,/about,301,Portrait/branding photo attachment page.
+/?attachment_id=66,,410,Product image attachment (query-string form). Live site 301s to the image file.
+/?attachment_id=64,,410,Product image attachment (query-string form). Live site 301s to the image file.
+/?attachment_id=62,,410,Product image attachment (query-string form). Live site 301s to the image file.
+/woocommerce-placeholder/,,410,WooCommerce placeholder image.
+/intent_vs_intention_short_/,,410,"Video attachment (intent_vs_intention_short_.mp4). If reused as blog/speaking video, 301 to that page."
+/anita-lee-empowerment-brunch-audience/,/speaking,301,Speaking/event photo attachment page.
+/anita-with-mic/,/speaking,301,Speaking/event photo attachment page.
+/white-collar-workers-are-meeting-at-meeting-room/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/multiethnic-journalists-during-press-campaign-in-conference-room/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/cheerful-female-pharmacist-talks-with-customer/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/man-with-resume-under-his-arm-arrives-for-interview/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/senior-businessman-holding-digital-tablet-and-looking-at-camera/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/business-people-applauding-presentation-at-diversity-conference-2/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/group-of-business-people-gather-together-for-business-meeting-and-presentation/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/business-people-having-corporate-meeting-in-modern-conference-room/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/group-of-white-collar-workers-are-meeting-in-meeting-room/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/professional-businesswoman-on-phone-in-modern-office-holding-clipboard-and-looking-out-window/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/from-the-other-side/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/confident-business-woman-smiling-in-modern-office-corridor-casual-yet-professional-portrait/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/presenting-a-new-business-concept/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/coworkers-talking-on-business-meeting-on-office/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/arab-guide-addressing-diverse-tourists-in-auditorium/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/business-people-applauding-presentation-at-diversity-conference/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/creative-team-brainstorming-with-sticky-notes-in-office/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/african-american-and-caucasian-project-managers-using-kanban-technique/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/inspirational-female-keynote-speaker/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/hispanic-woman-politician-gesturing-while-addressing-voters-at-podium/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/wide-shot-of-multiethnic-business-team-talking-at-meeting-table-3/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/discussions-between-business-colleagues-3/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/positive-audience-reactions/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/business-conference-participants-listening-to-a-young-womans-speech/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/discussions-between-business-colleagues-2/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/wide-shot-of-multiethnic-business-team-talking-at-meeting-table-2/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/discussions-between-business-colleagues/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/wide-shot-of-multiethnic-business-team-talking-at-meeting-table/,,410,Stock photo attachment page. Live site 301s to the image file; no destination page.
+/wp-content/uploads/*,,410,Media files (61 library items). Not individually redirected. Re-host used images on the new site; unused stock images go Gone. Optionally keep the logo and portrait paths alive in /public if external sites hotlink them. [NEEDED: check backlinks]
+/wp-json/*,,410,WordPress REST API. Return 404/410; do not redirect.
