@@ -84,8 +84,6 @@ Anita is the author of *Grieving With Grace: You Don't Have to Be Strong Here*, 
 > "This book is relatable and full of wisdom and warmth. The author addresses some of the realities of grief that we don't acknowledge or allow ourselves to feel. I recommend this book to everyone. Even in your grief you can help someone else. Thank you Anita Lee for helping me!"
 > Juanita, via Amazon
 
-**Link:** [NEEDED: where to buy the book: keep a `/books/grieving-with-grace` page, link to Amazon, or neither (seo-plan 2.4)]
-
 **Cover alt:** Cover of *Grieving With Grace: You Don't Have to Be Strong Here* by Anita Lee.
 
 ## In the room
@@ -98,8 +96,6 @@ Anita is the author of *Grieving With Grace: You Don't Have to Be Strong Here*, 
 > Brunch attendee, Sundresses & Sneakers Empowerment Brunch
 
 **Photo alt:** Women at Anita Lee's Sundresses & Sneakers Empowerment Brunch applauding, with teal gift bags on the tables.
-
-[NEEDED: one line on what the brunch is and when it ran, if Anita wants it described]
 
 ## Close
 

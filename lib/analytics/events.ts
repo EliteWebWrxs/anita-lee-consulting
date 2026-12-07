@@ -38,7 +38,8 @@ export type EventMap = {
 export type EventName = keyof EventMap;
 type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
 
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || null;
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim() || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || null;
 export const GA_DEBUG = process.env.NEXT_PUBLIC_GA_DEBUG === "on";
 
 /** Drops PII-looking values (emails, long free text). Arrays of items are checked field by field. */

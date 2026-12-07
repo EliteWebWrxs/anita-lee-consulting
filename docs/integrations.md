@@ -329,7 +329,7 @@ Env: `RESEND_API_KEY`, `EMAIL_FROM` (e.g. `Anita Lee <hello@mail.…>`), `EMAIL_
 - **The success page never fires `purchase`**, so there are no duplicates.
 - No PII in any event (no email, name, or intake answers).
 - Consent mode / cookie banner is the analytics-analyst's call. If analytics consent is denied, we still send the server `purchase` without `client_id` linkage, or skip it, per their plan.
-- Env: `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `GA4_API_SECRET` (server).
+- Env: `NEXT_PUBLIC_GA4_MEASUREMENT_ID`, `GA4_API_SECRET` (server).
 
 ---
 
@@ -398,7 +398,7 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET_KEY=
 
 # GA4 (test property or debug)
-NEXT_PUBLIC_GA_MEASUREMENT_ID=
+NEXT_PUBLIC_GA4_MEASUREMENT_ID=
 GA4_API_SECRET=
 
 # Jobs

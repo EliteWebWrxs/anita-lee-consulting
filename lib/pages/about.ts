@@ -10,8 +10,8 @@ export const ABOUT: {
   why: { heading: string; quote: string; body: string; story: string; imageAlt: string };
   seal: { heading: string; body: string; arcs: { name: string; meaning: string }[]; line: string };
   how: { heading: string; body: string; values: string[] };
-  book: { title: string; body: string; testimonials: Testimonial[]; link: string; coverAlt: string };
-  inPerson: { heading: string; body: string; testimonial: Testimonial; imageAlt: string; brunchNote: string };
+  book: { title: string; body: string; testimonials: Testimonial[]; coverAlt: string };
+  inPerson: { heading: string; body: string; testimonial: Testimonial; imageAlt: string };
   close: { heading: string; body: string; primary: PageLink; secondary: PageLink; link: PageLink };
   jobTitle: string;
 } = {
@@ -76,7 +76,6 @@ export const ABOUT: {
         attribution: "Juanita, via Amazon",
       },
     ],
-    link: "[NEEDED: where to buy the book: keep a `/books/grieving-with-grace` page, link to Amazon, or neither (seo-plan 2.4)]",
     coverAlt: "Cover of Grieving With Grace: You Don't Have to Be Strong Here by Anita Lee.",
   },
   inPerson: {
@@ -87,7 +86,6 @@ export const ABOUT: {
       attribution: "Brunch attendee, Sundresses & Sneakers Empowerment Brunch",
     },
     imageAlt: "Women at Anita Lee's Sundresses & Sneakers Empowerment Brunch applauding, with teal gift bags on the tables.",
-    brunchNote: "[NEEDED: one line on what the brunch is and when it ran, if Anita wants it described]",
   },
   close: {
     heading: "Start the conversation.",

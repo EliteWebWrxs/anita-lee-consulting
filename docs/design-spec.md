@@ -484,7 +484,7 @@ Anything else asking for a circle gets a rectangle.
 - viewBox 0 0 32 32. Outer circle r=13.5 stroke 3; inner circle r=9.5 stroke 1; dots r=1.6 at (2.5,16) and (29.5,16).
 - Light: outer teal, inner ink, dots teal.
 - On deep teal: outer aqua, inner paper, dots aqua. The brand teal on deep teal is about 1.75:1, so it can't be used there.
-- Favicon: `app/icon.svg` (light) plus a 180 px `apple-icon.png` on paper.
+- Favicon: `app/icon.svg` uses the ring motif in brass and paper on a rounded deep-teal tile, with strokes sized for browser tabs. `app/favicon.ico` includes 16, 32 and 48 px fallbacks; `app/apple-icon.png` is 180 px in the same design.
 
 **Wordmark (beside RingMark)**
 - "Anita Lee" in serif 600, 1.125 rem, over "CONSULTING" in sans 600, 0.6875 rem, uppercase, tracking 0.2em (a logotype, so the small size is acceptable).

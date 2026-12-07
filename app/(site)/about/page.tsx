@@ -175,11 +175,6 @@ export default async function AboutPage() {
             </h2>
             <p className="mt-4 max-w-[62ch]">{book.body}</p>
             <TestimonialList items={book.testimonials} className="mt-10" />
-            {isRenderable(book.link) && (
-              <div className="mt-8">
-                <ContentText text={book.link} />
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -192,11 +187,6 @@ export default async function AboutPage() {
               {inPerson.heading}
             </h2>
             <p className="mt-4 max-w-[52ch]">{inPerson.body}</p>
-            {isRenderable(inPerson.brunchNote) && (
-              <div className="mt-4">
-                <ContentText text={inPerson.brunchNote} />
-              </div>
-            )}
             <TestimonialList items={[inPerson.testimonial]} className="mt-10" />
           </div>
           <div className="relative col-span-4 mt-10 aspect-[3/2] w-full max-w-[640px] md:col-span-8 lg:col-span-6 lg:col-start-7 lg:mt-0">

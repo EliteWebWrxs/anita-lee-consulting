@@ -319,7 +319,7 @@ Two options:
 
 Recommendation: **`gtag` via `next/script` with a manual page view**, because Consent Mode default ordering and query-string scrubbing are required. Only one of the two may be present (duplicate tags double count).
 
-Env vars: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (public), `GA4_API_SECRET` (server only; never `NEXT_PUBLIC_`). Placeholders go in `.env.local` listing, no values in chat. Only load GA when `VERCEL_ENV === 'production'`; preview and local use a separate dev stream or nothing, so preview traffic does not hit production data.
+Env vars: `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (public), `GA4_API_SECRET` (server only; never `NEXT_PUBLIC_`). Placeholders go in `.env.local` listing, no values in chat. Only load GA when `VERCEL_ENV === 'production'`; preview and local use a separate dev stream or nothing, so preview traffic does not hit production data.
 
 ### 9.2 Page views
 
