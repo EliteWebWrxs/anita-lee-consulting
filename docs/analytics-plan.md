@@ -319,7 +319,7 @@ Two options:
 
 Recommendation: **`gtag` via `next/script` with a manual page view**, because Consent Mode default ordering and query-string scrubbing are required. Only one of the two may be present (duplicate tags double count).
 
-Env vars: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (public), `GA_API_SECRET` (server only; never `NEXT_PUBLIC_`). Placeholders go in `.env.local` listing, no values in chat. Only load GA when `VERCEL_ENV === 'production'`; preview and local use a separate dev stream or nothing, so preview traffic does not hit production data.
+Env vars: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (public), `GA4_API_SECRET` (server only; never `NEXT_PUBLIC_`). Placeholders go in `.env.local` listing, no values in chat. Only load GA when `VERCEL_ENV === 'production'`; preview and local use a separate dev stream or nothing, so preview traffic does not hit production data.
 
 ### 9.2 Page views
 
@@ -375,7 +375,7 @@ Single module `lib/analytics/events.ts`:
 | 1 | Create the GA4 property and a Web data stream under Anita's Google account; developer invited as Editor | owner |
 | 2 | Create a second property or stream for staging/test so QA does not pollute production | owner / code |
 | 3 | Set data retention to 14 months, turn off Google signals, turn off ad personalization, keep Enhanced Measurement on but disable site search and file downloads if our own events cover them | owner |
-| 4 | Create an MP API secret for the stream; store as `GA_API_SECRET` in Vercel env (production) and `.env.local` placeholder | owner creates, code stores |
+| 4 | Create an MP API secret for the stream; store as `GA4_API_SECRET` in Vercel env (production) and `.env.local` placeholder | owner creates, code stores |
 | 5 | Register custom dimensions (7.2) before launch | owner or developer |
 | 6 | Mark the seven key events (2.1) after they first appear | owner |
 | 7 | Add internal-traffic filter (developer and Anita IPs) | owner |
