@@ -11,7 +11,7 @@ export const CALCULATOR = {
   heading: "MedSpa Profit Calculator",
   subhead:
     "Put in your services, prices and monthly costs. See an estimate of what's left each month, your margin, and how many services it takes to cover your fixed costs.",
-  privacy: "Your numbers aren't saved or sent anywhere. [NEEDED: developer to confirm before publishing]",
+  privacy: "Your numbers are used to calculate your estimate. A summary is emailed to Anita only if you submit the optional follow-up form below.",
   disclaimerChip: "Estimate, not advice →",
   howTo: [
     "Add each service you offer or plan to offer.",
@@ -122,7 +122,6 @@ export const CALCULATOR = {
       body: "Before you rely on that, check the inputs that are easy to underestimate: product cost per service, provider pay, insurance, and the months when bookings are slower. An estimate is only as good as the numbers in it.",
     },
   } satisfies Record<ResultBand, { lead: string; body: string }>,
-  bandsNeeded: "[NEEDED: Anita to approve band edges (10%, 20%) and these explanations. REVIEW: Anita/attorney: confirm none of these read as financial advice.]",
   breakEven: {
     computed: (n: string, revenue: string) => ({ lead: `Break-even: about ${n} services a month`, tail: ` (about ${revenue} in revenue) at your current mix of services. Below that, the month is a loss.` }),
     above: (current: string, diff: string) => `You're estimated at ${current} services a month, ${diff} above break-even.`,
@@ -143,18 +142,15 @@ export const CALCULATOR = {
       "Break-even assumes your current mix of services stays the same.",
       "The calculator doesn't include taxes, owner pay, loan principal beyond the payment you entered, one-time startup costs, or seasonal changes.",
     ],
-    needed: "[NEEDED: Anita to approve the assumptions (tools-logic 3, item 4)]",
   },
   disclaimer: {
-    needed: "[NEEDED: Anita/attorney review]",
     lead: "This is an estimate.",
     body: "It's based only on the numbers you entered and a few simple assumptions. It isn't financial, tax, accounting or legal advice, and it isn't a prediction of what your business will earn. Real results depend on many things this calculator doesn't include. Talk to a qualified accountant before you make financial decisions.",
   },
   capture: {
-    heading: "Want the worksheet and a guide to reading your numbers?",
-    body: "We'll email you a short guide plus the startup checklist. Your numbers stay here; they aren't sent.",
-    button: "Email me the guide",
-    needed: "[NEEDED: the \"guide to reading your numbers\" doesn't exist yet. Either write it as a Mailchimp email (not lesson content) or change the offer to the checklist only.]",
+    heading: "Talk through your numbers with Anita",
+    body: "Share your estimate with Anita and sign up for emails about building your business.",
+    button: "Share my results with Anita",
   },
   next: {
     heading: "Numbers are the start, not the plan.",

@@ -8,7 +8,6 @@ import { QUIZ } from "@/lib/pages/quiz";
 import { routes, TOOL_SLUGS } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { webApplicationGraph } from "@/lib/seo/schema";
-import { QUIZ_CONTENT_STATUS } from "@/lib/tools/readiness-quiz";
 import { buttonClass } from "@/components/ui/button";
 
 const PATH = routes.freeResource(TOOL_SLUGS.quiz);
@@ -56,9 +55,6 @@ export default function QuizPage() {
             <ReadinessQuiz />
           </div>
           <QuizDisclaimer className="mt-6 text-fg-muted" />
-          {isRenderable(QUIZ_CONTENT_STATUS) && (
-            <div className="mt-4 text-small text-fg-muted"><ContentText text={QUIZ_CONTENT_STATUS} /></div>
-          )}
         </div>
       </section>
     </>

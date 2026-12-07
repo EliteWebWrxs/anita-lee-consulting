@@ -1,5 +1,7 @@
 # "Are You Ready to Own a Practice?" self-check `/resources/practice-ownership-readiness-quiz`
 
+Approved in full by the user on 2026-12-07: current questions, wording, scoring, thresholds, stage-to-arc mapping, results, disclaimer, styling and follow-up form. The alternative wording suggestions at the end remain unapplied; the current version is approved.
+
 Logic: `docs/tools-logic.md` section 2 and `lib/tools/readiness-quiz/questions.ts`. Question ids, option ids, option order and points are unchanged below. Only wording changed. Wording changes I'd make that **would** affect scoring are listed separately at the end.
 
 Rules: the result reports a **stage**, never "ready", "not ready" or "allowed". No state-specific answers.
@@ -19,7 +21,7 @@ Rules: the result reports a **stage**, never "ready", "not ready" or "allowed". 
 - **Subhead:** Nobody can answer that for you in 11 questions. What this can do is show where you are now, across five areas, and which one to work on next.
 - **Five areas:** Clinical and licensing groundwork · Money · Business skills · Support · Your market
 - **Button:** Start the self-check
-- **Note:** No email needed to see your result. Your answers aren't stored or sent anywhere. [NEEDED: developer to confirm]
+- **Note:** No email needed to see your result. Share a summary with Anita only if you submit the optional follow-up form. Individual answers aren't emailed or saved.
 - **Disclaimer link:** This is a self-reflection tool, not advice →
 
 ## Question screen chrome
@@ -38,25 +40,25 @@ Rules: the result reports a **stage**, never "ready", "not ready" or "allowed". 
 - c) I've decided to open one, and I'm planning or setting it up
 - d) I already own and run a practice or health business
 
-**2. `clinical-experience`** How much hands-on experience do you have with the services you'd want to offer? [REVIEW: Anita/attorney] (clinical scope)
+**2. `clinical-experience`** How much hands-on experience do you have with the services you'd want to offer?  (clinical scope)
 - a) I haven't started training in them yet (0)
 - b) I'm training in them, or I'm new to providing them (1)
 - c) I provide them regularly in my current role (2)
 - d) I provide them regularly and also train or lead others (3)
 
-**3. `state-rules`** Have you looked into what your state requires for the business you have in mind? For example: who can own it, supervision, or medical director rules. [REVIEW: Anita/attorney] (licensing)
+**3. `state-rules`** Have you looked into what your state requires for the business you have in mind? For example: who can own it, supervision, or medical director rules.  (licensing)
 - a) Not yet (0)
 - b) I know the rules vary by state, but I haven't looked into mine (1)
 - c) I've read up on it myself (2)
 - d) I've gone over it with a healthcare attorney or advisor (3)
 
-**4. `personal-runway`** If the business made little or no profit for the first several months, how would you pay your personal bills? [REVIEW: Anita/attorney] (financial)
+**4. `personal-runway`** If the business made little or no profit for the first several months, how would you pay your personal bills?  (financial)
 - a) I haven't thought about it yet (0)
 - b) I have a rough idea (1)
 - c) I have savings or other income set aside, but I haven't counted the months (2)
 - d) I have a written plan for how many months I can cover (3)
 
-**5. `startup-costs`** How clear are you on your startup costs: space, equipment, insurance, software and supplies? [REVIEW: Anita/attorney] (financial)
+**5. `startup-costs`** How clear are you on your startup costs: space, equipment, insurance, software and supplies?  (financial)
 - a) I don't know yet (0)
 - b) I have a rough guess (1)
 - c) I've listed them and gathered some quotes (2)
@@ -121,7 +123,7 @@ Level labels on each bar: **early** → "Early days" · **building** → "Buildi
 **Layout order:** stage name and arc → what it means → your focus area → your strongest area → 3 next steps → email capture → next offer → disclaimer.
 
 **Shared heading:** Where you are today
-**Arc caption:** You're on the **{Align / Build / Create}** part of the circle. [NEEDED: Anita to confirm stage-to-arc mapping: Exploring and Planning on Align, Launching on Build, Scaling on Create]
+**Arc caption:** You're on the **{Align / Build / Create}** part of the circle.
 
 ### Stage: Exploring (`stage_exploring`)
 
@@ -174,12 +176,12 @@ Edge: someone who chose status **a** (curious) but scored 70%+ is capped at Plan
 **Heading:** Your focus area: {display label}
 **Ties:** if more than one area is lowest, show the first in the order clinical, financial, business, support, market, with the line: "{Area} is tied with {other areas}. Start with any of them."
 
-**Clinical and licensing groundwork** [REVIEW: Anita/attorney]
+**Clinical and licensing groundwork**
 Before money and marketing, know what your state and your licence allow for the business you have in mind. That answer can change your structure, your services and who you need on your team.
 One step: write down three questions about ownership, supervision and the services you plan to offer, and take them to a healthcare attorney in your state.
 Link: The startup checklist has the questions → (Align, section 2)
 
-**Money** [REVIEW: Anita/attorney]
+**Money**
 Money questions are easier to face early, while they're still on paper. Knowing your startup costs and your personal runway won't make the numbers bigger, but it will make them clear.
 One step: list your startup costs, then work out how many months of personal bills you could cover with no income from the business. Talk it through with an accountant.
 Link: Run your numbers → (calculator)
@@ -212,11 +214,12 @@ Link: Get the startup checklist → (Create, section 10)
 
 ### Email capture
 
-- **Heading:** Get your next steps by email
-- **Body:** We'll send the three steps for your stage, plus the startup checklist. Your answers aren't sent, only your stage.
-- **Button:** Email me my next steps
-- `form_location: quiz_result`; adds `stage_<stage>`
-- **Success:** Check your inbox to confirm, and your next steps will follow.
+- **Heading:** Talk about your next steps with Anita
+- **Body:** Share your stage, overall score and suggested focus with Anita, and sign up for emails about building your business.
+- **Button:** Share my results with Anita
+- `form_location: quiz_result`; adds `stage_<stage>` in Mailchimp.
+- Anita receives the contact details, stage, overall score and suggested focus by email. Individual answers aren't emailed. Mailchimp receives contact details and tags, without the score or focus.
+- **Success:** Your results have been shared with Anita. Check your inbox to confirm your email subscription.
 
 ### Retake
 
@@ -225,16 +228,16 @@ Link: Get the startup checklist → (Create, section 10)
 
 ### Disclaimer (on the landing and the result, readable size)
 
-[REVIEW: Anita/attorney] This self-check is for reflection. It isn't legal, financial, licensing or career advice, and it can't tell you whether you may own or run a practice where you live. Rules differ by state and by licence. Check with a qualified healthcare attorney before you decide.
+ This self-check is for reflection. It isn't legal, financial, licensing or career advice, and it can't tell you whether you may own or run a practice where you live. Rules differ by state and by licence. Check with a qualified healthcare attorney before you decide.
 
 ---
 
 ## Wording changes that would affect scoring (not applied)
 
-Listed for Anita and the developer to decide. None is in the wording above.
+Historical suggestions, not applied. The user approved the current wording and scoring on 2026-12-07.
 
 1. **Q8 `home-support` order.** "They have concerns" (1) scores above "I haven't talked with them yet" (0). Having the conversation is progress, so the order is defensible, but some people will read it as being rewarded for a family that disagrees. Options: score both 0; or reword b) to "We've talked, and they have questions" (same score, softer). Rewording changes how people self-select, so it counts here.
-2. **Q2 `clinical-experience` belongs to "Clinical and licensing groundwork".** It measures hands-on skill, which isn't business readiness and may depend on scope rules. An NP planning a wellness practice outside their current specialty scores low for reasons the business can solve with hiring. Consider rewording to "How familiar are you with the services you'd want your business to offer, whether you'd provide them or hire for them?" That changes what the options mean. [REVIEW: Anita/attorney]
+2. **Q2 `clinical-experience` belongs to "Clinical and licensing groundwork".** It measures hands-on skill, which isn't business readiness and may depend on scope rules. An NP planning a wellness practice outside their current specialty scores low for reasons the business can solve with hiring. Consider rewording to "How familiar are you with the services you'd want your business to offer, whether you'd provide them or hire for them?" That changes what the options mean.
 3. **Q11 `local-market` "near you".** Telehealth and online wellness businesses don't have a local market. Suggest "similar businesses near you, or online if you'll work remotely". Small change, but it lets remote planners score higher.
 4. **Owners (status d) answer future-tense questions.** Q4, Q5 and Q6 read as pre-launch. Stage is fixed at Scaling for owners, but these questions still decide their focus area. Suggest owner variants, e.g. Q5 "How clear are your monthly costs?" Needs a separate option set per audience, so it changes scoring logic.
 5. **Q9 `advisors`.** "A mentor or a peer group" (2) and "mentor plus professional advisors" (3) put an attorney and accountant at the top, which matches the regulatory advice elsewhere on the site. No change suggested; noted so it's a deliberate choice.

@@ -19,6 +19,7 @@ export function ThanksView({
   body,
   fileUrl,
   listFailed = false,
+  notificationFailed = false,
   resourceId,
 }: {
   /** Resource slug for resource_download. */
@@ -29,6 +30,7 @@ export function ThanksView({
   body?: RichTextValue | null;
   fileUrl?: string | null;
   listFailed?: boolean;
+  notificationFailed?: boolean;
 }) {
   const action = copy.action;
   return (
@@ -67,6 +69,7 @@ export function ThanksView({
           copy.confirmNote && <Alert className="mt-8 text-left">{THANKS_SHARED.confirmNote}</Alert>
         )}
 
+        {notificationFailed && <Alert role="status" className="mt-6 text-left">We couldn&apos;t notify Anita about your request. You can email info@anitaleeconsulting.com for follow-up.</Alert>}
         <section data-tone="dark" aria-label="Next step" className="mt-12 p-6 text-left md:p-8">
           {copy.next.heading && <h2 className="text-h3 font-semibold text-paper">{copy.next.heading}</h2>}
           {copy.next.body && <p className="mt-3 text-fog">{copy.next.body}</p>}

@@ -13,7 +13,7 @@ export const QUIZ = {
     "Nobody can answer that for you in 11 questions. What this can do is show where you are now, across five areas, and which one to work on next.",
   areas: ["Clinical and licensing groundwork", "Money", "Business skills", "Support", "Your market"],
   start: "Start the self-check",
-  note: "No email needed to see your result. Your answers aren't stored or sent anywhere. [NEEDED: developer to confirm]",
+  note: "No email needed to see your result. Share a summary with Anita only if you submit the optional follow-up form. Individual answers aren't emailed or saved.",
   disclaimerLink: "This is a self-reflection tool, not advice →",
   progress: (n: number, total: number) => `Question ${n} of ${total}`,
   back: "Back",
@@ -34,7 +34,6 @@ export const QUIZ = {
   result: {
     shared: "Where you are today",
     arcCaption: (arc: string) => ({ lead: "You're on the ", arc, tail: " part of the circle." }),
-    arcNeeded: "[NEEDED: Anita to confirm stage-to-arc mapping: Exploring and Planning on Align, Launching on Build, Scaling on Create]",
     /** Design-spec 4.15 eyebrow above the stage name. */
     eyebrow: "Your stage",
     nextSteps: "Next steps",
@@ -109,42 +108,36 @@ export const QUIZ = {
   } satisfies Record<Stage, { arc: string; heading: string; meaning: string; steps: string[]; primary: { label: string; href: string }; secondary: { label: string; href: string } | null }>,
   focus: {
     clinical: {
-      review: true,
       body: "Before money and marketing, know what your state and your licence allow for the business you have in mind. That answer can change your structure, your services and who you need on your team.",
       step: "One step: write down three questions about ownership, supervision and the services you plan to offer, and take them to a healthcare attorney in your state.",
       link: { label: "The startup checklist has the questions", href: "/resources/clinician-to-ceo-startup-checklist" },
     },
     financial: {
-      review: true,
       body: "Money questions are easier to face early, while they're still on paper. Knowing your startup costs and your personal runway won't make the numbers bigger, but it will make them clear.",
       step: "One step: list your startup costs, then work out how many months of personal bills you could cover with no income from the business. Talk it through with an accountant.",
       link: { label: "Run your numbers", href: "/resources/medspa-profit-calculator" },
     },
     business: {
-      review: false,
       body: "You're skilled at your clinical work. Pricing, bookkeeping, contracts and hiring are learnable skills too, and you don't need to master all of them before you open.",
       step: "One step: pick the one you're least sure about and find someone who does it well: an accountant, a mentor, a course.",
       link: { label: "See the challenge", href: "/clinician-to-ceo" },
     },
     support: {
-      review: false,
       body: "As an owner, the final decision is yours. The people at home and the advisors around you are who you lean on when the months get hard.",
       step: "One step: have one honest conversation this week, with the people at home or with an owner a few years ahead of you.",
       link: { label: "Book a call with Anita", href: "/book" },
     },
     market: {
-      review: false,
       body: "A business needs clients who want what you offer, at a price that works. Knowing who they are and what else they can choose from is what lets you stand out.",
       step: "One step: talk to three people who are the clients you want to serve. Ask what they look for and what they've paid before.",
       link: { label: "Get the startup checklist", href: "/resources/clinician-to-ceo-startup-checklist" },
     },
-  } satisfies Record<Dimension, { review: boolean; body: string; step: string; link: { label: string; href: string } }>,
-  reviewNeeded: "[NEEDED: Anita/attorney review]",
+  } satisfies Record<Dimension, { body: string; step: string; link: { label: string; href: string } }>,
   capture: {
-    heading: "Get your next steps by email",
-    body: "We'll send the three steps for your stage, plus the startup checklist. Your answers aren't sent, only your stage.",
-    button: "Email me my next steps",
-    success: "Check your inbox to confirm, and your next steps will follow.",
+    heading: "Talk about your next steps with Anita",
+    body: "Share your stage, overall score and suggested focus with Anita, and sign up for emails about building your business.",
+    button: "Share my results with Anita",
+    success: "Your results have been shared with Anita. Check your inbox to confirm your email subscription.",
   },
   disclaimer:
     "This self-check is for reflection. It isn't legal, financial, licensing or career advice, and it can't tell you whether you may own or run a practice where you live. Rules differ by state and by licence. Check with a qualified healthcare attorney before you decide.",

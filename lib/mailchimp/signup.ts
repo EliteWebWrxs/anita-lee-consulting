@@ -1,5 +1,6 @@
 import { isEmail, normalizeEmail, readText } from "@/lib/forms/validate";
 import { checkSpam } from "@/lib/forms/spam";
+import { parseResourceResult, type ResourceResult } from "@/lib/forms/resource-result";
 import { errorCode, logIntegration } from "@/lib/integrations/log";
 import type { MailchimpApi } from "./client";
 import { upsertSignup } from "./contacts";
@@ -18,6 +19,7 @@ export type SignupState = {
   errors?: { email?: string };
   /** Why a "blocked" result was blocked, so the form can show the matching content message. */
   reason?: "rate_limited" | "spam_check";
+  notificationFailed?: boolean;
 };
 
 export type SignupDeps = {
@@ -26,6 +28,7 @@ export type SignupDeps = {
   /** Looks up the Mailchimp tag of a free resource by slug (Sanity). null = no such resource. */
   resourceTag(slug: string): Promise<string | null>;
   fetchImpl?: typeof fetch;
+  notifyResource?(input: { email: string; firstName: string | null; resourceSlug: string | null; formLocation: string; result: ResourceResult | null }): Promise<void>;
 };
 
 export type SignupResult = SignupState & { resourceSlug: string | null; delivered: boolean };
@@ -61,11 +64,26 @@ export async function handleSignup(form: FormData, deps: SignupDeps): Promise<Si
     if (resourceTag === null) return { ...base, status: "invalid", message: "This resource isn’t available." };
   }
 
-  if (!deps.api) return { ...base, status: "not-configured", delivered: true };
+  const isTool = formLocation === "quiz_result" || formLocation === "calculator_result";
+  const summary = parseResourceResult(form.get("resourceResult"), formLocation);
+  if (isTool && !summary) return { ...base, status: "invalid", message: "Please run the tool again before sharing your results." };
+  let notificationFailed = false;
+  if (formLocation === "resource_landing" || isTool) {
+    try {
+      if (!deps.notifyResource) throw new Error("not_configured");
+      await deps.notifyResource({ email, firstName, resourceSlug, formLocation, result: summary });
+    } catch (error) {
+      notificationFailed = true;
+      logIntegration("resource.notification", { form: formLocation, outcome: "failed", error: errorCode(error) }, "error");
+    }
+  }
+  const delivery = { ...base, notificationFailed };
+
+  if (!deps.api) return { ...delivery, status: "not-configured", delivered: true };
 
   const leadSource = readText(form, "leadSource", 40);
   const interest = readText(form, "interest", 40);
-  const quizStage = readText(form, "quizStage", 40);
+  const quizStage = summary?.kind === "quiz" ? summary.stage : readText(form, "quizStage", 40);
   const tags = signupTags({
     formLocation,
     leadSource: isLeadSource(leadSource) ? leadSource : resourceSlug ? "resource" : "newsletter",
@@ -77,9 +95,9 @@ export async function handleSignup(form: FormData, deps: SignupDeps): Promise<Si
   try {
     const outcome = await upsertSignup(deps.api, { email, firstName, tags, ip: deps.ip });
     logIntegration("mailchimp.signup", { form: formLocation, outcome });
-    return { ...base, status: "done", delivered: true };
+    return { ...delivery, status: "done", delivered: true };
   } catch (error) {
     logIntegration("mailchimp.signup", { form: formLocation, outcome: "failed", error: errorCode(error) }, "error");
-    return { ...base, status: "error", delivered: true };
+    return { ...delivery, status: "error", delivered: true };
   }
 }

@@ -108,14 +108,14 @@ Marker counts in `docs/content/` (lines containing a marker, excluding this READ
 - [ ] 48. If the challenge is between cohorts: waitlist wording for email 5
 
 ### Free tools
-- [ ] 49. Approve calculator band edges (10%, 20%) and the band explanations
-- [ ] 50. Approve calculator assumptions (hourly pay as fixed, % pay on gross, processing on all revenue, current service mix)
-- [ ] 51. Approve example values for the calculator, or no example
-- [ ] 52. The "guide to reading your numbers" offered after the calculator: write it as an email, or offer the checklist only
+- [x] 49. Calculator band edges (10%, 20%) and band explanations — approved by the user 2026-12-07.
+- [x] 50. Calculator assumptions (hourly pay as fixed, % pay on gross, processing on all revenue, current service mix) — approved by the user 2026-12-07.
+- [x] 51. Calculator example values — approved by the user 2026-12-07.
+- [x] 52. Calculator follow-up now shares a summary with Anita and signs up through Mailchimp; no guide promised — approved by the user 2026-12-07.
 - [ ] 53. Confirm the Align/Build/Create grouping of the checklist
-- [ ] 54. Confirm stage-to-arc mapping (Exploring and Planning on Align, Launching on Build, Scaling on Create)
-- [ ] 55. Decide the 6 scoring-affecting quiz suggestions (`resources/readiness-quiz.md`, end)
-- [ ] 56. Keep the quiz name "Are You Ready to Own a Practice?" or use the alternative
+- [x] 54. Stage-to-arc mapping (Exploring and Planning on Align, Launching on Build, Scaling on Create) — approved by the user 2026-12-07.
+- [x] 55. Current quiz wording and scoring approved by the user 2026-12-07; alternative suggestions remain unapplied.
+- [x] 56. Current quiz name "Are You Ready to Own a Practice?" — approved by the user 2026-12-07.
 - [ ] 57. Checklist page count once laid out
 
 ## Checklist for Anita and her attorney: REVIEW
@@ -133,17 +133,17 @@ Marker counts in `docs/content/` (lines containing a marker, excluding this READ
 - [ ] R11. Footer entity description (reused in schema and bios)
 - [ ] R12. Cookie banner wording, "no selling of data", and whether Stripe/Cal.com need consent
 - [ ] R13. Startup checklist: employment-contract item, all of "The rules for your state and your licence", structure and registration, money, insurance, lease, HIPAA, clinical operations, cancellation/refund policies, advertising rules, employee vs contractor, cover disclaimer, landing "what it isn't"
-- [ ] R14. Calculator: medical director help text, band explanations, assumptions, disclaimer
-- [ ] R15. Quiz: Q2 (clinical scope), Q3 (licensing), Q4 and Q5 (financial), Clinical and Money focus-area copy, disclaimer, the Q2 scoring suggestion
+- [x] R14. Calculator medical director help text, band explanations, assumptions and disclaimer — approved by the user 2026-12-07.
+- [x] R15. Current quiz questions, scoring, focus-area copy and disclaimer — approved by the user 2026-12-07; alternative wording remains unapplied.
 - [ ] R16. Welcome email 3 in full (state rules), email 4 calculator framing
 - [ ] R17. Email footer: mailing address and disclaimer line
 - [ ] R18. Legal pages themselves (privacy, terms, refund policy) are out of scope for this copy and must come from Anita or her attorney (intake Q10)
 
 ## Developer confirmations
 
-- [ ] D1. Calculator never stores or sends typed numbers (copy says so in four places)
-- [ ] D2. Quiz answers not stored or sent, only the stage
-- [ ] D3. What the calculator thank-you email actually contains
+- [x] D1. Calculator does not save results in the site database; optional follow-up emails revenue, cost and profit totals to Anita. Verified 2026-12-07.
+- [x] D2. Individual quiz answers are not saved or emailed; optional follow-up shares stage, score and focus with Anita, and contact details and stage with Mailchimp. Verified 2026-12-07.
+- [x] D3. Calculator submission emails the summary to Anita and adds the contact to Mailchimp; no automatic visitor guide promised. Verified 2026-12-07.
 - [ ] D4. Contact and speaking auto-replies: build or drop the copy
 - [ ] D5. Refund confirmation email: build, or rely on Stripe's refund receipt
 - [ ] D6. Challenge welcome: Resend on purchase (recommended) or Mailchimp on `cust_challenge`

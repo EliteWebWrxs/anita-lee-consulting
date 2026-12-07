@@ -79,8 +79,9 @@ describe("quiz content", () => {
     expect(text).not.toMatch(/you('| a)re ready|allowed to|you can legally/);
   });
 
-  it("keeps the unreviewed disclaimer visibly marked", () => {
-    expect(QUIZ_DISCLAIMER).toContain("[NEEDED");
+  it("retains the approved self-reflection disclaimer without review markers", () => {
+    expect(QUIZ_DISCLAIMER).toContain("self-reflection tool");
+    expect(QUIZ_DISCLAIMER).not.toContain("[NEEDED");
   });
 });
 

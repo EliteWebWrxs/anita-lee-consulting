@@ -1,12 +1,10 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
 import { StageRing } from "@/components/rings/stage-ring";
 import { ArrowLink, Button, ButtonLink, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { isRenderable } from "@/lib/content/needed";
 import { QUESTION_TEXT, QUIZ } from "@/lib/pages/quiz";
 import { track } from "@/lib/analytics/events";
 import { DIMENSIONS, QUESTIONS, QUIZ_ID, STAGE_THRESHOLDS_PERCENT, type QuizResult } from "@/lib/tools/readiness-quiz";
@@ -219,11 +217,6 @@ function QuizResultView({
               <strong>{caption.arc}</strong>
               {caption.tail}
             </p>
-            {isRenderable(QUIZ.result.arcNeeded) && (
-              <div className="mt-2">
-                <ContentText text={QUIZ.result.arcNeeded} />
-              </div>
-            )}
           </div>
         </div>
 
@@ -235,11 +228,6 @@ function QuizResultView({
           {QUIZ.result.focusHeading(label(result.focusArea))}
         </h3>
         {tied.length > 0 && <p className="mt-2 text-small">{QUIZ.result.tie(label(result.focusArea), tied.map((d) => label(d.dimension)).join(", "))}</p>}
-        {focus.review && isRenderable(QUIZ.reviewNeeded) && (
-          <div className="mt-2">
-            <ContentText text={QUIZ.reviewNeeded} />
-          </div>
-        )}
         <p className="mt-3">{focus.body}</p>
         <p className="mt-3">{focus.step}</p>
         <ArrowLink href={focus.link.href} className="mt-3">
@@ -310,6 +298,7 @@ function QuizResultView({
           formLocation="quiz_result"
           leadSource="quiz"
           quizStage={result.stage}
+          resourceResult={{ kind: "quiz", stage: result.stage, focusArea: result.focusArea, overallPercent: result.overallPercent }}
           headingLevel={3}
           buttonLabel={QUIZ.capture.button}
           successCopy={{ heading: QUIZ.capture.success }}
@@ -323,15 +312,10 @@ function QuizResultView({
   );
 }
 
-/** Disclaimer at full contrast and readable size, with the review marker in development. */
+/** Disclaimer at full contrast and readable size, approved by the user on 2026-12-07. */
 export function QuizDisclaimer({ className }: { className?: string }) {
   return (
     <p id="quiz-disclaimer" className={`text-small ${className ?? ""}`}>
-      {isRenderable(QUIZ.reviewNeeded) && (
-        <>
-          <ContentText text={QUIZ.reviewNeeded} />{" "}
-        </>
-      )}
       {QUIZ.disclaimer}
     </p>
   );

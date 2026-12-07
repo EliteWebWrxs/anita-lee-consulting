@@ -695,3 +695,9 @@ RLS: members read only their own entitlements/orders. Writes happen only through
 - [Sanity pricing](https://www.sanity.io/pricing), [Sanity asset visibility](https://www.sanity.io/docs/media-library/asset-visibility)
 - [GA4 Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events)
 - Next.js 16 local docs: `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md` (webhooks, `request.text()`), `.../04-functions/after.md`
+
+### Resource follow-up forms
+
+Resource landing submissions notify `CONTACT_INBOX_EMAIL` through Resend and add the visitor to Mailchimp with existing double opt-in and suppression rules. Quiz and calculator results are shared only through their optional follow-up forms, with visible sharing consent. Quiz emails include stage, overall score and suggested focus; calculator emails include monthly revenue, costs and profit. Raw answers and service entries aren't emailed, and numeric results aren't sent to Mailchimp or analytics. No results are saved in the site database.
+
+The existing `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_INBOX_EMAIL` and Mailchimp configuration are required. Both delivery paths are attempted independently after validation and spam checks. Resend uses a hash-based idempotency key for repeat submissions. Resource downloads remain available if either integration fails; the thank-you page distinguishes email notification failures from list failures. Tool forms report a notification failure instead of displaying success. Mailchimp tags can trigger follow-up automations configured in Mailchimp; this change doesn't create those automations.

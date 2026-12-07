@@ -21,7 +21,8 @@ describe("calculateMedspaProfit", () => {
     const r = run(EMPTY_FORM_VALUES);
     expect(r.isEstimate).toBe(true);
     expect(r.disclaimer).toBe(CALCULATOR_DISCLAIMER);
-    expect(r.disclaimer).toContain("[NEEDED: Anita/attorney review]");
+    expect(r.disclaimer).toContain("It is not financial, tax, accounting or legal advice");
+    expect(r.disclaimer).not.toContain("[NEEDED");
     expect(r.calculatorId).toBe("medspa-profit-calculator");
     expect(r.monthlyRevenueCents).toBe(0);
     expect(r.estimatedMonthlyProfitCents).toBe(0);

@@ -10,18 +10,17 @@ import {
 } from "./types";
 
 /**
- * Shown with every result. The bracketed marker stays until Anita and her
- * attorney approve the wording, so an unreviewed version cannot ship quietly.
+ * Shown with every result. Calculator approved by the user on 2026-12-07.
  */
 export const CALCULATOR_DISCLAIMER =
-  "[NEEDED: Anita/attorney review] This is an estimate based only on the numbers you entered. " +
+  "This is an estimate based only on the numbers you entered. " +
   "It is not financial, tax, accounting or legal advice, and it is not a prediction of what " +
   "your business will earn. Actual results depend on many factors not included here. " +
   "Talk to a qualified accountant before making financial decisions.";
 
 /**
  * Profit-margin band edges, in percent. A margin exactly on an edge goes to
- * the higher band (10% is "10-20"). [NEEDED: Anita to approve band edges.]
+ * the higher band (10% is "10-20"). Approved by the user on 2026-12-07.
  */
 export const BAND_EDGES_PERCENT = { low: 10, high: 20 } as const;
 

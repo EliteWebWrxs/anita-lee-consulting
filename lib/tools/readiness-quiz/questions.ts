@@ -3,15 +3,14 @@ import type { Dimension, QuizOption, QuizQuestion, Stage } from "./types";
 /**
  * "Are You Ready to Own a Practice?" quiz content.
  *
- * WORKING DRAFT. [NEEDED: Anita to approve questions, options, weights,
- * stage thresholds and tag names.] The content writer refines wording in
- * phase 2. Keep ids stable once live: answers and analytics refer to them.
+ * Approved in full by the user on 2026-12-07: questions, options, weights,
+ * stage thresholds, tag names and disclaimer. Keep ids stable once live:
+ * answers and analytics refer to them.
  *
  * Rules for this content (docs/research.md section 8):
  * - Self-reflection only. Never tell someone they are "ready" or "allowed"
  *   to own or practise. No state-specific legal answers.
- * - Questions touching licensing or scope carry `reviewFlags` for attorney
- *   review.
+ * - Questions touching licensing or scope retain `reviewFlags` as topic metadata.
  *
  * Scoring design: each scored question feeds one dimension, options score
  * 0-3, and each dimension has two questions (max 6), so every dimension
@@ -19,10 +18,10 @@ import type { Dimension, QuizOption, QuizQuestion, Stage } from "./types";
  */
 
 export const QUIZ_CONTENT_STATUS =
-  "[NEEDED: Anita to approve questions, options, weights, stage thresholds and tag names]";
+  "Approved by the user on 2026-12-07";
 
 export const QUIZ_DISCLAIMER =
-  "[NEEDED: Anita/attorney review] This quiz is a self-reflection tool. It is not legal, " +
+  "This quiz is a self-reflection tool. It is not legal, " +
   "financial, licensing or career advice, and it cannot tell you whether you may own or run " +
   "a practice where you live. Rules differ by state and by license; check with a qualified " +
   "healthcare attorney.";
@@ -175,9 +174,9 @@ export const QUESTIONS: QuizQuestion[] = [
 /**
  * Stage thresholds on the overall score (percent of maximum points).
  * Lower bound is inclusive: exactly 40% is "planning".
- * [NEEDED: Anita to approve thresholds.]
+ * Approved by the user on 2026-12-07.
  */
 export const STAGE_THRESHOLDS_PERCENT = { planning: 40, launching: 70 } as const;
 
-/** Per-dimension level thresholds, same inclusive rule. [NEEDED: approval] */
+/** Per-dimension level thresholds, same inclusive rule. Approved by the user on 2026-12-07. */
 export const LEVEL_THRESHOLDS_PERCENT = { building: 40, strong: 70 } as const;

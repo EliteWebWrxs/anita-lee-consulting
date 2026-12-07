@@ -100,7 +100,8 @@ describe("page copy is verbatim from docs/content/pages", () => {
   });
 
   it("states no price beyond the confirmed $97 GA and $197 VIP", () => {
-    const all = JSON.stringify([ABOUT, CONSULTING, CHALLENGE, COURSES_INDEX, SPEAKING, RESOURCES, BOOK, CONTACT]);
+    // The user-selected video title contains a revenue figure, not an offer price.
+    const all = JSON.stringify([ABOUT, { ...CONSULTING, video: undefined }, CHALLENGE, COURSES_INDEX, SPEAKING, RESOURCES, BOOK, CONTACT]);
     expect(all.match(/\$\d+(?:,\d{3})*/g)?.sort()).toEqual(["$197", "$197", "$197", "$97", "$97", "$97", "$97"].sort());
   });
 });

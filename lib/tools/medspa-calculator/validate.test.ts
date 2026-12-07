@@ -27,9 +27,9 @@ describe("validateCalculatorInput", () => {
     expect(ok(EXAMPLE_SCENARIO.values).adjustments).toEqual([]);
   });
 
-  it("keeps the example scenario unapproved and marked", () => {
-    expect(EXAMPLE_SCENARIO.approved).toBe(false);
-    expect(EXAMPLE_SCENARIO.status).toContain("[NEEDED");
+  it("records approval of the example scenario", () => {
+    expect(EXAMPLE_SCENARIO.approved).toBe(true);
+    expect(EXAMPLE_SCENARIO.status).toContain("Approved by the user");
   });
 
   it("treats a missing object body as defaults", () => {

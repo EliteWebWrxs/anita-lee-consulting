@@ -24,6 +24,7 @@ export default async function ThanksPage({ params, searchParams }: PageProps<"/t
   const { slug } = await params;
   if (slug === PURCHASE_SLUG) return <PurchaseThanks />;
   const listFailed = (await searchParams).list === "retry";
+  const notificationFailed = (await searchParams).notification === "retry";
   const thanks = slug === "newsletter" ? null : await getFreeResourceThanks(slug);
   const copy = THANKS[slug];
   if (!copy && !thanks) notFound();
@@ -45,6 +46,7 @@ export default async function ThanksPage({ params, searchParams }: PageProps<"/t
       body={thanks?.thankYouBody}
       fileUrl={fileUrl}
       listFailed={listFailed}
+      notificationFailed={notificationFailed}
       resourceId={slug}
     />
   );

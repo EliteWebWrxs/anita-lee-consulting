@@ -1,6 +1,6 @@
 # Tools logic: MedSpa Profit Calculator and Readiness Quiz
 
-Status: **working draft for approval.** Code: `lib/tools/medspa-calculator/` and `lib/tools/readiness-quiz/`. Logic only, no UI. Every item marked [NEEDED] needs a decision before launch. Regulatory context: `docs/research.md` section 8 (calculator is an estimate; quiz never says "ready" or "allowed").
+Status: **calculator and readiness quiz approved in full by the user 2026-12-07.** Code: `lib/tools/medspa-calculator/` and `lib/tools/readiness-quiz/`. Logic only, no UI. Every item marked [NEEDED] needs a decision before launch. Regulatory context: `docs/research.md` section 8 (calculator is an estimate; quiz never says "ready" or "allowed").
 
 ---
 
@@ -76,11 +76,11 @@ Only the band goes to GA4. No typed numbers.
 
 `calculateMedspaProfit` returns: `calculatorId: "medspa-profit-calculator"`, `isEstimate: true`, `disclaimer`, `currency: "USD"`, per-service results, every total above in cents, `fixedCostBreakdownCents`, `breakEven` (`computed` / `no-volume` / `not-reachable`), `resultBand`.
 
-Disclaimer (draft): "[NEEDED: Anita/attorney review] This is an estimate based only on the numbers you entered. It is not financial, tax, accounting or legal advice, and it is not a prediction of what your business will earn. Actual results depend on many factors not included here. Talk to a qualified accountant before making financial decisions."
+Disclaimer (approved by the user 2026-12-07): "This is an estimate based only on the numbers you entered. It is not financial, tax, accounting or legal advice, and it is not a prediction of what your business will earn. Actual results depend on many factors not included here. Talk to a qualified accountant before making financial decisions."
 
 ### 1.5 Example scenario
 
-`EXAMPLE_SCENARIO` has `approved: false` and the label "Example scenario (made-up numbers for illustration, not industry averages)". The UI must not offer it until approved. The values are invented round numbers, not research:
+`EXAMPLE_SCENARIO` has `approved: true` and the label "Example scenario (made-up numbers for illustration, not industry averages)". Example values were approved by the user on 2026-12-07. The values are invented round numbers, not research:
 
 | Item | Value |
 |---|---|
@@ -92,7 +92,7 @@ Disclaimer (draft): "[NEEDED: Anita/attorney review] This is an estimate based o
 | Processing | 3% |
 | Result | revenue $47,500; COGS $14,250; provider $14,250; processing $1,425; fixed $6,800; profit $10,775 (22.7%, band `20-plus`); break-even 49 services |
 
-Note: these numbers produce a healthy-looking margin. If Anita prefers an example that does not look like a promise, lower prices or raise costs. [NEEDED: Anita to supply or approve example values.]
+Note: these numbers produce a healthy-looking margin. If Anita prefers an example that does not look like a promise, lower prices or raise costs. Example values approved by the user 2026-12-07.
 
 ---
 
@@ -160,23 +160,12 @@ Each dimension returns label, points, max, whole-number percent and a level: **e
 
 `scoreQuiz(raw)` validates first and returns `{ ok: false, errors }` with every problem: non-object input (`invalid-type`), unanswered question including null or "" (`missing-answer`), option id not in that question or non-string (`unknown-option`), extra keys (`unknown-question`). Every question must be answered.
 
-Result also carries `quizId: "ready-quiz"` and the disclaimer: "[NEEDED: Anita/attorney review] This quiz is a self-reflection tool. It is not legal, financial, licensing or career advice, and it cannot tell you whether you may own or run a practice where you live. Rules differ by state and by license; check with a qualified healthcare attorney."
+Result also carries `quizId: "ready-quiz"` and the disclaimer: "This quiz is a self-reflection tool. It is not legal, financial, licensing or career advice, and it cannot tell you whether you may own or run a practice where you live. Rules differ by state and by license; check with a qualified healthcare attorney."
 
 Privacy: quiz answers must not go to GA4 (analytics plan section 5). Only `result_stage`.
 
 ---
 
-## 3. Items needing approval
+## 3. Approval record
 
-1. Calculator disclaimer wording (Anita and attorney).
-2. Example scenario values, and whether to offer an example at all (`EXAMPLE_SCENARIO.approved` stays false until then).
-3. Calculator band edges (10%, 20%) and the margin-based bands. The analytics plan's example used annual profit bands (`0-50k`, `50k+`); margin bands are used here as briefed and reveal less about the user. Pick one.
-4. Calculator assumptions: hourly pay treated as fixed in break-even; percent pay applied to gross service revenue (before product cost); processing applied to all revenue; break-even assumes the current service mix.
-5. Input caps (30 services, $50,000 price, 5,000 volume, $1,000,000 per fixed cost). Raise if any real client exceeds them.
-6. All 11 quiz questions, option wording and point order (content writer refines in phase 2). In particular whether "They have concerns" should outrank "I haven't talked with them yet" (question 8).
-7. Questions 2 and 3: clinical-scope and licensing review.
-8. Five dimensions and their labels, and equal weighting.
-9. Stage thresholds (40%, 70%), the "owner = scaling" rule and the "curious = capped at planning" rule.
-10. Level thresholds (40%, 70%) and the tie-break order (clinical, financial, business, support, market).
-11. Stage names and Mailchimp tags (`stage_exploring`, `stage_planning`, `stage_launching`, `stage_scaling`).
-12. Quiz disclaimer wording (Anita and attorney).
+The user approved the calculator and readiness quiz in full on 2026-12-07. This includes their current disclaimers, assumptions, example values, input caps, band edges, questions, option wording and order, dimensions and weights, stage and level thresholds, owner and curious-stage rules, tie-break order, names and Mailchimp tags. The existing quiz wording and scoring remain in place; the alternative suggestions in the content document were not applied.

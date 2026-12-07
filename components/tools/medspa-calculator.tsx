@@ -1,13 +1,11 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
 import { RevenueDial } from "@/components/rings/revenue-dial";
 import { RingSpinner } from "@/components/rings/ring-spinner";
 import { ArrowLink, Button, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { isRenderable } from "@/lib/content/needed";
 import { CALCULATOR } from "@/lib/pages/calculator";
 import { track } from "@/lib/analytics/events";
 import { CALCULATOR_ID, FIXED_COST_KEYS, LIMITS, type Adjustment, type CalculatorResult, type ValidationError } from "@/lib/tools/medspa-calculator";
@@ -60,7 +58,8 @@ let nextRowId = 1;
 
 /**
  * MedSpa profit calculator (docs/design-spec.md 4.14). Server-side validation
- * and maths (lib/tools/medspa-calculator); nothing is stored or sent. Works
+ * and maths (lib/tools/medspa-calculator). Summaries are shared only through
+ * the optional follow-up form. Works
  * without JS as a plain form (one service). With JS the form isn't reset
  * after a run, so numbers stay put while the member tweaks them.
  * analytics: calculator_complete with result_band only (never the typed numbers).
@@ -400,11 +399,6 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
       <div className="mt-6 border-y border-line py-5 text-ui leading-relaxed">
         <p className="font-semibold">{bandText(band.lead, result)}</p>
         <p className="mt-2">{band.body}</p>
-        {isRenderable(CALCULATOR.bandsNeeded) && (
-          <div className="mt-3">
-            <ContentText text={CALCULATOR.bandsNeeded} />
-          </div>
-        )}
       </div>
 
       {!noRevenue && (
@@ -484,22 +478,20 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
             <li key={item}>{item}</li>
           ))}
         </ul>
-        {isRenderable(CALCULATOR.how.needed) && (
-          <div className="pb-4">
-            <ContentText text={CALCULATOR.how.needed} />
-          </div>
-        )}
       </details>
 
       <div className="mt-8 border-t-2 border-teal pt-6">
         <h3 className="text-h3 font-semibold">{CALCULATOR.capture.heading}</h3>
         <p className="mt-3 mb-5 text-small text-fg-muted">{CALCULATOR.capture.body}</p>
-        {isRenderable(CALCULATOR.capture.needed) && (
-          <div className="mb-4">
-            <ContentText text={CALCULATOR.capture.needed} />
-          </div>
-        )}
-        <SignupForm formLocation="calculator_result" leadSource="calculator" headingLevel={3} buttonLabel={CALCULATOR.capture.button} />
+        <SignupForm
+          key={JSON.stringify([result.monthlyRevenueCents, result.estimatedMonthlyProfitCents])}
+          formLocation="calculator_result"
+          leadSource="calculator"
+          headingLevel={3}
+          buttonLabel={CALCULATOR.capture.button}
+          resourceResult={{ kind: "calculator", revenueCents: result.monthlyRevenueCents, costsCents: result.monthlyRevenueCents - result.estimatedMonthlyProfitCents }}
+          successCopy={{ heading: "Your results have been shared with Anita.", body: "Check your inbox for an email to confirm your subscription." }}
+        />
       </div>
 
       <div data-tone="dark" className="mt-8 p-5 sm:p-6">
@@ -562,15 +554,10 @@ function BreakEvenText({ result }: { result: CalculatorResult }) {
   );
 }
 
-/** Disclaimer at full contrast, small size (4.14). The review marker shows only in development. */
+/** Disclaimer at full contrast, small size (4.14). Copy approved by the user on 2026-12-07. */
 export function CalculatorDisclaimer({ className }: { className?: string }) {
   return (
     <p className={`text-small ${className ?? ""}`}>
-      {isRenderable(CALCULATOR.disclaimer.needed) && (
-        <>
-          <ContentText text={CALCULATOR.disclaimer.needed} />{" "}
-        </>
-      )}
       <strong>{CALCULATOR.disclaimer.lead}</strong> {CALCULATOR.disclaimer.body}
     </p>
   );

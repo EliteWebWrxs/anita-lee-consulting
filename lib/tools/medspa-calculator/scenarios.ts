@@ -24,8 +24,7 @@ export const EMPTY_FORM_VALUES: CalculatorFormValues = {
  * illustration of how the form works. It is NOT an average, benchmark or
  * typical result, and must be labelled that way wherever it is shown.
  *
- * [NEEDED: Anita to supply or approve example values]. Until she does,
- * `approved` stays false and the UI should not offer this scenario.
+ * Calculator and example values approved by the user on 2026-12-07.
  */
 export const EXAMPLE_SCENARIO: {
   approved: boolean;
@@ -33,8 +32,8 @@ export const EXAMPLE_SCENARIO: {
   label: string;
   values: CalculatorFormValues;
 } = {
-  approved: false,
-  status: "[NEEDED: Anita to supply or approve example values]",
+  approved: true,
+  status: "Approved by the user on 2026-12-07",
   label: "Example scenario (made-up numbers for illustration, not industry averages)",
   values: {
     services: [

@@ -10,6 +10,7 @@ import { isEmail } from "@/lib/forms/validate";
 import { showNeeded } from "@/lib/content/needed";
 import { SIGNUP_COPY } from "@/lib/content/microcopy";
 import { subscribe } from "@/lib/mailchimp/actions";
+import type { ResourceResult } from "@/lib/forms/resource-result";
 import type { SignupState } from "@/lib/mailchimp/signup";
 import type { FormLocation, LeadSource, QuizStage } from "@/lib/mailchimp/tags";
 import { SpamFields } from "./spam-fields";
@@ -32,7 +33,7 @@ function serverAlert(state: SignupState): string | null {
     case "blocked":
       return state.reason === "rate_limited" ? SIGNUP_COPY.errors.rateLimited : SIGNUP_COPY.errors.spam;
     case "error":
-      return SIGNUP_COPY.errors.server;
+      return state.message ?? SIGNUP_COPY.errors.server;
     case "not-configured":
       return showNeeded() ? null : SIGNUP_COPY.errors.server;
     case "invalid":
@@ -56,6 +57,7 @@ export function SignupForm({
   leadSource,
   resourceSlug,
   quizStage,
+  resourceResult,
   askInterest = false,
   heading,
   headingLevel = 2,
@@ -68,6 +70,7 @@ export function SignupForm({
   leadSource?: LeadSource;
   resourceSlug?: string;
   quizStage?: QuizStage;
+  resourceResult?: ResourceResult;
   askInterest?: boolean;
   heading?: string | null;
   headingLevel?: 2 | 3;
@@ -144,6 +147,7 @@ export function SignupForm({
       {leadSource && <input type="hidden" name="leadSource" value={leadSource} />}
       {resourceSlug && <input type="hidden" name="resource" value={resourceSlug} />}
       {quizStage && <input type="hidden" name="quizStage" value={quizStage} />}
+      {resourceResult && <input type="hidden" name="resourceResult" value={JSON.stringify(resourceResult)} />}
 
       <div className={`flex flex-col gap-4 ${heading ? "mt-5" : ""}`}>
         {!compact && (
@@ -205,6 +209,13 @@ export function SignupForm({
         {state.status === "not-configured" && <Needed>{SIGNUP_COPY.errors.notConnected}</Needed>}
 
         <div>
+          {(formLocation === "resource_landing" || resourceResult) && (
+            <p className="mb-4 max-w-[60ch] text-small text-fg-muted">
+              By submitting, you share your contact details{resourceResult ? " and result summary" : " and resource request"} with Anita for follow-up and join her email list through Mailchimp. Unsubscribe anytime.
+              {resourceResult?.kind === "quiz" && " Your individual answers aren't emailed."}
+              {resourceResult?.kind === "calculator" && " Only your estimated revenue, costs and profit are emailed; individual service entries aren't included."}
+            </p>
+          )}
           <Button
             type="submit"
             variant="primary"
@@ -215,7 +226,7 @@ export function SignupForm({
           >
             {label}
           </Button>
-          {consent ? <p className="mt-3 max-w-[60ch] text-small text-fg-muted">{consent}</p> : <ConsentLine compact={compact} />}
+          {consent ? <p className="mt-3 max-w-[60ch] text-small text-fg-muted">{consent}</p> : <ConsentLine compact={compact || Boolean(resourceResult)} />}
         </div>
       </div>
     </form>

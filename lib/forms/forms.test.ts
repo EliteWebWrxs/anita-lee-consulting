@@ -198,4 +198,65 @@ describe("email signup", () => {
     const result = await handleSignup(signup(), { ip: null, api: mailchimp, resourceTag: async () => "res", fetchImpl: siteverify(true) as unknown as typeof fetch });
     expect(result).toMatchObject({ status: "error", delivered: true });
   });
+  it("emails the resource request and subscribes the visitor", async () => {
+    const mailchimp = api();
+    const notifyResource = vi.fn(async () => undefined);
+    const result = await handleSignup(signup(), { ip: null, api: mailchimp, resourceTag: async () => "resource-startup-checklist", notifyResource, fetchImpl: siteverify(true) as unknown as typeof fetch });
+    expect(result).toMatchObject({ status: "done", notificationFailed: false });
+    expect(notifyResource).toHaveBeenCalledWith(expect.objectContaining({ email: "lead@example.com", resourceSlug: "startup-checklist", result: null }));
+    expect(mailchimp.putMember).toHaveBeenCalled();
+  });
+
+  it("shares only the validated quiz summary and uses its stage for Mailchimp", async () => {
+    const mailchimp = api();
+    const notifyResource = vi.fn(async () => undefined);
+    const summary = { kind: "quiz", stage: "planning", focusArea: "financial", overallPercent: 50 };
+    const data = signup({ formLocation: "quiz_result", resource: "", quizStage: "scaling", resourceResult: JSON.stringify({ ...summary, answers: "private" }) });
+    const result = await handleSignup(data, { ip: null, api: mailchimp, resourceTag: async () => null, notifyResource, fetchImpl: siteverify(true) as unknown as typeof fetch });
+    expect(result.status).toBe("done");
+    expect(notifyResource).toHaveBeenCalledWith(expect.objectContaining({ result: summary }));
+    expect(mailchimp.updateTags).toHaveBeenCalledWith("lead@example.com", expect.arrayContaining([{ name: "stage_planning", status: "active" }]));
+    expect(JSON.stringify(mailchimp.putMember.mock.calls)).not.toContain("financial");
+  });
+
+  it("shares calculator totals without sending them to Mailchimp", async () => {
+    const mailchimp = api();
+    const notifyResource = vi.fn(async () => undefined);
+    const summary = { kind: "calculator", revenueCents: 200000, costsCents: 125000 };
+    const data = signup({ formLocation: "calculator_result", resource: "", resourceResult: JSON.stringify(summary) });
+    const result = await handleSignup(data, { ip: null, api: mailchimp, resourceTag: async () => null, notifyResource, fetchImpl: siteverify(true) as unknown as typeof fetch });
+    expect(result.status).toBe("done");
+    expect(notifyResource).toHaveBeenCalledWith(expect.objectContaining({ result: summary }));
+    expect(JSON.stringify(mailchimp.putMember.mock.calls)).not.toContain("200000");
+  });
+
+  it("still subscribes if Anita's notification fails", async () => {
+    const mailchimp = api();
+    const result = await handleSignup(signup(), { ip: null, api: mailchimp, resourceTag: async () => "res", notifyResource: async () => { throw new Error("unavailable"); }, fetchImpl: siteverify(true) as unknown as typeof fetch });
+    expect(result).toMatchObject({ status: "done", notificationFailed: true });
+    expect(mailchimp.putMember).toHaveBeenCalled();
+  });
+
+  it("still notifies Anita if Mailchimp fails", async () => {
+    const mailchimp = api();
+    mailchimp.getMember.mockRejectedValueOnce(new Error("timeout"));
+    const notifyResource = vi.fn(async () => undefined);
+    const result = await handleSignup(signup(), { ip: null, api: mailchimp, resourceTag: async () => "res", notifyResource, fetchImpl: siteverify(true) as unknown as typeof fetch });
+    expect(result).toMatchObject({ status: "error", notificationFailed: false, delivered: true });
+    expect(notifyResource).toHaveBeenCalledOnce();
+  });
+
+  it("doesn't notify or subscribe for invalid tool summaries or blocked submissions", async () => {
+    const mailchimp = api();
+    const notifyResource = vi.fn(async () => undefined);
+    const deps = { ip: null, api: mailchimp, resourceTag: async () => "res", notifyResource, fetchImpl: siteverify(true) as unknown as typeof fetch };
+    for (const resourceResult of ["", "null", '{"kind":"calculator","revenueCents":-1,"costsCents":0}', '{"kind":"quiz","stage":"invented"}']) {
+      expect((await handleSignup(signup({ formLocation: "calculator_result", resourceResult }), deps)).status).toBe("invalid");
+    }
+    await handleSignup(signup({ website: "bot" }), deps);
+    await handleSignup(signup(), { ...deps, fetchImpl: siteverify(false) as unknown as typeof fetch });
+    expect(notifyResource).not.toHaveBeenCalled();
+    expect(mailchimp.putMember).not.toHaveBeenCalled();
+  });
+
 });

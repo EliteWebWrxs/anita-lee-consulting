@@ -887,7 +887,7 @@ Copy: `docs/content/resources/medspa-profit-calculator.md`. On `/resources/medsp
 
 | State | Treatment |
 |---|---|
-| empty | empty dial track + idle line. **No example numbers pre-filled**; `EXAMPLE_SCENARIO` stays unoffered until approved |
+| empty | empty dial track + idle line. **No example numbers pre-filled**; example values approved 2026-12-07; the initial form remains empty |
 | invalid | error summary + inline errors |
 | pending | "Calculating…"; the result column dims to 60% with a spinner |
 | no-revenue | dial track only + the no-revenue line |

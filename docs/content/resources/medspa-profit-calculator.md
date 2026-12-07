@@ -1,5 +1,7 @@
 # MedSpa Profit Calculator `/resources/medspa-profit-calculator`
 
+Approved in full by the user on 2026-12-07: copy, styles, assumptions, band edges and explanations, disclaimer, example values, and follow-up form.
+
 No-nav landing page with the tool. Logic: `docs/tools-logic.md` section 1. Every result is labelled **Estimate** next to the number, not only in a footnote.
 
 ## SEO
@@ -15,7 +17,7 @@ No-nav landing page with the tool. Logic: `docs/tools-logic.md` section 1. Every
 - **Eyebrow:** Free tool · Estimates only
 - **H1:** MedSpa Profit Calculator
 - **Subhead:** Put in your services, prices and monthly costs. See an estimate of what's left each month, your margin, and how many services it takes to cover your fixed costs.
-- **Privacy line:** Your numbers aren't saved or sent anywhere. [NEEDED: developer to confirm before publishing]
+- **Privacy line:** Your numbers are used to calculate your estimate. A summary is emailed to Anita only if you submit the optional follow-up form below.
 - **Disclaimer chip next to H1:** Estimate, not advice → (opens the disclaimer)
 
 **How to use it**
@@ -59,7 +61,7 @@ Use your real numbers or honest guesses. Leave anything you don't know at 0 and 
 - **Heading:** Monthly fixed costs
 - **Help:** Costs you pay every month no matter how busy you are.
 - Rent · Medical director fee · Insurance · Software · Marketing · Other · Loan payment (optional)
-- Medical director help: If your arrangement includes one. Leave at 0 if not. [REVIEW: Anita/attorney]
+- Medical director help: If your arrangement includes one. Leave at 0 if not.
 
 ### Section 4: Payment processing
 
@@ -125,8 +127,6 @@ There's some room, and it depends on your volume holding steady. Look at your br
 **On these numbers, about {margin}% of revenue is left as profit.**
 Before you rely on that, check the inputs that are easy to underestimate: product cost per service, provider pay, insurance, and the months when bookings are slower. An estimate is only as good as the numbers in it.
 
-[NEEDED: Anita to approve band edges (10%, 20%) and these explanations. REVIEW: Anita/attorney: confirm none of these read as financial advice.]
-
 ### Break-even messages
 
 | State | Message |
@@ -147,27 +147,25 @@ Before you rely on that, check the inputs that are easy to underestimate: produc
 - Break-even assumes your current mix of services stays the same.
 - The calculator doesn't include taxes, owner pay, loan principal beyond the payment you entered, one-time startup costs, or seasonal changes.
 
-[REVIEW: Anita/attorney] Assumptions list. [NEEDED: Anita to approve the assumptions (tools-logic 3, item 4)]
-
 ### Disclaimer (under results, readable size)
 
-[REVIEW: Anita/attorney] **This is an estimate.** It's based only on the numbers you entered and a few simple assumptions. It isn't financial, tax, accounting or legal advice, and it isn't a prediction of what your business will earn. Real results depend on many things this calculator doesn't include. Talk to a qualified accountant before you make financial decisions.
+**This is an estimate.** It's based only on the numbers you entered and a few simple assumptions. It isn't financial, tax, accounting or legal advice, and it isn't a prediction of what your business will earn. Real results depend on many things this calculator doesn't include. Talk to a qualified accountant before you make financial decisions.
 
 ### Example scenario
 
-Hidden until `EXAMPLE_SCENARIO.approved` is true. If shown:
+Example values are approved (`EXAMPLE_SCENARIO.approved` is true). If offered, use:
 - **Button:** Fill in an example
 - **Label above filled fields:** Example scenario: made-up numbers for illustration, not industry averages.
-[NEEDED: Anita to approve example values, or decide not to offer one]
 
 ## After results
 
 **Email capture**
-- **Heading:** Want the worksheet and a guide to reading your numbers?
-- **Body:** We'll email you a short guide plus the startup checklist. Your numbers stay here; they aren't sent.
-- **Button:** Email me the guide
+- **Heading:** Talk through your numbers with Anita
+- **Body:** Share your estimate with Anita and sign up for emails about building your business.
+- **Button:** Share my results with Anita
 - `form_location: calculator_result`
-- [NEEDED: the "guide to reading your numbers" doesn't exist yet. Either write it as a Mailchimp email (not lesson content) or change the offer to the checklist only.]
+- Sends estimated monthly revenue, costs and profit to Anita's configured inbox. Mailchimp receives contact details and follow-up tags, without financial amounts.
+- The form explains sharing before submission. No notification is sent when the calculator is run on its own.
 
 **Next step**
 - **H2:** Numbers are the start, not the plan.

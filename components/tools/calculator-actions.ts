@@ -9,7 +9,7 @@ export type CalculatorState =
   | { status: "invalid"; errors: ValidationError[] }
   | { status: "done"; result: CalculatorResult; adjustments: Adjustment[] };
 
-/** Validates and runs the estimate on the server. Nothing is stored or sent anywhere. */
+/** Calculates without saving results or notifying anyone. Sharing is a separate optional signup. */
 export async function runCalculator(_prev: CalculatorState, form: FormData): Promise<CalculatorState> {
   const validation = validateCalculatorInput(calculatorFormToRaw(form));
   if (!validation.ok) return { status: "invalid", errors: validation.errors };
