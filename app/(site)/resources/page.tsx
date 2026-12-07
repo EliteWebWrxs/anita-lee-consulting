@@ -36,22 +36,22 @@ export default async function ResourcesPage() {
         )}
       />
       <section aria-labelledby="resources-hero" className="room pb-12">
-        <div className="wrap">
-          <Breadcrumbs
+        <div className="wrap lg:max-w-[64rem]">
+          <Breadcrumbs className="lg:[&_ol]:justify-center"
             trail={[
               { name: "Home", path: "/" },
               { name: "Resources", path: PATH },
             ]}
           />
-          <h1 id="resources-hero" className="mt-6 max-w-[22ch] text-h1 font-semibold">
+          <h1 id="resources-hero" className="mt-6 max-w-[22ch] text-h1 font-semibold lg:mx-auto lg:text-center">
             {hero.heading}
           </h1>
-          <p className="mt-5 max-w-[52ch] text-h4">{hero.subhead}</p>
+          <p className="mt-5 max-w-[52ch] text-h4 lg:mx-auto lg:text-center">{hero.subhead}</p>
         </div>
       </section>
 
       <section aria-label="Free tools" className="pb-[var(--section-y)]">
-        <div className="wrap">
+        <div className="wrap lg:max-w-[64rem]">
           <RoomRows
             rows={tools.map((tool) => ({
               key: tool.key,
@@ -73,8 +73,8 @@ export default async function ResourcesPage() {
       {/* From the blog: hidden while there are no posts (5.7) */}
       {posts.length > 0 && (
         <section data-tone="mist" aria-labelledby="resources-blog" className="room">
-          <div className="wrap">
-            <h2 id="resources-blog" className="text-h2 font-semibold">
+          <div className="wrap lg:max-w-[64rem]">
+            <h2 id="resources-blog" className="text-h2 font-semibold lg:text-center">
               {blog.heading}
             </h2>
             <ul className="mt-8 border-t border-line">

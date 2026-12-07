@@ -15,8 +15,8 @@ export function Chip({
     <label
       data-slot="chip"
       className={cn(
-        "group/chip relative inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-[1.5px] border-fg-muted px-5",
-        "text-ui font-semibold text-fg select-none transition-colors duration-200 ease-standard",
+        "group/chip relative inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-[1.5px] border-fg-muted px-5 py-3",
+        "text-ui font-semibold text-fg select-none transition-colors duration-200 ease-standard motion-reduce:transition-none",
         "[[data-tone=dark]_&]:border-fog hover:border-fg hover:bg-accent",
         "has-checked:border-[var(--tone-chip-checked-bg)] has-checked:bg-[var(--tone-chip-checked-bg)] has-checked:text-[var(--tone-chip-checked-fg)]",
         "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",

@@ -18,7 +18,7 @@ export default async function Forbidden() {
     <div data-area="members" data-theme={theme} data-text-size={textSize} className="min-h-dvh">
       <main id="main" className="mx-auto w-full max-w-[560px] px-6 py-16">
         <h1 className="font-serif text-[1.75rem] leading-tight font-semibold">{FORBIDDEN_COPY.title}</h1>
-        <p className="mt-4">
+        <p className="mt-4 break-words">
           {email ? (
             <>
               {FORBIDDEN_COPY.signedInAs}

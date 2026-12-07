@@ -25,7 +25,7 @@ function abcArcs() {
  */
 export function AlignRings({ labels }: { labels: Record<(typeof ABC_ARCS)[number]["key"], string> }) {
   return (
-    <div className="align w-[280px] lg:w-[360px]" aria-hidden="true">
+    <div className="align mx-auto w-full max-w-[280px] lg:max-w-[360px]" aria-hidden="true">
       <svg viewBox={VIEWBOX} className="align-l1" focusable="false">
         <circle cx={CENTER} cy={CENTER} r={56} fill="none" vectorEffect="non-scaling-stroke" />
       </svg>

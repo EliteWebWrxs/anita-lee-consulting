@@ -10,10 +10,10 @@ export type Fact = { label: string; value: string };
 export function FactList({ facts }: { facts: Fact[] }) {
   const rows = facts.filter((fact) => isRenderable(fact.value));
   return (
-    <dl className="max-w-[56rem] border-t border-line">
+    <dl className="mx-auto max-w-[56rem] border-t border-rule">
       {rows.map((fact) => (
-        <div key={fact.label} className="grid gap-1 border-b border-line py-4 md:grid-cols-[35%_1fr] md:gap-6">
-          <dt className="eyebrow text-ink-muted">{fact.label}</dt>
+        <div key={fact.label} className="grid gap-1 border-b border-rule py-4 md:grid-cols-[minmax(0,0.35fr)_minmax(0,0.65fr)] md:gap-6">
+          <dt className="eyebrow text-fg-muted">{fact.label}</dt>
           <dd>
             <ContentText text={fact.value} />
           </dd>

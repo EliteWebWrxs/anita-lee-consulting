@@ -301,7 +301,7 @@ Rectangular photos in square-cornered frames. A **thin brass ring (1.5 px)** is 
 9. **Footer** (deep teal). The full seal at 120 px, nav, Member sign in, legal, disclaimer.
 
 ### Speaking path (`/speaking`)
-Its own deep-teal hero with the mic-toward-camera photo and H1 "Talks for healthcare teams and the leaders who run them" (draft; needs Anita's approval). Talks as large numbered rows (title, audience, format, outcomes [NEEDED]), demo video [NEEDED] with a captioned poster, one-sheet download, and the inquiry form on mist. The ring appears only as a small "Format: keynote · workshop · executive session" selector. The $500 discovery sessions move off this page (research 7).
+Its own deep-teal hero with the mic-toward-camera photo and H1 "Talks for healthcare teams and the leaders who run them" (approved 2026-12-07). Talks as large numbered rows (title, audience, format, outcomes [NEEDED]), demo video [NEEDED] with a captioned poster, one-sheet download, and the inquiry form on mist. The ring appears only as a small "Format: keynote · workshop · executive session" selector. The $500 discovery sessions move off this page (research 7).
 
 ### Calculator, quiz, popup, forms, landing page
 - **Calculator:** inputs on the left (or top on mobile), result **dial** on the right: a brass arc showing estimated monthly profit within a range, with "ESTIMATE" in brass-ink small caps beside the number. The number is in HTML. The dial is `aria-hidden` and the result is announced via `aria-live`. "See assumptions" expands. Loss results show an empty track and the plain number, with no red. Email capture under the result.

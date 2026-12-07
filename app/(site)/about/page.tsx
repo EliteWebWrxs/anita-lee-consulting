@@ -77,7 +77,7 @@ export default async function AboutPage() {
 
       {/* 2. Fact block (M) */}
       <section data-tone="mist" aria-labelledby="about-facts" className="room">
-        <div className="wrap">
+        <div className="wrap lg:max-w-[64rem]">
           <h2 id="about-facts" className="sr-only">
             Facts about Anita Lee
           </h2>
@@ -143,16 +143,16 @@ export default async function AboutPage() {
 
       {/* 5. How she works (P) */}
       <section aria-labelledby="about-how" className="room">
-        <div className="wrap">
-          <h2 id="about-how" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[48rem]">
+          <h2 id="about-how" className="text-h2 font-semibold lg:text-center">
             {how.heading}
           </h2>
-          <p className="mt-4 max-w-[62ch]">{how.body}</p>
-          <ul className="mt-8 flex flex-col gap-2 font-semibold md:flex-row md:flex-wrap md:gap-x-0">
+          <p className="mt-4 max-w-[62ch] lg:mx-auto">{how.body}</p>
+          <ul className="mt-8 flex flex-col gap-2 font-semibold md:flex-row md:flex-wrap md:gap-x-0 lg:flex-col lg:items-center lg:gap-3">
             {how.values.map((value, i) => (
               <li key={value} className="flex items-center">
                 {i > 0 && (
-                  <span aria-hidden="true" className="mx-4 hidden h-1.5 w-1.5 rounded-full bg-brass md:inline-block" />
+                  <span aria-hidden="true" className="mx-4 hidden h-1.5 w-1.5 rounded-full bg-brass md:inline-block lg:hidden" />
                 )}
                 {value}
               </li>

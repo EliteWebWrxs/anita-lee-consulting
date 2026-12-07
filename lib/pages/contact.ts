@@ -5,7 +5,7 @@ export const CONTACT: {
   seo: PageSeo;
   hero: { heading: string; subhead: string; reply: string; imageAlt: string };
   routes: { heading: string; items: { lead: string; link: PageLink; text?: string }[] };
-  direct: { heading: string; email: string; phone: string; youtube: { label: string; href: string }; social: string };
+  direct: { heading: string; email: string; phone: PageLink; youtube: { label: string; href: string }; social: string };
 } = {
   seo: {
     title: "Contact Anita Lee Consulting",
@@ -33,7 +33,7 @@ export const CONTACT: {
   direct: {
     heading: "Direct",
     email: "info@anitaleeconsulting.com",
-    phone: "[NEEDED: confirm 656-264-3331 should stay public; if yes, render as a tap-to-call link]",
+    phone: { label: "Call Anita", href: "tel:+16562643331" },
     youtube: { label: "youtube.com/@anitaleeconsulting", href: "https://www.youtube.com/@anitaleeconsulting" },
     social: "[NEEDED: live Instagram, Facebook and LinkedIn URLs; show none that aren't live]",
   },

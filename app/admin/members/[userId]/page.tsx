@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert } from "@/components/ui/alert";
 import { notFound } from "next/navigation";
 import { GrantForm } from "@/components/members/grant-form";
 import { ADMIN_STATUS } from "@/lib/admin/status";
@@ -36,28 +40,30 @@ export default async function AdminMemberPage({ params, searchParams }: PageProp
   const courseTitle = (key: string) => courses?.find((c) => c._id === key)?.title ?? key;
 
   return (
-    <article>
+    <article className="admin-page">
       <p>
-        <Link href={memberRoutes.admin()}>← All members</Link>
+        <Link href={memberRoutes.admin()} className="mb-4 inline-flex min-h-12 items-center font-semibold text-link hover:underline">← All members</Link>
       </p>
-      <h1>{profile.display_name ?? "Member"}</h1>
-      {status && <p role="status">{status}</p>}
+      <h1 className="text-[1.75rem] leading-tight font-semibold">{profile.display_name ?? "Member"}</h1>
+      {status && <Alert role="status" className="mt-6">{status}</Alert>}
 
       <section aria-labelledby="access">
-        <h2 id="access">Course access</h2>
+        <h2 className="mb-5 text-[1.375rem] font-semibold" id="access">Course access</h2>
         {entitlements && entitlements.length > 0 ? (
-          <ul>
+          <ul className="admin-rows">
             {entitlements.map((row) => (
-              <li key={row.id}>
+              <li key={row.id} className="admin-row">
                 {courseTitle(row.course_key)}: {row.revoked_at ? `revoked (${row.revoke_reason})` : "active"}, {row.source}, since{" "}
                 {row.granted_at.slice(0, 10)}
                 {row.expires_at ? `, until ${row.expires_at.slice(0, 10)}` : ""}
-                <form action={row.revoked_at ? restoreAccess : revokeAccess}>
-                  <input type="hidden" name="entitlementId" value={row.id} />
-                  <input type="hidden" name="returnTo" value={path} />
-                  <label htmlFor={`note-${row.id}`}>Note</label>
-                  <input id={`note-${row.id}`} name="note" maxLength={500} />
-                  <button type="submit">{row.revoked_at ? "Restore" : "Revoke"}</button>
+                <form action={row.revoked_at ? restoreAccess : revokeAccess} className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:items-end">
+                  <div className="min-w-0 flex-1">
+                    <input type="hidden" name="entitlementId" value={row.id} />
+                    <input type="hidden" name="returnTo" value={path} />
+                    <Label htmlFor={`note-${row.id}`}>Note</Label>
+                    <Input id={`note-${row.id}`} name="note" maxLength={500} className="mt-2" />
+                  </div>
+                  <Button type="submit" variant="secondary" className={row.revoked_at ? "" : "border-danger text-danger"}>{row.revoked_at ? "Restore" : "Revoke"}</Button>
                 </form>
               </li>
             ))}
@@ -68,16 +74,16 @@ export default async function AdminMemberPage({ params, searchParams }: PageProp
       </section>
 
       <section aria-labelledby="grant">
-        <h2 id="grant">Grant a course</h2>
+        <h2 className="mb-5 text-[1.375rem] font-semibold" id="grant">Grant a course</h2>
         {courses ? <GrantForm courses={courses} userId={userId} returnTo={path} /> : <p>The courses dataset is not configured.</p>}
       </section>
 
       <section aria-labelledby="orders">
-        <h2 id="orders">Orders</h2>
+        <h2 className="mb-5 text-[1.375rem] font-semibold" id="orders">Orders</h2>
         {orders && orders.length > 0 ? (
-          <ul>
+          <ul className="admin-rows">
             {orders.map((order) => (
-              <li key={order.id}>
+              <li key={order.id} className="admin-row">
                 {order.created_at.slice(0, 10)}: {order.status}, {(order.amount_total / 100).toFixed(2)} {order.currency.toUpperCase()}
               </li>
             ))}

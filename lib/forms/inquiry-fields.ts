@@ -51,6 +51,7 @@ export const INQUIRY_FIELDS: Record<InquiryKind, readonly InquiryFieldDef[]> = {
     { name: "email", label: "Email", type: "email", required: true, max: 254, autoComplete: "email" },
     {
       name: "role",
+      wide: true,
       label: "I'm a…",
       type: "select",
       required: true,

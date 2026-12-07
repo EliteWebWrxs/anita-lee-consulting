@@ -6,10 +6,10 @@ export type Talk = { name: string; tagline: string; audience: string; formats: s
 /** Speaking (docs/content/pages/speaking.md; design-spec 5.6). */
 export const SPEAKING: {
   seo: PageSeo;
-  hero: { eyebrow: string; heading: string; headingNote: string; subhead: string; primary: PageLink; oneSheet: string; imageAlt: string };
+  hero: { eyebrow: string; heading: string; subhead: string; primary: PageLink; oneSheet: string; imageAlt: string };
   formats: { heading: string; items: { label: string; text: string }[]; logistics: string };
   talks: { heading: string; items: Talk[]; note: string };
-  watch: { heading: string; caption: string; note: string };
+  watch: { heading: string; caption: string; video: { id: string; title: string } };
   event: { heading: string; testimonial: Testimonial; audienceAlt: string; qaAlt: string; pastEvents: string };
   inquiry: { heading: string; intro: string; reply: string; detailAlt: string; credit: string };
   close: { heading: string; body: string; link: PageLink };
@@ -22,7 +22,6 @@ export const SPEAKING: {
   hero: {
     eyebrow: "Speaking",
     heading: "Talks for healthcare teams and the leaders who run them.",
-    headingNote: "[NEEDED: Anita to approve the H1]",
     subhead:
       "Anita Lee brings three decades in healthcare and a clear, practical voice to conferences, leadership teams and professional events. Each talk is shaped around your audience, your goals and your format.",
     primary: { label: "Check availability", href: "#inquiry" },
@@ -71,7 +70,7 @@ export const SPEAKING: {
   watch: {
     heading: "See Anita speak",
     caption: "From Anita's YouTube channel",
-    note: "[NEEDED: demo or event video]",
+    video: { id: "kZV1DxyKWfQ", title: "Just Win Everywhere in 2027" },
   },
   event: {
     heading: "From a recent event",

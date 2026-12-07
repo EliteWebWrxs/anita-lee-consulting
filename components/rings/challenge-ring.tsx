@@ -14,7 +14,7 @@ export function ChallengeRing({ reached = 5, closed = true, size = 240 }: { reac
       height={size}
       aria-hidden="true"
       focusable="false"
-      className="ring challenge-ring"
+      className="ring challenge-ring h-auto w-full"
       style={{ "--ring-c": `${C}` } as React.CSSProperties}
     >
       <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" className="ring-track" vectorEffect="non-scaling-stroke" />

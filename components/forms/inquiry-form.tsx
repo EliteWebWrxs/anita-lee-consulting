@@ -139,9 +139,9 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
       </div>
 
       <p className="text-small text-fg-muted">{REQUIRED_LEGEND}</p>
-      <div className={`mt-6 grid gap-6 ${kind === "speaking" ? "lg:grid-cols-2" : ""}`}>
+      <div className="mt-6 grid gap-x-6 gap-y-8 lg:grid-cols-2">
         {fields.map((field) => (
-          <Field key={field.name} field={field} id={fieldId(field.name)} value={values[field.name]} error={state.errors[field.name]} />
+          <Field key={field.name} field={field} id={fieldId(field.name)} value={values[field.name]} error={state.errors[field.name]} helpBelow />
         ))}
         <label className="flex min-h-12 cursor-pointer items-start gap-3 py-3 lg:col-span-2">
           <Checkbox name="marketingConsent" value="yes" defaultChecked={values.marketingConsent === "yes"} className="mt-0.5" />
@@ -150,9 +150,11 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
       </div>
       <SpamFields />
       <TurnstileWidget resetKey={state} />
-      <Button type="submit" size="lg" loading={pending} loadingLabel="Sending…" className="mt-6 w-full sm:w-auto">
-        {copy.button}
-      </Button>
+      <div className="mt-8 flex justify-center border-t border-rule pt-8">
+        <Button type="submit" size="lg" loading={pending} loadingLabel="Sending…" className="w-full sm:w-auto">
+          {copy.button}
+        </Button>
+      </div>
     </form>
   );
 }
@@ -172,7 +174,7 @@ function speakingParams(values: Record<string, string>) {
   };
 }
 
-function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string; value?: string; error?: string }) {
+function Field({ field, id, value, error, helpBelow = false }: { field: InquiryFieldDef; id: string; value?: string; error?: string; helpBelow?: boolean }) {
   const helpId = field.help ? `${id}-help` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [helpId, errorId].filter(Boolean).join(" ") || undefined;
@@ -188,14 +190,14 @@ function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string
 
   return (
     <div
-      className={field.wide ? "lg:col-span-2" : ""}
+      className={field.wide ? "min-w-0 lg:col-span-2" : "min-w-0"}
       data-show-when={field.showWhen ? `${field.showWhen.field}=${field.showWhen.value}` : undefined}
     >
       <Label htmlFor={id}>
         {field.label}
         {field.required && <span aria-hidden="true"> *</span>}
       </Label>
-      {field.help && (
+      {field.help && !helpBelow && (
         <FieldHelp id={helpId} className="mt-1">
           {field.help}
         </FieldHelp>
@@ -220,6 +222,7 @@ function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string
           maxLength={field.max}
         />
       )}
+      {field.help && helpBelow && <FieldHelp id={helpId} className="mt-2">{field.help}</FieldHelp>}
       {error && (
         <FieldError id={errorId} className="mt-2">
           <Icon name="error" size={16} className="mt-0.5" />

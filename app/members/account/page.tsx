@@ -47,7 +47,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
             {query.notice === "profile-saved" && <StatusBlock kind="status">{ACCOUNT_COPY.name.saved}</StatusBlock>}
             {query.notice === "profile-error" && <StatusBlock kind="alert">{ACCOUNT_COPY.name.failed}</StatusBlock>}
             <form action={updateDisplayName} className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end">
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <Label htmlFor="displayName">
                   {ACCOUNT_COPY.name.label}
                 </Label>
@@ -70,10 +70,11 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
           </Section>
 
           <Section id="account-display" heading={ACCOUNT_COPY.appearance}>
-            <div className="flex flex-col gap-6">
-              <ThemeControl initial={prefs.theme} legend={ACCOUNT_COPY.appearance} />
-              <TextSizeControl initial={prefs.textSize} legend={ACCOUNT_COPY.textSize} />
-            </div>
+            <ThemeControl initial={prefs.theme} legend={ACCOUNT_COPY.appearance} hideLegend />
+          </Section>
+
+          <Section id="account-text-size" heading={ACCOUNT_COPY.textSize}>
+            <TextSizeControl initial={prefs.textSize} legend={ACCOUNT_COPY.textSize} hideLegend />
           </Section>
 
           <Section id="account-purchases" heading={ACCOUNT_COPY.purchases.heading}>
@@ -81,7 +82,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
               <ul className="border-t border-(--m-line)">
                 {orders.map((order) => (
                   <li key={order.id} className="flex min-h-12 flex-wrap items-center gap-x-4 border-b border-(--m-line) py-2">
-                    <time dateTime={order.created_at} className="flex-1">
+                    <time dateTime={order.created_at} className="min-w-0 flex-1">
                       {new Date(order.created_at).toLocaleDateString("en-US", dateFormat)}
                     </time>
                     <span className="font-semibold tabular-nums">{money(order.amount_total, order.currency)}</span>
@@ -120,7 +121,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
           </Section>
 
           <form action={signOut}>
-            <SubmitButton variant="secondary" pendingLabel={ACCOUNT_COPY.signOut}>
+            <SubmitButton variant="secondary" pendingLabel={ACCOUNT_COPY.signOut} className="w-full">
               {ACCOUNT_COPY.signOut}
             </SubmitButton>
           </form>

@@ -24,7 +24,7 @@ export function MemberShell({
       </a>
       <MemberNav footer={navFooter} />
       <main id="main" tabIndex={-1} className="pb-[calc(64px+env(safe-area-inset-bottom)+24px)] focus:outline-none lg:pb-0 lg:pl-60">
-        <div className="mx-auto w-full max-w-[720px]">{children}</div>
+        <div className="mx-auto w-full max-w-[48rem] lg:px-6">{children}</div>
       </main>
     </div>
   );

@@ -3,7 +3,6 @@
 import { startTransition, useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
-import { SegmentedRing } from "@/components/rings/segmented-ring";
 import { StageRing } from "@/components/rings/stage-ring";
 import { ArrowLink, Button, ButtonLink, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -21,7 +20,7 @@ const ARC_LABELS = { align: "Align", build: "Build", create: "Create" } as const
 /**
  * "Are you ready to own a practice?" self-check (docs/design-spec.md 4.15).
  * Without JS all 11 questions render in one form. With JS: one question per
- * screen, no auto-advance, focus to each new legend. Scoring runs on the
+ * screen, answer clicks advance, and focus moves to each new legend. Scoring runs on the
  * server (lib/tools/readiness-quiz); answers are not stored.
  * analytics: quiz_start on the first answer, quiz_complete with the stage only.
  */
@@ -46,6 +45,8 @@ export function ReadinessQuiz() {
 
   const shown: QuizState = cleared ? { status: "idle" } : state;
   const serverMissing = new Set(shown.status === "invalid" ? shown.errors.map((e) => e.questionId) : []);
+  const answeredCount = QUESTIONS.filter((question) => Boolean(answers[question.id])).length;
+  const progress = (answeredCount / TOTAL) * 100;
 
   const goTo = (index: number) => {
     setStep(index);
@@ -53,9 +54,18 @@ export function ReadinessQuiz() {
     requestAnimationFrame(() => legendRefs.current[index]?.focus());
   };
 
+  const submitAnswers = (form: HTMLFormElement, latest?: { questionId: string; value: string }) => {
+    const data = new FormData(form);
+    // Include the final click directly; React's answer state may not have updated yet.
+    if (latest) data.set(latest.questionId, latest.value);
+    setCleared(false);
+    startTransition(() => action(data));
+  };
+
   const next = (e: React.FormEvent<HTMLFormElement>) => {
     if (!enhanced) return;
     e.preventDefault();
+    if (pending) return;
     const question = QUESTIONS[step];
     if (!question) return;
     if (!answers[question.id]) {
@@ -64,9 +74,7 @@ export function ReadinessQuiz() {
       return;
     }
     if (step < TOTAL - 1) return goTo(step + 1);
-    setCleared(false);
-    const data = new FormData(e.currentTarget);
-    startTransition(() => action(data));
+    submitAnswers(e.currentTarget);
   };
 
   const retake = () => {
@@ -82,46 +90,62 @@ export function ReadinessQuiz() {
   }
 
   return (
-    <form ref={formRef} action={action} onSubmit={next} noValidate>
+    <form ref={formRef} action={action} onSubmit={next} noValidate className="border border-line bg-white p-5 sm:p-8 lg:p-10">
       {QUESTIONS.map((question, index) => {
         const text = QUESTION_TEXT[question.id];
         const invalid = missing === question.id || serverMissing.has(question.id);
         const hidden = enhanced && index !== step;
         return (
-          <fieldset key={question.id} hidden={hidden} aria-describedby={invalid ? `${question.id}-error` : undefined} className={enhanced ? "quiz-step" : "mb-12"}>
-            <div className="flex min-h-12 items-center gap-3">
-              <SegmentedRing n={TOTAL} done={index} current={index} size={56} />
-              <p className="flex-1 text-ui font-semibold">{QUIZ.progress(index + 1, TOTAL)}</p>
-              {enhanced && index > 0 && (
-                <button type="button" onClick={() => goTo(index - 1)} className={buttonClass({ variant: "text" })}>
-                  {QUIZ.back}
-                </button>
-              )}
+          <div key={question.id} hidden={hidden} className={enhanced ? "quiz-step" : "mb-12"}>
+            <div className="border-b border-line pb-5">
+              <div className="flex items-center justify-between gap-4 text-small">
+                <p className="font-semibold text-teal">{QUIZ.progress(index + 1, TOTAL)}</p>
+                <span className="tabular-nums text-fg-muted">{Math.round(progress)}%</span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label="Questions answered"
+                aria-valuemin={0}
+                aria-valuemax={TOTAL}
+                aria-valuenow={answeredCount}
+                aria-valuetext={`${answeredCount} of ${TOTAL} questions answered`}
+                className="mt-3 h-2 overflow-hidden bg-line"
+              >
+                <div className="h-full bg-teal transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${progress}%` }} />
+              </div>
             </div>
-            <legend
-              ref={(el) => {
-                legendRefs.current[index] = el;
-              }}
-              tabIndex={-1}
-              className="float-left mt-6 w-full font-serif text-h3 font-semibold focus:outline-none"
-            >
-              {text?.prompt ?? question.prompt}
-            </legend>
-            <div className="clear-both pt-1">
+            <fieldset disabled={pending} aria-describedby={invalid ? `${question.id}-error` : undefined} className="mt-6 min-w-0">
+              <legend
+                ref={(el) => {
+                  legendRefs.current[index] = el;
+                }}
+                tabIndex={-1}
+                className="w-full font-serif text-h3 font-semibold focus:outline-none"
+              >
+                {text?.prompt ?? question.prompt}
+              </legend>
               {invalid && (
-                <FieldError id={`${question.id}-error`} className="mt-3">
+                <FieldError id={`${question.id}-error`} role="alert" className="mt-4">
                   <Icon name="error" size={16} className="mt-0.5" />
                   <span>{QUIZ.chooseOne}</span>
                 </FieldError>
               )}
-              <div className={`mt-5 flex flex-col gap-3 ${invalid ? "border-l-2 border-danger pl-3" : ""}`}>
+              <div className="mt-6 flex flex-col gap-3">
                 {question.options.map((option) => (
-                  <label key={option.id} className="flex min-h-14 cursor-pointer items-center gap-3 border-[1.5px] border-ink-muted bg-white px-4 py-3 has-checked:border-2 has-checked:border-teal has-checked:bg-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal">
+                  <label key={option.id} className="flex min-h-16 cursor-pointer items-start gap-3 border border-input bg-paper/50 px-4 py-4 text-ui leading-relaxed transition-colors duration-200 hover:border-teal hover:bg-mist/50 has-checked:border-teal has-checked:bg-mist has-checked:shadow-[inset_3px_0_0_var(--color-teal)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal motion-reduce:transition-none sm:gap-4 sm:px-5">
                     <input
                       type="radio"
                       name={question.id}
                       value={option.id}
                       required
+                      onClick={(event) => {
+                        if (!enhanced || pending || event.detail === 0) return;
+                        if (index < TOTAL - 1) {
+                          goTo(index + 1);
+                        } else if (event.currentTarget.form) {
+                          submitAnswers(event.currentTarget.form, { questionId: question.id, value: option.id });
+                        }
+                      }}
                       onChange={() => {
                         if (!started.current) {
                           started.current = true;
@@ -130,25 +154,32 @@ export function ReadinessQuiz() {
                         setAnswers((a) => ({ ...a, [question.id]: option.id }));
                         setMissing(null);
                       }}
-                      className="h-5 w-5 shrink-0 accent-teal"
+                      className="mt-0.5 size-5 shrink-0 accent-teal"
                     />
-                    <span>{text?.options[option.id] ?? option.label}</span>
+                    <span className="min-w-0">{text?.options[option.id] ?? option.label}</span>
                   </label>
                 ))}
               </div>
-            </div>
-          </fieldset>
+            </fieldset>
+          </div>
         );
       })}
       {(!enhanced || step === TOTAL - 1) && shown.status === "invalid" && !missing && (
-        <FieldError role="alert" className="mb-4">
+        <FieldError role="alert" className="mt-4">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{QUIZ.chooseOne}</span>
         </FieldError>
       )}
-      <Button type="submit" size="lg" loading={pending} loadingLabel={QUIZ.scoring} className="mt-8 w-full sm:w-auto">
-        {!enhanced || step === TOTAL - 1 ? QUIZ.seeResult : QUIZ.next}
-      </Button>
+      <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-6 sm:mt-8">
+        {enhanced && step > 0 && (
+          <Button type="button" variant="text" onClick={() => goTo(step - 1)} className="shrink-0 whitespace-nowrap">
+            <span aria-hidden="true">←</span> {QUIZ.back}
+          </Button>
+        )}
+        <Button type="submit" size="lg" loading={pending} loadingLabel={QUIZ.scoring} className="ml-auto min-w-0 flex-1 sm:min-w-36 sm:flex-none">
+          {!enhanced || step === TOTAL - 1 ? QUIZ.seeResult : QUIZ.next}
+        </Button>
+      </div>
     </form>
   );
 }
@@ -173,31 +204,33 @@ function QuizResultView({
   const caption = QUIZ.result.arcCaption(stage.arc);
 
   return (
-    <div aria-live="polite">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
-        <StageRing stage={result.stage} labels={ARC_LABELS} />
-        <div>
-          <p className="eyebrow">{QUIZ.result.eyebrow}</p>
-          <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-h2 font-semibold focus:outline-none">
-            {stage.heading}
-          </h2>
-          {showCapped && <p className="mt-3">{QUIZ.result.cappedNote}</p>}
-          <p className="mt-3 text-small">
-            {caption.lead}
-            <strong>{caption.arc}</strong>
-            {caption.tail}
-          </p>
-          {isRenderable(QUIZ.result.arcNeeded) && (
-            <div className="mt-2">
-              <ContentText text={QUIZ.result.arcNeeded} />
-            </div>
-          )}
+    <div aria-live="polite" className="space-y-6">
+      <section aria-labelledby="quiz-result-heading" className="border border-line bg-white p-5 sm:p-8 lg:p-10">
+        <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:gap-8 sm:text-left">
+          <StageRing stage={result.stage} labels={ARC_LABELS} />
+          <div>
+            <p className="eyebrow">{QUIZ.result.eyebrow}</p>
+            <h2 id="quiz-result-heading" ref={headingRef} tabIndex={-1} className="mt-2 text-h2 font-semibold focus:outline-none">
+              {stage.heading}
+            </h2>
+            {showCapped && <p className="mt-3">{QUIZ.result.cappedNote}</p>}
+            <p className="mt-3 text-small">
+              {caption.lead}
+              <strong>{caption.arc}</strong>
+              {caption.tail}
+            </p>
+            {isRenderable(QUIZ.result.arcNeeded) && (
+              <div className="mt-2">
+                <ContentText text={QUIZ.result.arcNeeded} />
+              </div>
+            )}
+          </div>
         </div>
-      </div>
 
-      <p className="mt-8 max-w-[60ch]">{stage.meaning}</p>
+        <p className="mt-6 max-w-[60ch]">{stage.meaning}</p>
+      </section>
 
-      <section aria-labelledby="quiz-focus" className="mt-10">
+      <section aria-labelledby="quiz-focus" className="border border-line border-t-2 border-t-teal bg-white p-5 sm:p-8">
         <h3 id="quiz-focus" className="text-h4 font-semibold">
           {QUIZ.result.focusHeading(label(result.focusArea))}
         </h3>
@@ -214,7 +247,7 @@ function QuizResultView({
         </ArrowLink>
       </section>
 
-      <section aria-labelledby="quiz-strongest" className="mt-10">
+      <section aria-labelledby="quiz-strongest" className="border-l-2 border-teal bg-paper px-5 py-4 sm:px-8">
         {result.strongest ? (
           <>
             <h3 id="quiz-strongest" className="text-h4 font-semibold">
@@ -227,7 +260,7 @@ function QuizResultView({
         )}
       </section>
 
-      <section aria-labelledby="quiz-areas" className="mt-10">
+      <section aria-labelledby="quiz-areas" className="border border-line bg-white p-5 sm:p-8">
         <h3 id="quiz-areas" className="text-h4 font-semibold">
           {QUIZ.result.allAreas}
         </h3>
@@ -237,15 +270,15 @@ function QuizResultView({
             if (!d) return null;
             return (
               <li key={dimension} className="border-b border-line py-3">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="min-w-0">
                     {label(dimension)}
-                    {dimension === result.focusArea && <span className="ml-2 text-small font-semibold text-brass-ink">{QUIZ.result.suggested}</span>}
+                    {dimension === result.focusArea && <span className="mt-1 block text-small font-semibold text-brass-ink">{QUIZ.result.suggested}</span>}
                   </span>
-                  <span className="text-small font-semibold">{QUIZ.levelLabels[d.level]}</span>
+                  <span className="shrink-0 pt-1 text-small font-semibold">{QUIZ.levelLabels[d.level]}</span>
                 </div>
-                <div aria-hidden="true" className="mt-2 h-1 bg-line">
-                  <div className="h-1 bg-teal" style={{ width: `${d.percent}%` }} />
+                <div aria-hidden="true" className="mt-3 h-2 bg-line">
+                  <div className="h-2 bg-teal" style={{ width: `${d.percent}%` }} />
                 </div>
               </li>
             );
@@ -253,7 +286,7 @@ function QuizResultView({
         </ul>
       </section>
 
-      <section aria-labelledby="quiz-steps" className="mt-10">
+      <section aria-labelledby="quiz-steps" className="border border-line bg-white p-5 sm:p-8">
         <h3 id="quiz-steps" className="text-h4 font-semibold">
           {QUIZ.result.nextSteps}
         </h3>
@@ -270,20 +303,20 @@ function QuizResultView({
         </div>
       </section>
 
-      <div className="mt-12 border-t-2 border-teal bg-white p-6">
-        <p className="mb-4">{QUIZ.capture.body}</p>
+      <section data-tone="dark" aria-labelledby="quiz-email-heading" className="p-5 sm:p-8">
+        <h3 id="quiz-email-heading" className="text-h3 font-semibold">{QUIZ.capture.heading}</h3>
+        <p className="mt-3 mb-6 text-fg-muted">{QUIZ.capture.body}</p>
         <SignupForm
           formLocation="quiz_result"
           leadSource="quiz"
           quizStage={result.stage}
-          heading={QUIZ.capture.heading}
           headingLevel={3}
           buttonLabel={QUIZ.capture.button}
           successCopy={{ heading: QUIZ.capture.success }}
         />
-      </div>
+      </section>
 
-      <button type="button" onClick={onRetake} className={buttonClass({ variant: "text", className: "mt-8" })}>
+      <button type="button" onClick={onRetake} className={buttonClass({ variant: "text", className: "w-full sm:w-auto" })}>
         {QUIZ.result.retake}
       </button>
     </div>

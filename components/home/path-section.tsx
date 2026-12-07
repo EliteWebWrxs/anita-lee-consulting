@@ -24,7 +24,7 @@ export function PathSection({ path }: { path: HomeContent["path"] }) {
         </div>
 
         <InView threshold={0.5} className="col-span-4 mt-10 flex flex-col items-center md:col-span-8 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0">
-          <div className="px-9 py-6">
+          <div className="w-full max-w-[28rem] px-9 py-6">
             <AlignRings labels={labels} />
           </div>
           <p className="mt-6 max-w-[18ch] text-center serif-italic text-quote text-ink">{path.pullLine}</p>

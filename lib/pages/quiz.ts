@@ -18,7 +18,7 @@ export const QUIZ = {
   progress: (n: number, total: number) => `Question ${n} of ${total}`,
   back: "Back",
   seeResult: "See my result",
-  /** Design-spec 4.15: no auto-advance, so a visible Next button. */
+  /** Next remains available for keyboard selection and revisiting saved answers. */
   next: "Next",
   /** Design-spec 4.15 error and pending strings. */
   chooseOne: "Choose one answer to continue",

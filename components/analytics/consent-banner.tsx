@@ -55,7 +55,7 @@ export function ConsentBanner() {
       {!dismissed && (
         <section
           aria-label={CONSENT_COPY.regionLabel}
-          className="consent-banner fixed inset-x-0 bottom-0 z-(--z-consent) border-t border-line bg-paper px-6 py-4 text-ink shadow-[var(--shadow-sheet)] md:bottom-6 md:left-6 md:max-w-[560px] md:border md:p-6"
+          className="consent-banner fixed inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto z-(--z-consent) border-t border-line bg-paper px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-ink shadow-[var(--shadow-sheet)] md:bottom-6 md:left-6 md:max-w-[560px] md:border md:p-6"
         >
           <p className="text-small text-ink">
             {CONSENT_COPY.text}{" "}
@@ -63,11 +63,11 @@ export function ConsentBanner() {
               {CONSENT_COPY.privacyLink}
             </Link>
           </p>
-          <div className="mt-3 flex gap-3">
-            <button type="button" className={buttonClass({ variant: "secondary", className: "flex-1" })} onClick={() => choose("denied")}>
+          <div className="mt-3 flex gap-2 sm:gap-3">
+            <button type="button" className={buttonClass({ variant: "secondary", className: "min-w-0 flex-1 px-3 sm:px-6.5" })} onClick={() => choose("denied")}>
               {CONSENT_COPY.deny}
             </button>
-            <button type="button" className={buttonClass({ variant: "secondary", className: "flex-1" })} onClick={() => choose("granted")}>
+            <button type="button" className={buttonClass({ variant: "secondary", className: "min-w-0 flex-1 px-3 sm:px-6.5" })} onClick={() => choose("granted")}>
               {CONSENT_COPY.allow}
             </button>
           </div>
@@ -77,7 +77,7 @@ export function ConsentBanner() {
       <dialog
         ref={settings}
         aria-labelledby="privacy-choices-heading"
-        className="consent-settings m-0 mt-auto w-full max-w-none bg-paper p-6 text-ink backdrop:bg-ink/40 md:m-auto md:max-w-[480px]"
+        className="consent-settings m-0 mt-auto max-h-[90dvh] overflow-y-auto w-full max-w-none bg-paper p-6 text-ink backdrop:bg-ink/40 md:m-auto md:max-w-[480px]"
       >
         <form
           method="dialog"
@@ -93,7 +93,7 @@ export function ConsentBanner() {
             </h2>
             <button
               type="button"
-              className="-mt-2 -mr-3 inline-flex size-12 items-center justify-center"
+              className="-mt-2 -mr-3 inline-flex size-12 shrink-0 items-center justify-center"
               aria-label={CONSENT_COPY.close}
               onClick={() => settings.current?.close()}
             >

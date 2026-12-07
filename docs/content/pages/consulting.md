@@ -68,12 +68,10 @@ Button on each: **Book this session** [NEEDED: separate Cal.com event types and 
 
 ## Anita's video
 
-**H2:** It's easier to pay a coach than a fine.
-Embedded YouTube video "It's Easier to Pay a Coach Than a Fine" (youtube.com/@anitaleeconsulting).
-Poster alt: Still from Anita Lee's video "It's Easier to Pay a Coach Than a Fine".
+**H2:** The 2-Client Rule That Builds a $250K Practice
+Embedded YouTube video [The 2-Client Rule That Builds a $250K Practice](https://www.youtube.com/watch?v=orfeP9LEQv4) — selected 2026-12-07.
+Poster alt: Still from Anita Lee's video "The 2-Client Rule That Builds a $250K Practice".
 Caption: Watch on YouTube →
-
-[REVIEW: Anita/attorney] The title implies regulatory fines. Fine as her video title; don't add copy that suggests consulting prevents fines.
 
 ## Process
 

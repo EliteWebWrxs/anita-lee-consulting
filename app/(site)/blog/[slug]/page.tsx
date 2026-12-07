@@ -55,15 +55,15 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         />
       )}
       <article className="room">
-        <div className="wrap">
-          <Breadcrumbs
+        <div className="wrap lg:max-w-[64rem]">
+          <Breadcrumbs className="lg:mx-auto lg:max-w-[680px]"
             trail={[
               { name: "Home", path: "/" },
               { name: "Blog", path: routes.blogIndex() },
               { name: title, path },
             ]}
           />
-          <header className="mt-6 max-w-[680px]">
+          <header className="mt-6 max-w-[680px] lg:mx-auto">
             <h1 className="max-w-[20ch] text-h1 font-semibold">{title}</h1>
             <p className="mt-4 flex flex-wrap gap-x-2 text-small text-ink-muted">
               <Link href={BLOG.author.link.href} className="font-semibold text-teal hover:underline">
@@ -86,21 +86,21 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             </p>
           </header>
           {post.mainImage && (
-            <div className="mt-8 max-w-[960px]">
+            <div className="mt-8 max-w-[960px] lg:mx-auto">
               <SanityImage image={post.mainImage} priority sizes="(min-width: 1024px) 960px, 100vw" />
             </div>
           )}
-          <div className="prose mt-10">
+          <div className="prose mt-10 lg:mx-auto">
             <RichText value={post.body} />
           </div>
 
           {post.relatedResource?.slug && post.relatedResource.title && (
-            <p className="mt-10 max-w-[680px]">
+            <p className="lg:mx-auto mt-10 max-w-[680px]">
               <ArrowLink href={routes.freeResource(post.relatedResource.slug)}>{post.relatedResource.title}</ArrowLink>
             </p>
           )}
 
-          <aside aria-labelledby="post-cta" data-tone="dark" className="mt-10 max-w-[680px] p-6 md:p-10">
+          <aside aria-labelledby="post-cta" data-tone="dark" className="lg:mx-auto mt-10 max-w-[680px] p-6 md:p-10">
             <h2 id="post-cta" className="text-h3 font-semibold text-paper">
               {BLOG.cta.heading}
             </h2>
@@ -110,7 +110,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             </ButtonLink>
           </aside>
 
-          <aside aria-label="About the author" className="mt-10 flex max-w-[680px] items-center gap-4 border-t border-line pt-8">
+          <aside aria-label="About the author" className="lg:mx-auto mt-10 flex max-w-[680px] items-center gap-4 border-t border-line pt-8">
             <Image src="/images/anita-doorway.jpg" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-[50%_20%]" />
             <div>
               <p className="text-small">{BLOG.author.line}</p>
@@ -118,7 +118,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             </div>
           </aside>
 
-          <div className="mt-14 max-w-[680px]">
+          <div className="lg:mx-auto mt-14 max-w-[680px]">
             <SignupForm formLocation="inline_blog" leadSource="newsletter" askInterest heading="Get the startup checklist" headingLevel={2} buttonLabel="Email me the checklist" />
           </div>
         </div>

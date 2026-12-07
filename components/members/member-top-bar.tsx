@@ -9,14 +9,14 @@ import { RingMark } from "@/components/rings/ring-mark";
 export function MemberTopBar({ back }: { back?: { href: string; label: string } }) {
   if (!back) {
     return (
-      <div className="sticky top-0 z-(--z-header) flex h-14 items-center gap-2.5 bg-(--m-surface) px-6 lg:hidden">
+      <div className="sticky top-0 z-(--z-header) flex min-h-14 items-center gap-2.5 bg-(--m-surface) px-6 py-1 lg:hidden">
         <RingMark size={24} tone="member" />
         <span className="font-serif text-[1.125rem] font-semibold">Anita Lee</span>
       </div>
     );
   }
   return (
-    <div className="sticky top-0 z-(--z-header) flex h-14 items-center bg-(--m-surface) px-6 lg:static lg:bg-transparent">
+    <div className="sticky top-0 z-(--z-header) flex min-h-14 items-center bg-(--m-surface) px-6 py-1 lg:static lg:bg-transparent">
       <Link href={back.href} className="flex min-h-11 items-center font-semibold text-(--m-primary) hover:underline">
         {back.label}
       </Link>

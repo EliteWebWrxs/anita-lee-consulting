@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentText } from "@/components/content/needed";
-import { ToolLanding } from "@/components/content/resource-landing";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CalculatorDisclaimer, MedspaCalculator } from "@/components/tools/medspa-calculator";
 import { isRenderable } from "@/lib/content/needed";
@@ -21,38 +20,39 @@ export default function CalculatorPage() {
   return (
     <>
       <JsonLd nodes={webApplicationGraph({ path: PATH, name: CALCULATOR.heading, description: CALCULATOR.seo.description })} />
-      <ToolLanding
-        eyebrow={CALCULATOR.eyebrow}
-        heading={CALCULATOR.heading}
-        width="wide"
-        intro={
-          <>
-            <p className="text-[1.125rem]">{CALCULATOR.subhead}</p>
-            <p className="mt-3">
-              <Link href="#calculator-disclaimer" className="inline-flex min-h-12 items-center rounded-pill border border-line px-4 text-small font-semibold hover:border-teal">
-                {CALCULATOR.disclaimerChip}
-              </Link>
-            </p>
-            {isRenderable(CALCULATOR.privacy) && (
-              <p className="mt-3 text-small">
-                <ContentText text={CALCULATOR.privacy} />
-              </p>
-            )}
-            <ol className="mt-6 flex list-decimal flex-col gap-1 pl-5">
-              {CALCULATOR.howTo.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <p className="mt-3 text-small">{CALCULATOR.howToNote}</p>
-          </>
-        }
-      >
-        <MedspaCalculator />
-        <div id="calculator-disclaimer" className="mt-12 scroll-mt-20 border-t border-line pt-6">
-          <CalculatorDisclaimer />
+      <section aria-labelledby="calculator-heading" className="pt-10 pb-8 lg:pt-14 lg:pb-10">
+        <div className="wrap max-w-[76rem]">
+          <div className="mx-auto max-w-[48rem] text-center">
+            <p className="eyebrow">{CALCULATOR.eyebrow}</p>
+            <h1 id="calculator-heading" className="mt-3 text-h1 font-semibold">{CALCULATOR.heading}</h1>
+            <p className="mx-auto mt-5 max-w-[60ch] text-sub">{CALCULATOR.subhead}</p>
+            <Link href="#calculator-disclaimer" className="mt-3 inline-flex min-h-12 items-center justify-center text-small font-semibold text-teal hover:underline">
+              {CALCULATOR.disclaimerChip}
+            </Link>
+          </div>
+          <ol className="mt-8 grid gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {CALCULATOR.howTo.map((step, index) => (
+              <li key={step} className="flex items-start gap-3 text-small">
+                <span aria-hidden="true" className="w-6 shrink-0 whitespace-nowrap font-serif text-h4 font-semibold text-teal">{String(index + 1).padStart(2, "0")}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mx-auto mt-5 max-w-[60ch] text-center text-small text-fg-muted">{CALCULATOR.howToNote}</p>
+          {isRenderable(CALCULATOR.privacy) && (
+            <p className="mx-auto mt-3 max-w-[60ch] text-center text-small text-fg-muted"><ContentText text={CALCULATOR.privacy} /></p>
+          )}
         </div>
-        <p className="mt-6 text-small text-fg-muted">{CALCULATOR.madeBy}</p>
-      </ToolLanding>
+      </section>
+      <section data-tone="mist" aria-label={CALCULATOR.heading} className="py-8 lg:py-12">
+        <div className="wrap max-w-[76rem]">
+          <MedspaCalculator />
+          <div id="calculator-disclaimer" className="mx-auto mt-8 max-w-[64ch] scroll-mt-8 border-t border-line pt-6 text-fg-muted">
+            <CalculatorDisclaimer />
+            <p className="mt-4 text-small">{CALCULATOR.madeBy}</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -22,15 +22,15 @@ export function LegalPage({ page, title, path, fallback }: { page: Page | null; 
     <>
       <JsonLd nodes={[webPage({ path, name: title })]} />
       <article className="room">
-        <div className="wrap">
+        <div className={toc ? "wrap lg:max-w-[64rem]" : "wrap lg:max-w-[48rem]"}>
           <Breadcrumbs
             trail={[
               { name: "Home", path: "/" },
               { name: title, path },
             ]}
           />
-          <div className="mt-6 grid gap-10 lg:grid-cols-12">
-            <header className={toc ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-8"}>
+          <div className={toc ? "mt-6 grid gap-10 lg:grid-cols-12" : "mt-6 grid gap-10"}>
+            <header className={toc ? "lg:col-span-8 lg:col-start-5" : undefined}>
               <h1 className="text-h1 font-semibold">{page?.title ?? title}</h1>
               {updated && (
                 <p className="mt-3 text-small text-ink-muted">
@@ -54,7 +54,7 @@ export function LegalPage({ page, title, path, fallback }: { page: Page | null; 
                 </div>
               </nav>
             )}
-            <div className={`prose ${toc ? "lg:col-span-8 lg:col-start-5 lg:row-start-2" : "lg:col-span-8"}`}>
+            <div className={`prose ${toc ? "lg:col-span-8 lg:col-start-5 lg:row-start-2" : ""}`}>
               {sections.length === 0 ? (
                 <p>
                   <ContentText text={fallback} />

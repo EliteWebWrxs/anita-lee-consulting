@@ -34,7 +34,7 @@ export function useLessonProgress(target: ProgressTarget) {
 
 function StatusLine({ status, onRetry }: { status: SaveStatus; onRetry: () => void }) {
   return (
-    <div role="status" aria-live="polite" className="flex h-5 items-center text-small">
+    <div role="status" aria-live="polite" className="flex min-h-5 items-center text-small">
       {status === "saving" && <span className="text-(--m-text-muted)">{LESSON_COPY.saving}</span>}
       {status === "saved" && (
         <span className="flex items-center gap-1.5 text-(--m-text-muted)">

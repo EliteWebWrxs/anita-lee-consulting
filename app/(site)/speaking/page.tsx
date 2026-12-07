@@ -8,7 +8,6 @@ import { YouTubeFacade } from "@/components/page/youtube-facade";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowLink, buttonClass } from "@/components/ui/button";
 import { isRenderable, isSlotRenderable } from "@/lib/content/needed";
-import { COACH_VIDEO } from "@/lib/pages/consulting";
 import { SPEAKING } from "@/lib/pages/speaking";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceGraph } from "@/lib/seo/schema";
@@ -45,11 +44,6 @@ export default function SpeakingPage() {
             <h1 id="speaking-hero" className="mt-2 max-w-[20ch] text-h1 font-semibold text-paper">
               {hero.heading}
             </h1>
-            {isRenderable(hero.headingNote) && (
-              <div className="mt-3">
-                <ContentText text={hero.headingNote} />
-              </div>
-            )}
             <p className="mt-5 max-w-[54ch] text-fog">{hero.subhead}</p>
             <a href={hero.primary.href} className={buttonClass({ size: "lg", className: "mt-8 w-full sm:w-auto" })}>
               {hero.primary.label}
@@ -65,8 +59,8 @@ export default function SpeakingPage() {
 
       {/* 2. Formats (P) */}
       <section aria-labelledby="speaking-formats" className="room">
-        <div className="wrap">
-          <h2 id="speaking-formats" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[64rem]">
+          <h2 id="speaking-formats" className="text-h2 font-semibold lg:text-center">
             {formats.heading}
           </h2>
           <dl className="mt-8 grid border-t border-line lg:grid-cols-3 lg:border-t-0">
@@ -87,8 +81,8 @@ export default function SpeakingPage() {
 
       {/* 3. Talks (P) */}
       <section aria-labelledby="speaking-talks" className="room pt-0">
-        <div className="wrap">
-          <h2 id="speaking-talks" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[64rem]">
+          <h2 id="speaking-talks" className="text-h2 font-semibold lg:text-center">
             {talks.heading}
           </h2>
           {isRenderable(talks.note) && (
@@ -112,16 +106,11 @@ export default function SpeakingPage() {
       {/* 4. See Anita speak (D) */}
       <section data-tone="dark" aria-labelledby="speaking-watch" className="room">
         <div className="wrap max-w-[64rem]">
-          <h2 id="speaking-watch" className="text-h2 font-semibold text-paper">
+          <h2 id="speaking-watch" className="text-h2 font-semibold text-paper lg:text-center">
             {watch.heading}
           </h2>
-          {isRenderable(watch.note) && (
-            <div className="mt-4">
-              <ContentText text={watch.note} />
-            </div>
-          )}
           <div className="mt-8">
-            <YouTubeFacade videoId={COACH_VIDEO.id} title={COACH_VIDEO.title} />
+            <YouTubeFacade videoId={watch.video.id} title={watch.video.title} thumbnailSrc="/images/videos/kZV1DxyKWfQ.jpg" />
           </div>
           <p className="mt-4 text-small text-fog">{watch.caption}</p>
         </div>
@@ -145,8 +134,8 @@ export default function SpeakingPage() {
             <div className="relative aspect-[3/2] w-full max-w-[640px]">
               <Image src="/images/brunch-audience.jpg" alt={event.audienceAlt} fill sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
-            <div className="relative aspect-[3/2] w-full max-w-[560px]">
-              <Image src="/images/anita-speaking-qa.jpg" alt={event.qaAlt} fill sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw" className="object-cover object-[63%_37%]" />
+            <div className="relative aspect-[3/2] w-full max-w-[640px]">
+              <Image src="/images/anita-speaking-qa.jpg" alt={event.qaAlt} fill sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw" className="object-cover object-[63%_37%]" />
             </div>
           </div>
         </div>
@@ -154,12 +143,12 @@ export default function SpeakingPage() {
 
       {/* 6. Check availability (M) */}
       <section id="inquiry" data-tone="mist" aria-labelledby="speaking-inquiry" className="room scroll-mt-20">
-        <div className="wrap grid grid-cols-4 gap-x-4 md:grid-cols-8 md:gap-x-6 lg:grid-cols-12">
-          <div className="col-span-4 md:col-span-8 lg:col-span-9">
+        <div className="wrap">
+          <div className="mx-auto max-w-[42.5rem] text-center">
             <h2 id="speaking-inquiry" className="text-h2 font-semibold">
               {inquiry.heading}
             </h2>
-            <p className="mt-4 max-w-[56ch]">
+            <p className="mx-auto mt-4 max-w-[56ch]">
               {inquiry.intro}
               {isSlotRenderable(inquiry.reply) && (
                 <>
@@ -169,15 +158,7 @@ export default function SpeakingPage() {
               )}
             </p>
           </div>
-          <figure className="col-span-4 mt-8 w-[200px] md:col-span-8 lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:mt-0 lg:w-full lg:max-w-[280px]">
-            <div className="relative aspect-[4/5]">
-              <Image src="/images/anita-hand-mic-4x5.jpg" alt={inquiry.detailAlt} fill sizes="(min-width: 1024px) 280px, 200px" className="object-cover" />
-            </div>
-            <figcaption className="mt-2 text-small text-ink-muted">
-              <ContentText text={inquiry.credit} />
-            </figcaption>
-          </figure>
-          <div className="col-span-4 mt-10 md:col-span-8 lg:col-span-9 lg:row-start-2">
+          <div className="mx-auto mt-10 max-w-[56rem] border-t-2 border-teal bg-white p-5 sm:p-8 lg:p-10">
             <InquiryForm kind="speaking" />
           </div>
         </div>
@@ -185,11 +166,11 @@ export default function SpeakingPage() {
 
       {/* 7. Close (P) */}
       <section aria-labelledby="speaking-close" className="room">
-        <div className="wrap">
-          <h2 id="speaking-close" className="max-w-[26ch] text-h2 font-semibold">
+        <div className="wrap text-center">
+          <h2 id="speaking-close" className="mx-auto max-w-[26ch] text-h2 font-semibold">
             {close.heading}
           </h2>
-          <p className="mt-4 max-w-[56ch]">
+          <p className="mx-auto mt-4 max-w-[56ch]">
             <ContentText text={close.body} />
           </p>
           <div className="mt-6">

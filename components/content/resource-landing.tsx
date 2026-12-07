@@ -40,33 +40,35 @@ export function ResourceLanding({ resource, copy }: { resource: FreeResource | n
   const benefits = resource?.benefits?.length ? resource.benefits.map((text) => ({ label: "", text })) : copy.inside;
 
   const cover = (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[400px] items-center justify-center bg-teal-deep p-10">
-      <span aria-hidden="true" className="absolute inset-6 rounded-full border border-brass" />
-      <div className="relative aspect-[4/5] w-full max-w-[280px]">
-        {resource?.image ? (
-          <SanityImage image={resource.image} priority sizes="280px" className="h-full w-full object-cover" />
-        ) : (
-          // Until the designed cover exists: a typographic cover from the page's own title and the seal.
-          <div className="flex h-full flex-col justify-between bg-paper p-6 text-ink shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
-            <div>
-              <p className="eyebrow text-brass-ink">{copy.eyebrow}</p>
-              <p className="mt-3 font-serif text-[1.625rem] leading-[1.1] font-semibold text-balance">{heading}</p>
+    <div className="mx-auto w-full max-w-[400px]">
+      <div className="relative flex aspect-square w-full items-center justify-center bg-teal-deep p-8 sm:p-10">
+        <span aria-hidden="true" className="absolute inset-6 rounded-full border border-brass" />
+        <div className="relative aspect-[4/5] w-full max-w-[280px]">
+          {resource?.image ? (
+            <SanityImage image={resource.image} priority sizes="280px" className="h-full w-full object-cover" />
+          ) : (
+            // Until the designed cover exists: a typographic cover from the page's own title and the seal.
+            <div data-tone="paper" className="flex min-h-full flex-col justify-between bg-paper p-4 sm:p-6 text-ink shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+              <div>
+                <p className="eyebrow text-brass-ink">{copy.eyebrow}</p>
+                <p className="mt-3 font-serif text-[1.625rem] leading-[1.1] font-semibold text-balance">{heading}</p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
+                <p className="arc-label text-[0.625rem] text-teal">Align · Build · Create</p>
+                <Seal size={56} alt="" />
+              </div>
             </div>
-            <div className="flex items-end justify-between gap-3">
-              <p className="arc-label text-[0.625rem] text-teal">Align · Build · Create</p>
-              <Seal size={56} alt="" />
-            </div>
-            <div className="absolute inset-x-0 -bottom-10">
-              <ContentText text={copy.coverNeeded} />
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
+      {!resource?.image && isRenderable(copy.coverNeeded) && (
+        <div className="mt-3 text-small"><ContentText text={copy.coverNeeded} /></div>
+      )}
     </div>
   );
 
   const madeBy = (
-    <section aria-labelledby="made-by" className="flex items-center gap-5">
+    <section aria-labelledby="made-by" className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:flex-col xl:flex-row">
       <Image src="/images/anita-desk-mirror.jpg" alt={copy.photoAlt} width={96} height={96} className="h-24 w-24 shrink-0 rounded-full object-cover object-[52%_30%]" />
       <div>
         <h2 id="made-by" className="text-small font-semibold">
@@ -159,7 +161,7 @@ export function ResourceLanding({ resource, copy }: { resource: FreeResource | n
       </div>
 
       <aside data-tone="dark" aria-label={copy.madeByHeading} className="hidden lg:col-span-5 lg:block">
-        <div className="sticky top-0 flex min-h-dvh flex-col justify-center gap-12 p-12">
+        <div className="sticky top-0 flex min-h-dvh flex-col justify-center gap-12 px-6 py-12 xl:px-12">
           {cover}
           <div className="text-paper [&_p]:text-fog">{madeBy}</div>
         </div>
@@ -189,18 +191,17 @@ export function ToolLanding({
   return (
     <>
       <section className="room pb-10">
-        {/* Full-width wrap, width limited inside it: content lines up with the top bar's left edge. */}
-        <div className="wrap">
-          <div className={max}>
-            <p className="eyebrow">{eyebrow}</p>
-            <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold">{heading}</h1>
-            <div className="mt-4 max-w-[60ch]">{intro}</div>
+        <div className="wrap lg:max-w-[48rem]">
+          <div>
+            <p className="eyebrow lg:text-center">{eyebrow}</p>
+            <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold lg:mx-auto lg:text-center">{heading}</h1>
+            <div className="mt-4 max-w-[60ch] lg:mx-auto">{intro}</div>
           </div>
         </div>
       </section>
       <section data-tone="mist" className="room">
         <div className="wrap">
-          <div className={max}>{children}</div>
+          <div className={`lg:mx-auto ${max}`}>{children}</div>
         </div>
       </section>
     </>

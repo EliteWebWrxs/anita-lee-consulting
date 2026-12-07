@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 /**
- * Click-to-load YouTube (docs/design-spec.md 5.3 §5): a deep-teal 16:9 poster
- * with the title and a brass play button. No YouTube request until the click;
+ * Click-to-load YouTube with a local 16:9 thumbnail and brass play button.
+ * No YouTube request until the click;
  * then a youtube-nocookie iframe takes its place.
  */
-export function YouTubeFacade({ videoId, title }: { videoId: string; title: string }) {
+export function YouTubeFacade({ videoId, title, thumbnailSrc }: { videoId: string; title: string; thumbnailSrc: string }) {
   const [playing, setPlaying] = useState(false);
 
   if (playing) {
@@ -29,15 +30,14 @@ export function YouTubeFacade({ videoId, title }: { videoId: string; title: stri
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play video: ${title}`}
-      className="group relative flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden sm:gap-5 border border-fog/30 bg-teal-deep p-6 text-center text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua md:p-10"
+      className="group relative flex aspect-video w-full items-center justify-center overflow-hidden border border-fog/30 bg-teal-deep text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
     >
-      <span className="eyebrow hidden text-brass sm:block">Video</span>
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brass text-ink transition-[background-color,transform] duration-200 ease-standard group-hover:scale-105 group-hover:bg-brass-hover motion-reduce:group-hover:scale-100 sm:size-16 md:size-20">
+      <Image src={thumbnailSrc} alt="" fill sizes="(min-width: 1024px) 960px, 100vw" className="object-cover" />
+      <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-brass text-ink shadow-lg transition-[background-color,transform] duration-200 ease-standard group-hover:scale-105 group-hover:bg-brass-hover motion-reduce:group-hover:scale-100 sm:size-16 md:size-20">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 size-7 md:size-8">
           <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
         </svg>
       </span>
-      <span className="max-w-[26ch] font-serif text-h4 font-semibold text-balance sm:text-h3">{title}</span>
     </button>
   );
 }

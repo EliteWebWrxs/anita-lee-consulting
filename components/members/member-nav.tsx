@@ -29,7 +29,7 @@ export function MemberNav({ footer }: { footer?: React.ReactNode }) {
   return (
     <nav
       aria-label="Member"
-      className={`member-nav fixed inset-x-0 bottom-0 z-(--z-bottombar) border-t border-(--m-sheet-border) bg-(--m-surface) pb-[env(safe-area-inset-bottom)] shadow-(--m-sheet-shadow) lg:top-0 lg:right-auto lg:flex lg:w-60 lg:flex-col lg:border-t-0 lg:border-r lg:border-r-(--m-line) lg:pb-0 lg:shadow-none ${lesson ? "max-lg:hidden" : ""}`}
+      className={`member-nav fixed inset-x-0 bottom-0 z-(--z-bottombar) border-t border-(--m-sheet-border) bg-(--m-surface) pb-[env(safe-area-inset-bottom)] shadow-(--m-sheet-shadow) lg:top-0 lg:right-auto lg:flex lg:overflow-y-auto lg:w-60 lg:flex-col lg:border-t-0 lg:border-r lg:border-r-(--m-line) lg:pb-0 lg:shadow-none ${lesson ? "max-lg:hidden" : ""}`}
     >
       <Link href={memberRoutes.dashboard()} className="hidden min-h-18 items-center gap-2.5 px-6 lg:flex">
         <span className="font-serif text-[1.125rem] font-semibold">Anita Lee</span>
@@ -43,7 +43,7 @@ export function MemberNav({ footer }: { footer?: React.ReactNode }) {
               <Link
                 href={tab.href}
                 aria-current={current ? "page" : undefined}
-                className={`relative flex h-16 flex-col items-center justify-center gap-1 text-small font-semibold lg:h-14 lg:flex-row lg:justify-start lg:gap-3 lg:px-6 ${current ? "text-(--m-primary)" : "text-(--m-text-muted) hover:text-(--m-text)"}`}
+                className={`relative flex min-h-16 flex-col py-2 items-center justify-center gap-1 text-small font-semibold lg:min-h-14 lg:flex-row lg:justify-start lg:gap-3 lg:px-6 ${current ? "text-(--m-primary)" : "text-(--m-text-muted) hover:text-(--m-text)"}`}
               >
                 {current && <span aria-hidden="true" className="absolute inset-x-4 top-0 h-[3px] bg-(--m-primary) lg:inset-x-auto lg:inset-y-2 lg:left-0 lg:h-auto lg:w-[3px]" />}
                 <Icon name={tab.icon} size={24} />

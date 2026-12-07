@@ -237,6 +237,8 @@ Grid:
 
 Rooms alternate which side holds the ring or photo (columns 7–12, then 1–6).
 
+**Desktop alignment update (2026-12-07):** Center standalone content columns within the page instead of anchoring a narrow block to the full container’s left edge. Use a 48rem outer wrapper for short reading sections and a 64rem wrapper for lists, steps and grouped content, with existing gutters inside. Center standalone section headings; keep long body copy, lists and form labels left-aligned. Narrower blocks within a wrapper also receive auto inline margins. Two-column hero layouts keep their paired composition.
+
 ### 1.6 Shape, radii, borders, shadows
 
 - Shapes: **perfect circles** (rings, small avatars) and **square-cornered rectangles**. Nothing in between.
@@ -897,11 +899,11 @@ Copy: `docs/content/resources/readiness-quiz.md`. On `/resources/practice-owners
 
 - **Progressive enhancement:** without JS, all 11 questions render in one form (the current component). With JS, **one question per screen**.
 - **Each screen:**
-  - Header row: 56 px `SegmentedRing` (**n = 11**), "Question 3 of 11" (`--fs-ui` 600), and a Back text button (48 px; hidden on question 1).
+  - Header: "Question 3 of 11", completion percentage, and an accessible progress bar based on the number of answered questions out of 11. It starts at 0% and reaches 100% only after the last unanswered question is answered. Going Back retains completed progress.
   - The question is the `<legend>`, serif `--fs-h3` (questions run 60–120c, so 2–4 lines on mobile).
   - Answers are **full-width radio rows, 56 px min**: white, 1.5 px ink-muted border, 12 px apart. Selected: 2 px teal border, teal radio, paper fill. Answers up to ≈ 90c wrap to 2–3 lines and the row grows.
-  - **No auto-advance.** A primary "Next" at the bottom (thumb zone); on question 11 it reads "See my result".
-- Question change: 180 ms crossfade; the ring segment fills in 200 ms; focus moves to the new legend. Reduced motion: instant.
+  - **Answer-click update (2026-12-07):** Clicking an answer row or its radio advances to the next question; clicking the final answer submits the quiz. This also works when reselecting an already-checked answer after going Back. Native keyboard arrow selection keeps the question visible, with "Next" available to advance; on question 11 it reads "See my result". Back sits in the bottom navigation row and is hidden on question 1.
+- Question change: 180 ms crossfade; the progress bar updates in 200 ms; focus moves to the new legend. Reduced motion: instant.
 - **Result** (`aria-live="polite"`; focus to the heading):
   - `StageRing` 160 px: the ABC 3-arc ring with a teal dot (r = 7 units) at the stage's place. Content README #54: Exploring and Planning on Align, Launching on Build, Scaling on Create. Positions: exploring 8%, planning 25% (both on the Align arc), launching 50% (Build), scaling 83% (Create), measured clockwise from the −210° start. The arc labels are HTML.
   - Eyebrow "Your stage", then the stage name in serif `--fs-h2`.
@@ -913,7 +915,7 @@ Copy: `docs/content/resources/readiness-quiz.md`. On `/resources/practice-owners
 
 ### 4.16 Resource landing layout, no nav (`app/(landing)/layout.tsx`, `components/content/resource-landing.tsx`)
 
-- **Top bar** (56 px, paper): `RingMark` 28 px (link "Anita Lee Consulting, home") + "← All free resources". **No site nav, no header CTA.**
+- **Top bar** (56 px minimum, paper): shared brand lockup with `RingMark` 28 px and visible "Anita Lee Consulting" (link "Anita Lee Consulting, home") + "← All free resources". Wrap to two rows on narrow screens as needed. **No site nav, no header CTA.**
 - **Mobile order:**
   1. Eyebrow ("Free · PDF" / "Free · tool")
   2. H1 (`--fs-h1`)
@@ -1152,7 +1154,7 @@ Phase 3 acceptance: 10.1.
    - Stacked on mobile.
 3. **"What consulting covers, and what it doesn't" (P):** one paragraph (≈ 300c) at 680 px with a 3 px brass-ink left rule.
 4. **One-hour sessions (P, optional):** renders only when a Sanity flag is on [NEEDED README #30]. Three room rows (Ignite and Inspire · Breakthrough Blueprint with tagline · Leadership Excellence with tagline), body ≈ 300–380c each, and a "Book this session" secondary per row.
-5. **Video (D):** H2 "It's easier to pay a coach than a fine." → **click-to-load facade**: a 16:9 deep-teal poster with the title in serif and a 64 px brass play button (accessible name "Play video: It's Easier to Pay a Coach Than a Fine"), poster alt from content. Clicking loads a `youtube-nocookie.com` iframe; no YouTube JS before the click. Caption "Watch on YouTube →".
+5. **Video (D):** H2 "The 2-Client Rule That Builds a $250K Practice" → **click-to-load facade**: the matching YouTube thumbnail, served locally in a 16:9 frame with a brass play button and an accessible name containing the video title. Clicking loads a `youtube-nocookie.com` iframe; no YouTube request before the click. Caption "Watch on YouTube →".
 6. **"How it starts" (M):** a 3-step line. A straight 1.5 px teal line with numbered square nodes (not a ring), horizontal on md+ and vertical on mobile. Each step has a bold lead-in + text (≈ 120–170c).
 7. **FAQ (P).**
 8. **Close (D):** H2 "Your expertise built your career. Now let's build the business." + brass "Book a discovery call".
@@ -1179,6 +1181,8 @@ Phase 3 acceptance: 10.1.
 
 No popup on this page. Event schema only once dates exist.
 
+**Style update (2026-12-07):** Use a centered 72rem hero wrapper with text/photo in a 7/5 split, centered text on mobile, compact fact labels and 48–64px section padding. Audience lists sit in paired panels. The five-day section uses a centered introduction, a sticky ring panel and stacked day panels; when day details are unavailable in production, center the ring alone. GA and VIP are equal-height panels with aligned checkout buttons and the confirmed $97/$197 prices. The host uses an 18rem image column beside the text within a 64rem wrapper. FAQ sits in a white panel; keep the closing CTA centered.
+
 ### 5.5 Courses `/courses` and course sales `/courses/[slug]` (`pages/courses.md`, `pages/course-sales-template.md`)
 
 **Index**
@@ -1204,11 +1208,11 @@ Plus the sticky mobile buy bar. No income, results or CE claims.
 ### 5.6 Speaking `/speaking` (`pages/speaking.md`)
 
 1. **Hero (D):**
-   - Mobile: P5 4:3 (LCP) → eyebrow "Speaking" → H1 "Talks for healthcare teams and the leaders who run them." (56c; [NEEDED approval]) → subhead (≈ 210c) → brass "Check availability" (#inquiry).
+   - Mobile: P5 4:3 (LCP) → eyebrow "Speaking" → H1 "Talks for healthcare teams and the leaders who run them." (approved 2026-12-07) → subhead (≈ 210c) → brass "Check availability" (#inquiry).
    - Desktop: text columns 1–6, P5 columns 7–12.
 2. **Formats (P):** a 3-item `<dl>` (Keynote / Workshop / Executive session, ≈ 60–110c each), in a 3-column row on lg (text only, no boxes, 1 px rules between), stacked on mobile. Length/travel/fees line [NEEDED; omitted].
 3. **Talks (P):** room rows 01–03: Ignite and Inspire · Breakthrough Blueprint ("Clarifying objectives · Establishing structure · Identifying barriers") · Leadership Excellence ("Influence over authority"). For, Formats, Takeaways and Length are [NEEDED]: omitted per field in production, so the rows show the title + tagline until filled. An optional 4th row via the Sanity flag.
-4. **"See Anita speak" (D):** the YouTube facade (as in 5.3) with the caption "From Anita's YouTube channel" until a demo video exists.
+4. **"See Anita speak" (D):** the YouTube facade (as in 5.3) with the locally served thumbnail for "Just Win Everywhere in 2027" and the caption "From Anita's YouTube channel".
 5. **"From a recent event" (P):** the brunch testimonial (4.8) + P8 3:2 + P6 3:2. Desktop: quote columns 1–5; images stacked in columns 7–12 (P8 then P6, 16 px apart). Mobile: quote, P8, P6. Past events list [NEEDED; omitted].
 6. **"Check availability" (`#inquiry`, M):**
    - Intro (≈ 75c).
@@ -1236,8 +1240,8 @@ Plus the sticky mobile buy bar. No income, results or CE claims.
 
 ### 5.9 Contact `/contact` (`pages/contact.md`)
 
-- **Mobile:** H1 "Contact Anita" → subhead (≈ 110c) → "Quick routes" (a link list of 48 px rows: Book a call, Speaking inquiry, Member help) → the form (fields from content, incl. "I'm a…" select and the textarea help text about patient information) → "Send message" → "Direct": email (mailto), phone [NEEDED: confirm public; omitted until confirmed], YouTube.
-- **Desktop:** form columns 1–7; quick routes, direct details and P4 (4:3, 360 px) in columns 9–12.
+- **Mobile:** H1 "Contact Anita" → subhead (≈ 110c) → "Quick routes" (a link list of 48 px rows: Book a call, Speaking inquiry, Member help) → the form (fields from content, incl. "I'm a…" select and the textarea help text about patient information) → "Send message" → "Direct": email (mailto), “Call Anita” (tel link to the confirmed number; digits not displayed), YouTube.
+- **Desktop (updated 2026-12-07):** centered page heading and intro above a mist section. A centered 72rem outer wrapper contains the white form panel in columns 1–8 and separate quick-route/direct-contact panels in columns 9–12. The form has equal name/email columns, with the role selector and message spanning both columns. Help text sits below the controls; the submit button is centered. P4 sits inside the direct-contact panel at 3:2. Mobile retains quick routes before the form and stacks all fields.
 
 ### 5.10 Legal pages (`/privacy`, `/terms`, `/refund-policy`, `/disclaimer`)
 

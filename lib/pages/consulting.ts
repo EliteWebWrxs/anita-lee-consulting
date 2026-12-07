@@ -1,7 +1,7 @@
 import type { Faq } from "@/components/page/faq-list";
 import type { PageLink, PageSeo } from "./types";
 
-export const COACH_VIDEO = { id: "91DchSMjs3o", title: "It's Easier to Pay a Coach Than a Fine" } as const;
+export const COACH_VIDEO = { id: "orfeP9LEQv4", title: "The 2-Client Rule That Builds a $250K Practice" } as const;
 
 export type Session = { name: string; tagline?: string; body: string; scope: string };
 
@@ -83,8 +83,8 @@ export const CONSULTING: {
     ctaNote: "[NEEDED: separate Cal.com event types and whether payment is taken at booking]",
   },
   video: {
-    heading: "It's easier to pay a coach than a fine.",
-    posterAlt: "Still from Anita Lee's video \"It's Easier to Pay a Coach Than a Fine\".",
+    heading: "The 2-Client Rule That Builds a $250K Practice",
+    posterAlt: "Still from Anita Lee's video \"The 2-Client Rule That Builds a $250K Practice\".",
     caption: "Watch on YouTube",
   },
   process: {

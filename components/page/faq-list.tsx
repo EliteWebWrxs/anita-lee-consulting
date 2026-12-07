@@ -18,10 +18,10 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   const items = visibleFaqs(faqs);
   if (items.length === 0) return null;
   return (
-    <div className="border-t border-line">
+    <div className="border-t border-rule">
       {items.map((faq) => (
-        <details key={faq.question} className="group border-b border-line">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-h4 font-semibold group-open:text-teal [&::-webkit-details-marker]:hidden">
+        <details key={faq.question} className="group border-b border-rule">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-h4 font-semibold group-open:text-link [&::-webkit-details-marker]:hidden">
             <span>
               <ContentText text={faq.question} />
             </span>

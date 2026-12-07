@@ -18,7 +18,7 @@ export function StageRing({ stage, labels, size = 160 }: { stage: keyof typeof S
         <circle cx={dot.x} cy={dot.y} r={7} fill="var(--color-teal)" />
       </svg>
       {ABC_ARCS.map((arc) => (
-        <span key={arc.key} aria-hidden="true" className="arc-label absolute -translate-x-1/2 -translate-y-1/2" style={labelPosition(arc.angle, 34)}>
+        <span key={arc.key} aria-hidden="true" className="arc-label absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap" style={labelPosition(arc.angle, 34)}>
           {labels[arc.key]}
         </span>
       ))}

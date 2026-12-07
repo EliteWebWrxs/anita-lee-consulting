@@ -13,7 +13,7 @@ For event organizers and healthcare organizations. Separate door from the clinic
 
 **Eyebrow:** Speaking
 **H1:** Talks for healthcare teams and the leaders who run them.
-(Draft from the design direction; [NEEDED: Anita to approve the H1])
+(Approved 2026-12-07.)
 
 **Subhead:** Anita Lee brings three decades in healthcare and a clear, practical voice to conferences, leadership teams and professional events. Each talk is shaped around your audience, your goals and your format.
 
@@ -66,8 +66,9 @@ Optional fourth card, if Anita wants it: a talk based on the challenge, e.g. wor
 ## Watch Anita
 
 **H2:** See Anita speak
-[NEEDED: demo or event video. Until then, show the YouTube video "It's Easier to Pay a Coach Than a Fine" with the caption "From Anita's YouTube channel", or hide the section.]
-Poster alt: Still from Anita Lee's video "It's Easier to Pay a Coach Than a Fine".
+**Video:** [Just Win Everywhere in 2027](https://www.youtube.com/watch?v=kZV1DxyKWfQ) — selected 2026-12-07.
+**Caption:** From Anita's YouTube channel.
+**Player label:** Play video: Just Win Everywhere in 2027.
 
 ## In the room
 

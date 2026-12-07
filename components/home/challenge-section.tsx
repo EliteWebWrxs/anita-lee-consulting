@@ -4,7 +4,7 @@ import { ChallengeRing } from "@/components/rings/challenge-ring";
 import { challengePoints, labelPosition } from "@/components/rings/geometry";
 import { InView } from "@/components/rings/in-view";
 import { buttonClass } from "@/components/ui/button";
-import { hasText, isRenderable } from "@/lib/content/needed";
+import { isRenderable } from "@/lib/content/needed";
 import type { HomeContent } from "@/lib/home/content";
 
 /**
@@ -13,7 +13,7 @@ import type { HomeContent } from "@/lib/home/content";
  * plan exists only the ring and "Day 1…Day 5" show.
  */
 export function ChallengeSection({ challenge }: { challenge: HomeContent["challenge"] }) {
-  const anyDayLine = challenge.days.some((day) => hasText(day.line));
+  const anyDayLine = challenge.days.some((day) => isRenderable(day.line));
   const facts = challenge.facts.filter((fact) => isRenderable(fact.value));
   const days = challenge.days.slice(0, 5);
 
@@ -33,7 +33,7 @@ export function ChallengeSection({ challenge }: { challenge: HomeContent["challe
         </div>
 
         <InView threshold={0.4} className="col-span-4 mt-10 md:col-span-8 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:flex lg:flex-col lg:items-center lg:justify-center">
-          <div className="relative mx-auto w-[240px] lg:w-[320px]">
+          <div className="relative mx-auto w-[240px] max-w-full lg:w-[320px]">
             <ChallengeRing size={320} />
             {/* Desktop: day labels around the ring at radius 68 units (decorative; the list below carries them). */}
             <div aria-hidden="true" className="hidden lg:block">

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * the member area); `destructive` adds the 2 px error rule. Pass role="status"
  * or role="alert" from the caller.
  */
-const alertVariants = cva("flex gap-3 px-5 py-4 text-ui leading-normal [&>svg]:mt-0.5 [&>svg]:shrink-0", {
+const alertVariants = cva("flex min-w-0 gap-3 px-5 py-4 text-ui leading-normal [&>svg]:mt-0.5 [&>svg]:shrink-0 [&>span]:min-w-0", {
   variants: {
     variant: {
       notice: "bg-notice text-ink [[data-area=members]_&]:bg-[var(--m-notice)] [[data-area=members]_&]:text-[var(--m-text)]",

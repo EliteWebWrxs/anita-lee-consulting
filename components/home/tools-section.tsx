@@ -15,7 +15,7 @@ export function ToolsSection({ tools }: { tools: HomeContent["tools"] }) {
   return (
     <section data-tone="mist" aria-labelledby="tools-heading" className="room">
       <div className="wrap">
-        <h2 id="tools-heading" className="max-w-[20ch] text-h2 font-semibold">
+        <h2 id="tools-heading" className="max-w-[20ch] text-h2 font-semibold lg:mx-auto lg:text-center">
           {tools.heading}
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-12">

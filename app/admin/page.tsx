@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert } from "@/components/ui/alert";
 import { GrantForm } from "@/components/members/grant-form";
 import { ADMIN_STATUS } from "@/lib/admin/status";
 import { fetchCourses } from "@/lib/courses/fetch";
@@ -30,57 +34,66 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const courseTitle = (key: string) => courses?.find((c) => c._id === key)?.title ?? key;
 
   return (
-    <article>
-      <h1>Members</h1>
-      {status && <p role="status">{status}</p>}
+    <article className="admin-page">
+      <h1 className="text-[1.75rem] leading-tight font-semibold">Members</h1>
+      {status && <Alert role="status" className="mt-6">{status}</Alert>}
 
-      <form role="search" action={memberRoutes.admin()}>
-        <label htmlFor="q">Search by email or name</label>
-        <input id="q" name="q" type="search" defaultValue={search} />
-        <button type="submit">Search</button>
+      <form role="search" action={memberRoutes.admin()} className="my-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end">
+        <div className="w-full max-w-[32rem]">
+          <Label htmlFor="q">Search by email or name</Label>
+          <Input id="q" name="q" type="search" defaultValue={search} className="mt-3" />
+        </div>
+        <Button type="submit" variant="secondary">Search</Button>
       </form>
 
       {error ? (
-        <p role="alert">Members could not be loaded.</p>
+        <Alert role="alert" variant="destructive">Members could not be loaded.</Alert>
       ) : (
-        <table>
-          <caption>Members{search ? ` matching “${search}”` : ""}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Email</th>
-              <th scope="col">Name</th>
-              <th scope="col">Courses</th>
-              <th scope="col">Last sign in</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(members ?? []).map((member) => (
-              <tr key={member.user_id}>
-                <th scope="row">
-                  <Link href={memberRoutes.adminMember(member.user_id)}>{member.email}</Link>
-                  {member.is_admin ? " (admin)" : ""}
-                  {member.email_confirmed ? "" : " (unconfirmed)"}
-                </th>
-                <td>{member.display_name}</td>
-                <td>{member.active_course_keys.map(courseTitle).join(", ") || "None"}</td>
-                <td>{member.last_sign_in_at?.slice(0, 10) ?? "Never"}</td>
+        <div className="admin-table-frame">
+          <table className="admin-table">
+            <caption>Members{search ? ` matching “${search}”` : ""}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Email</th>
+                <th scope="col">Name</th>
+                <th scope="col">Courses</th>
+                <th scope="col">Last sign in</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(members ?? []).map((member) => (
+                <tr key={member.user_id}>
+                  <th scope="row" data-label="Email">
+                    <Link className="inline-link" href={memberRoutes.adminMember(member.user_id)}>{member.email}</Link>
+                    {member.is_admin && <span className="admin-badge">admin</span>}
+                    {!member.email_confirmed && <span className="admin-badge">unconfirmed</span>}
+                  </th>
+                  <td data-label="Name">{member.display_name || "—"}</td>
+                  <td data-label="Courses">{member.active_course_keys.map(courseTitle).join(", ") || "None"}</td>
+                  <td data-label="Last sign in">{member.last_sign_in_at?.slice(0, 10) ?? "Never"}</td>
+                </tr>
+              ))}
+              {members?.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="text-fg-muted">No members{search ? ` matching “${search}”` : ""}.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <section aria-labelledby="pending">
-        <h2 id="pending">Waiting for sign-up</h2>
+        <h2 className="mb-5 text-[1.375rem] font-semibold" id="pending">Waiting for sign-up</h2>
         {pending && pending.length > 0 ? (
-          <ul>
+          <ul className="admin-rows">
             {pending.map((row) => (
-              <li key={row.id}>
+              <li key={row.id} className="admin-row">
                 {row.email}: {courseTitle(row.course_key)} ({row.source})
                 <form action={revokeAccess}>
                   <input type="hidden" name="entitlementId" value={row.id} />
                   <input type="hidden" name="returnTo" value={memberRoutes.admin()} />
-                  <button type="submit">Revoke</button>
+                  <Button type="submit" variant="secondary" className="border-danger text-danger">Revoke</Button>
                 </form>
               </li>
             ))}
@@ -91,7 +104,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </section>
 
       <section aria-labelledby="grant">
-        <h2 id="grant">Grant access by email</h2>
+        <h2 className="mb-5 text-[1.375rem] font-semibold" id="grant">Grant access by email</h2>
         {courses ? <GrantForm courses={courses} returnTo={memberRoutes.admin()} /> : <p>The courses dataset is not configured.</p>}
       </section>
     </article>

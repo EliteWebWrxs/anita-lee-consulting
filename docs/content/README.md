@@ -84,7 +84,7 @@ Marker counts in `docs/content/` (lines containing a marker, excluding this READ
 - [ ] 30. The 1-hour sessions (Ignite and Inspire, Breakthrough Blueprint, Leadership Excellence): still offered? Price (site shows $500)? Do they live on Consulting or Speaking? New label so they aren't confused with the discovery call? Payment at booking?
 
 ### Speaking
-- [ ] 31. Approve the H1 "Talks for healthcare teams and the leaders who run them."
+- [x] 31. Approve the H1 "Talks for healthcare teams and the leaders who run them." — approved 2026-12-07.
 - [ ] 32. Are the three session names also event talks? If not, new talk titles.
 - [ ] 33. Per talk: tagline (Ignite and Inspire has none), audience, formats, 2 to 3 takeaways, length
 - [ ] 34. Optional "From Clinician to CEO" talk: yes or no
@@ -96,7 +96,7 @@ Marker counts in `docs/content/` (lines containing a marker, excluding this READ
 - [ ] 38. Discovery call length, free or paid, Zoom/Meet/phone
 - [ ] 39. Confirm how your discovery calls run (the "what to expect" copy)
 - [ ] 40. Reply time for contact and speaking messages
-- [ ] 41. Keep phone 656-264-3331 public?
+- [x] 41. Phone 656-264-3331 confirmed 2026-12-07. Display “Call Anita” as a tap-to-call link; do not display the digits.
 - [ ] 42. Live Instagram, Facebook and LinkedIn URLs
 - [ ] 43. Sending address and reply-to address for emails
 - [ ] 44. Your preferred response time for "bought with a different email" requests

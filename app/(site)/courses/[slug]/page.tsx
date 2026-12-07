@@ -154,18 +154,18 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
       {/* Outcomes */}
       <section data-tone="mist" aria-labelledby="course-outcomes" className="room">
-        <div className="wrap">
-          <h2 id="course-outcomes" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[48rem]">
+          <h2 id="course-outcomes" className="text-h2 font-semibold lg:text-center">
             {T.outcomesHeading}
           </h2>
-          <CheckList items={course.outcomes?.length ? course.outcomes : ["[NEEDED: 3 outcomes in Sanity, written as verbs]"]} className="mt-8 max-w-[60ch]" />
+          <CheckList items={course.outcomes?.length ? course.outcomes : ["[NEEDED: 3 outcomes in Sanity, written as verbs]"]} className="mt-8 max-w-[60ch] lg:mx-auto" />
         </div>
       </section>
 
       {/* 3. What's inside: public outline only */}
       <section id="outline" aria-labelledby="course-outline" className="room scroll-mt-20">
         <div className="wrap max-w-[56rem]">
-          <h2 id="course-outline" className="text-h2 font-semibold">
+          <h2 id="course-outline" className="text-h2 font-semibold lg:text-center">
             {T.outlineHeading}
           </h2>
           {course.modules?.length ? (
@@ -205,7 +205,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
       {/* 4. Who it's for / not for */}
       <section aria-label="Who it's for" className="room border-t border-line">
-        <div className="wrap grid gap-12 md:grid-cols-2 md:gap-6">
+        <div className="wrap lg:max-w-[64rem] grid gap-12 md:grid-cols-2 md:gap-6">
           <div>
             <h2 className="text-h3 font-semibold">{T.forHeading}</h2>
             <CheckList items={course.audience?.length ? course.audience : ["[NEEDED: who it's for, in Sanity]"]} className="mt-6" />
@@ -219,8 +219,8 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
       {/* 5. Instructor (P3) */}
       <section aria-labelledby="course-teacher" className="room pt-0">
-        <div className="wrap flex flex-col gap-8 md:flex-row md:items-center">
-          <div className="relative aspect-[4/5] w-[280px] shrink-0">
+        <div className="wrap lg:max-w-[64rem] flex flex-col gap-8 md:flex-row md:items-center">
+          <div className="relative aspect-[4/5] w-full max-w-[280px] shrink-0">
             <Image src="/images/anita-doorway.jpg" alt={T.teacher.imageAlt} fill sizes="280px" className="object-cover object-[50%_20%]" />
           </div>
           <div>
@@ -243,7 +243,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
       {/* 6. FAQ */}
       <section aria-labelledby="course-faq" className="room pt-0">
         <div className="wrap max-w-[56rem]">
-          <h2 id="course-faq" className="text-h2 font-semibold">
+          <h2 id="course-faq" className="text-h2 font-semibold lg:text-center">
             FAQ
           </h2>
           <div className="mt-8">
@@ -267,12 +267,12 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
       {/* 9. Final CTA (D) */}
       <section data-tone="dark" aria-labelledby="course-close" className="room">
-        <div className="wrap">
-          <h2 id="course-close" className="max-w-[24ch] text-h2 font-semibold text-paper">
+        <div className="wrap text-center">
+          <h2 id="course-close" className="mx-auto max-w-[24ch] text-h2 font-semibold text-paper">
             {isRenderable(T.closeHeading) ? <ContentText text={T.closeHeading} /> : T.priceHeading(name)}
           </h2>
-          <div className="mt-8 flex max-w-[40rem] flex-col gap-4 sm:flex-row sm:items-start">
-            <div className="sm:flex-1">{buy("buy-final")}</div>
+          <div className="mx-auto mt-8 flex max-w-[40rem] flex-col items-center gap-4 sm:flex-row sm:justify-center sm:items-center">
+            <div className="w-full sm:flex-1">{buy("buy-final")}</div>
             <ArrowLink href={T.closeSecondary.href} className="min-h-14">
               {T.closeSecondary.label}
             </ArrowLink>

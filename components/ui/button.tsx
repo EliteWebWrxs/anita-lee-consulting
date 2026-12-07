@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 export const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 rounded-pill border-[1.5px] border-transparent",
-    "font-sans text-ui font-semibold text-center whitespace-normal no-underline cursor-pointer select-none",
+    "font-sans text-ui font-semibold text-center whitespace-normal max-w-full no-underline cursor-pointer select-none",
     "transition-[background-color,border-color,color] duration-200 ease-standard",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    "active:translate-y-px aria-busy:cursor-progress",
-    "disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-ink-muted disabled:active:translate-y-0",
-    "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-line aria-disabled:text-ink-muted",
+    "motion-reduce:transition-none motion-reduce:active:translate-y-0 active:translate-y-px aria-busy:cursor-progress",
+    "disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:active:translate-y-0",
+    "aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:bg-muted aria-disabled:text-muted-foreground",
     "[&_svg]:shrink-0",
   ],
   {
@@ -28,8 +28,8 @@ export const buttonVariants = cva(
         text: "px-0! text-link underline decoration-1 underline-offset-[0.18em] hover:decoration-2",
       },
       size: {
-        md: "min-h-12 px-6.5",
-        lg: "min-h-14 px-6.5",
+        md: "min-h-12 px-6.5 py-3",
+        lg: "min-h-14 px-6.5 py-3.5",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

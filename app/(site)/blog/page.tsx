@@ -36,15 +36,15 @@ export default async function BlogIndexPage() {
     <>
       <JsonLd nodes={collectionGraph({ path: PATH, name: BLOG.seo.title, description: BLOG.seo.description }, posts.map((p) => ({ name: p.title ?? p.slug, path: routes.post(p.slug) })))} />
       <section className="room">
-        <div className="wrap">
-          <Breadcrumbs
+        <div className="wrap lg:max-w-[64rem]">
+          <Breadcrumbs className="lg:[&_ol]:justify-center"
             trail={[
               { name: "Home", path: "/" },
               { name: "Blog", path: PATH },
             ]}
           />
-          <p className="eyebrow mt-6">{BLOG.eyebrow}</p>
-          <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold">{BLOG.heading}</h1>
+          <p className="eyebrow mt-6 lg:text-center">{BLOG.eyebrow}</p>
+          <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold lg:mx-auto lg:text-center">{BLOG.heading}</h1>
 
           {!first ? (
             <div className="mt-10 grid gap-12 lg:grid-cols-12">
@@ -67,7 +67,7 @@ export default async function BlogIndexPage() {
           ) : (
             <>
               <article className="mt-12 border-t border-line pt-10">
-                <div className="max-w-[48rem]">
+                <div className="max-w-[48rem] lg:mx-auto">
                   <h2 className="text-h2 font-semibold">
                     <Link href={routes.post(first.slug)} className="hover:underline">
                       {first.title}

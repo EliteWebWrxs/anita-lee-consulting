@@ -22,25 +22,27 @@ function Segmented<T extends string>({
   options,
   labels,
   initial,
+  hideLegend = false,
   onChoose,
 }: {
   legend: string;
   options: readonly T[];
   labels: Record<T, string>;
   initial: T;
+  hideLegend?: boolean;
   onChoose: (value: T) => void;
 }) {
   const [selected, setSelected] = useState<T>(initial);
   const name = useId();
 
   return (
-    <fieldset>
-      <legend className="text-small font-semibold">{legend}</legend>
-      <div className="mt-2 inline-flex rounded-pill border-[1.5px] border-(--m-border) p-0.5">
+    <fieldset className="min-w-0">
+      <legend className={hideLegend ? "sr-only" : "text-small font-semibold"}>{legend}</legend>
+      <div className="mt-2 grid w-full max-w-[24rem] grid-flow-col auto-cols-fr rounded-pill border-[1.5px] border-(--m-border) p-0.5">
         {options.map((value) => (
           <label
             key={value}
-            className={`flex min-h-12 cursor-pointer items-center gap-1.5 rounded-pill px-4 text-ui font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--m-focus) ${
+            className={`flex min-w-0 min-h-12 cursor-pointer justify-center items-center gap-0.5 rounded-pill px-0.5 sm:gap-1.5 sm:px-4 text-ui font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--m-focus) ${
               selected === value ? "bg-(--m-primary) text-(--m-on-primary)" : "text-(--m-text)"
             }`}
           >
@@ -55,8 +57,8 @@ function Segmented<T extends string>({
               }}
               className="sr-only"
             />
-            {selected === value && <Icon name="check" size={16} />}
-            {labels[value]}
+            {selected === value && <Icon name="check" size={12} className="sm:size-4" />}
+            <span className="whitespace-nowrap">{labels[value]}</span>
           </label>
         ))}
       </div>
@@ -65,20 +67,21 @@ function Segmented<T extends string>({
 }
 
 /** Appearance: System · Light · Dark. */
-export function ThemeControl({ initial, legend = "Appearance" }: { initial: Theme; legend?: string }) {
+export function ThemeControl({ initial, legend = "Appearance", hideLegend = false }: { initial: Theme; legend?: string; hideLegend?: boolean }) {
   return (
-    <Segmented legend={legend} options={THEMES} labels={THEME_LABELS} initial={initial} onChoose={(v) => applyPref(THEME_COOKIE, "data-theme", v)} />
+    <Segmented legend={legend} options={THEMES} labels={THEME_LABELS} initial={initial} hideLegend={hideLegend} onChoose={(v) => applyPref(THEME_COOKIE, "data-theme", v)} />
   );
 }
 
 /** Text size: Default · Large. */
-export function TextSizeControl({ initial, legend = "Text size" }: { initial: TextSize; legend?: string }) {
+export function TextSizeControl({ initial, legend = "Text size", hideLegend = false }: { initial: TextSize; legend?: string; hideLegend?: boolean }) {
   return (
     <Segmented
       legend={legend}
       options={TEXT_SIZES}
       labels={TEXT_SIZE_LABELS}
       initial={initial}
+      hideLegend={hideLegend}
       onChoose={(v) => applyPref(TEXT_SIZE_COOKIE, "data-text-size", v)}
     />
   );

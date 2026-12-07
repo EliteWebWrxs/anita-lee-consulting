@@ -63,8 +63,8 @@ export default function ConsultingPage() {
 
       {/* 2. Two ways (P), 7/5 split panels */}
       <section aria-labelledby="consulting-ways" className="room pt-0">
-        <div className="wrap">
-          <h2 id="consulting-ways" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[64rem]">
+          <h2 id="consulting-ways" className="text-h2 font-semibold lg:text-center">
             {ways.heading}
           </h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
@@ -115,7 +115,7 @@ export default function ConsultingPage() {
 
       {/* 3. Boundary (P) */}
       <section aria-labelledby="consulting-boundary" className="room pt-0">
-        <div className="wrap">
+        <div className="wrap lg:max-w-[48rem]">
           <div className="max-w-[680px] border-l-[3px] border-brass-ink pl-6">
             <h2 id="consulting-boundary" className="text-h3 font-semibold">
               {boundary.heading}
@@ -128,8 +128,8 @@ export default function ConsultingPage() {
       {/* 4. One-hour sessions (P), only when confirmed (README #30) */}
       {SHOW_ONE_HOUR_SESSIONS && (
         <section aria-labelledby="consulting-sessions" className="room pt-0">
-          <div className="wrap">
-            <h2 id="consulting-sessions" className="text-h2 font-semibold">
+          <div className="wrap lg:max-w-[64rem]">
+            <h2 id="consulting-sessions" className="text-h2 font-semibold lg:text-center">
               {sessions.heading}
             </h2>
             <div className="mt-10">
@@ -162,11 +162,11 @@ export default function ConsultingPage() {
       {/* 5. Video (D) */}
       <section data-tone="dark" aria-labelledby="consulting-video" className="room">
         <div className="wrap max-w-[64rem]">
-          <h2 id="consulting-video" className="text-h2 font-semibold text-paper">
+          <h2 id="consulting-video" className="text-h2 font-semibold text-paper lg:text-center">
             {video.heading}
           </h2>
           <div className="mt-10">
-            <YouTubeFacade videoId={COACH_VIDEO.id} title={COACH_VIDEO.title} />
+            <YouTubeFacade videoId={COACH_VIDEO.id} title={COACH_VIDEO.title} thumbnailSrc="/images/videos/orfeP9LEQv4.jpg" />
           </div>
           <p className="mt-4">
             <ArrowLink external href={`https://www.youtube.com/watch?v=${COACH_VIDEO.id}`}>
@@ -179,8 +179,8 @@ export default function ConsultingPage() {
 
       {/* 6. How it starts (M) */}
       <section data-tone="mist" aria-labelledby="consulting-process" className="room">
-        <div className="wrap">
-          <h2 id="consulting-process" className="text-h2 font-semibold">
+        <div className="wrap lg:max-w-[64rem]">
+          <h2 id="consulting-process" className="text-h2 font-semibold lg:text-center">
             {process.heading}
           </h2>
           <StepLine steps={process.steps} className="mt-10" />
@@ -190,7 +190,7 @@ export default function ConsultingPage() {
       {/* 7. FAQ (P) */}
       <section aria-labelledby="consulting-faq" className="room">
         <div className="wrap max-w-[56rem]">
-          <h2 id="consulting-faq" className="text-h2 font-semibold">
+          <h2 id="consulting-faq" className="text-h2 font-semibold lg:text-center">
             FAQ
           </h2>
           <div className="mt-8">

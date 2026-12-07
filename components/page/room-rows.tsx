@@ -25,16 +25,16 @@ export type RoomRow = {
 export function RoomRows({ rows, headingLevel = 3 }: { rows: RoomRow[]; headingLevel?: 3 | 4 }) {
   const Title = headingLevel === 3 ? "h3" : "h4";
   return (
-    <ol className="border-t border-line">
+    <ol className="border-t border-rule">
       {rows.map((row, i) => {
         const body = (row.body ?? []).filter((p) => isRenderable(p));
         const meta = (row.meta ?? []).filter((m) => isRenderable(m));
         return (
-          <li key={row.key} className="grid grid-cols-4 gap-x-4 border-b border-line py-8 md:grid-cols-8 md:gap-x-6 lg:grid-cols-12">
+          <li key={row.key} className="grid grid-cols-4 gap-x-4 border-b border-rule py-8 md:grid-cols-8 md:gap-x-6 lg:grid-cols-12">
             <div aria-hidden={row.lead ? undefined : true} className="col-span-4 md:col-span-2 lg:col-span-2">
               {row.lead ?? <span className="font-serif text-h2 font-semibold text-brass-ink [[data-tone=dark]_&]:text-brass">{String(i + 1).padStart(2, "0")}</span>}
             </div>
-            <div className="col-span-4 mt-3 md:col-span-6 md:mt-0 lg:col-span-9">
+            <div className="col-span-4 mt-3 md:col-span-6 md:mt-0 lg:col-span-10">
               <Title className="text-h3 font-semibold">
                 {row.href ? (
                   <Link href={row.href} className="underline-offset-[0.18em] hover:underline">

@@ -18,7 +18,7 @@ function toNavItems(settings: SiteSettings | null): NavItem[] {
 /** Mark + wordmark, one link (2.9). */
 export function Lockup({ tone = "light", markSize = 28 }: { tone?: "light" | "dark"; markSize?: number }) {
   return (
-    <Link href="/" aria-label={NAV_COPY.homeLinkName} className="flex min-h-12 items-center gap-2.5 text-fg">
+    <Link href="/" aria-label={NAV_COPY.homeLinkName} className="flex min-h-12 shrink-0 items-center gap-2.5 text-fg">
       <RingMark size={markSize} tone={tone} />
       <span className="flex flex-col leading-none" aria-hidden="true">
         <span className="font-serif text-[1.125rem] font-semibold">Anita Lee</span>
@@ -53,7 +53,7 @@ export function SiteHeader({
         data-tone={tone === "dark" ? "dark" : undefined}
         className={`z-(--z-header) bg-bg lg:sticky lg:top-0 ${tone === "dark" ? "" : "border-b border-line"}`}
       >
-        <div className="wrap flex h-14 items-center gap-4 lg:h-18">
+        <div className="wrap flex min-h-14 items-center gap-3 py-1 lg:min-h-18 lg:gap-4">
           <Lockup tone={tone} />
           <nav aria-label="Main" className="mx-auto hidden lg:block">
             <NavList items={items} />
@@ -67,7 +67,7 @@ export function SiteHeader({
             </Link>
             <Link
               href="/book"
-              className="hidden min-h-12 items-center px-2 text-ui font-semibold text-link underline-offset-[0.18em] hover:underline min-[360px]:inline-flex lg:hidden"
+              className="hidden min-h-12 items-center whitespace-nowrap px-2 text-ui font-semibold text-link underline-offset-[0.18em] hover:underline min-[400px]:inline-flex lg:hidden"
             >
               {NAV_COPY.bookCall}
             </Link>
@@ -82,7 +82,7 @@ export function SiteHeader({
       </header>
       {speakerStrip && (
         <div data-tone="dark" className="speaker-strip lg:hidden">
-          <div className="wrap flex h-10 items-center justify-end">
+          <div className="wrap flex min-h-11 items-center justify-end">
             <Link href={SPEAKER_LINK.href} className="inline-flex min-h-11 items-center text-small font-semibold text-link hover:underline">
               {SPEAKER_LINK.label}
             </Link>
