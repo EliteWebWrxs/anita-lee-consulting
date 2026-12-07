@@ -7,6 +7,7 @@ import { isEmail, normalizeEmail, readText } from "@/lib/forms/validate";
 import { memberRoutes } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { PENDING_EMAIL_COOKIE, readPendingEmail } from "./pending-email";
 import { safeNextPath } from "./redirect";
 
 /**
@@ -16,7 +17,6 @@ import { safeNextPath } from "./redirect";
  * Errors redirect with a code that the page maps to plain language.
  */
 
-const PENDING_EMAIL_COOKIE = "ali-auth-email";
 const CODE_PATTERN = /^\d{6}$/;
 
 function withQuery(path: string, query: Record<string, string>): string {
@@ -36,11 +36,6 @@ async function setPendingEmail(email: string) {
   });
 }
 
-async function readPendingEmail(): Promise<string | null> {
-  const value = (await cookies()).get(PENDING_EMAIL_COOKIE)?.value;
-  return value && isEmail(value) ? value : null;
-}
-
 function isRateLimited(error: { status?: number; code?: string } | null): boolean {
   return error?.status === 429 || error?.code === "over_email_send_rate_limit" || error?.code === "over_request_rate_limit";
 }
@@ -56,7 +51,18 @@ export async function requestSignInCode(form: FormData) {
   const next = safeNextPath(readText(form, "next", 512));
   const email = normalizeEmail(readText(form, "email", 254));
   if (!isEmail(email)) redirect(withQuery(memberRoutes.signIn(next), { error: "email" }));
+  await sendSignInCode(email, next, "sent");
+}
 
+/** "Send a new code" on the code page: resends to the pending email without asking again. */
+export async function resendSignInCode(form: FormData) {
+  const next = safeNextPath(readText(form, "next", 512));
+  const email = await readPendingEmail();
+  if (!email) redirect(withQuery(memberRoutes.signIn(next), { error: "no-email" }));
+  await sendSignInCode(email, next, "resent");
+}
+
+async function sendSignInCode(email: string, next: string, notice: "sent" | "resent") {
   const supabase = await createSupabaseServerClient();
   if (!supabase) redirect(withQuery(memberRoutes.signIn(next), { error: "not-configured" }));
 
@@ -69,10 +75,13 @@ export async function requestSignInCode(form: FormData) {
       emailRedirectTo: `${SITE_URL}${memberRoutes.authCallback()}?next=${encodeURIComponent(next)}`,
     },
   });
-  if (error) redirect(withQuery(memberRoutes.signIn(next), { error: isRateLimited(error) ? "rate-limit" : "send" }));
+  if (error) {
+    const target = notice === "resent" ? memberRoutes.signInCode(next) : memberRoutes.signIn(next);
+    redirect(withQuery(target, { error: isRateLimited(error) ? "rate-limit" : "send" }));
+  }
 
   await setPendingEmail(email);
-  redirect(withQuery(memberRoutes.signInCode(next), { notice: "sent" }));
+  redirect(withQuery(memberRoutes.signInCode(next), { notice }));
 }
 
 export async function verifySignInCode(form: FormData) {

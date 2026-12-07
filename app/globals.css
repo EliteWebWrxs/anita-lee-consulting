@@ -1164,3 +1164,34 @@
   font-size: var(--text-small);
   color: var(--color-ink-muted);
 }
+
+/* Member-area notices follow the theme; code entry is one large tabular input (design-spec 6.1, 6.2). */
+[data-area="members"] .notice {
+  background-color: var(--m-notice);
+  color: var(--m-text);
+}
+[data-area="members"][data-theme="dark"] .notice {
+  border-left: 4px solid var(--m-accent);
+}
+.code-input {
+  min-height: 4rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.skeleton {
+  background-color: var(--m-line);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

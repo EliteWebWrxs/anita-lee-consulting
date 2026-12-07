@@ -1,20 +1,30 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { AuthHeading, AuthLinks } from "@/components/auth/auth-parts";
+import { SubmitButton } from "@/components/auth/submit-button";
+import { StatusBlock } from "@/components/members/auth-status";
+import { signOut } from "@/lib/auth/actions";
 import { fetchCourses } from "@/lib/courses/fetch";
 import { PUBLIC_COURSES_BY_ID_QUERY } from "@/lib/courses/queries";
 import type { CourseOutline } from "@/lib/courses/types";
 import { requireMember } from "@/lib/members/guards";
+import { CLAIM_COPY } from "@/lib/members/member-copy";
 import { memberRoutes } from "@/lib/routes";
 import { privateMetadata } from "@/lib/seo/metadata";
 import { confirmClaim } from "./actions";
 import { isClaimToken } from "./token";
 
-export const metadata = privateMetadata("Add a course to your account");
+export const metadata = privateMetadata(CLAIM_COPY.title);
+
+const ERROR_LINKS = [
+  { href: memberRoutes.dashboard(), label: CLAIM_COPY.goToCourses },
+  { href: "/contact", label: CLAIM_COPY.contact },
+];
 
 /**
- * "Paid with a different email" claim link. Signed-out visitors sign in first
- * and come back. claim_preview shows what will be added; nothing changes until
- * the member confirms (claim_with_token, single use, expiring).
+ * "Paid with a different email" claim link (design-spec 6.2). Signed-out
+ * visitors sign in first and come back. claim_preview shows what will be
+ * added; nothing changes until the member confirms (claim_with_token,
+ * single use, expiring). Success lands on the dashboard's "claimed" notice.
  */
 export default async function ClaimPage({ params, searchParams }: PageProps<"/claim/[token]">) {
   const { token } = await params;
@@ -26,20 +36,15 @@ export default async function ClaimPage({ params, searchParams }: PageProps<"/cl
   const preview = error ? null : (data?.[0] ?? null);
 
   if (!preview || preview.status !== "valid") {
-    const reason =
-      preview?.status === "used"
-        ? "This link has already been used."
-        : preview?.status === "expired"
-          ? "This link has expired."
-          : "This link isn't valid.";
+    const reason = preview?.status === "used" ? CLAIM_COPY.used : preview?.status === "expired" ? CLAIM_COPY.expired : CLAIM_COPY.invalid;
     return (
-      <article>
-        <h1>Add a course to your account</h1>
-        <p>{reason} If you need help, <Link href="/contact">contact us</Link>.</p>
-        <p>
-          <Link href={memberRoutes.dashboard()}>Go to your courses</Link>
-        </p>
-      </article>
+      <>
+        <AuthHeading title={CLAIM_COPY.title} />
+        <div className="mt-6">
+          <StatusBlock kind="alert">{reason}</StatusBlock>
+        </div>
+        <AuthLinks links={ERROR_LINKS} />
+      </>
     );
   }
 
@@ -47,21 +52,36 @@ export default async function ClaimPage({ params, searchParams }: PageProps<"/cl
   const titles = preview.course_keys.map((key) => courses.find((c) => c._id === key)?.title ?? key);
 
   return (
-    <article>
-      <h1>Add a course to your account</h1>
-      {query.error === "claim" && <p role="alert">We couldn’t add the course. The link may have been used already.</p>}
-      <p>
-        You’re signed in as {viewer.email ?? "this account"}. Add the following to this account?
-      </p>
-      <ul>
-        {titles.map((title) => (
-          <li key={title}>{title}</li>
-        ))}
-      </ul>
-      <form action={confirmClaim}>
+    <>
+      <AuthHeading title={CLAIM_COPY.title} />
+      {query.error === "claim" && (
+        <div className="mt-6">
+          <StatusBlock kind="alert">{CLAIM_COPY.confirmError}</StatusBlock>
+        </div>
+      )}
+      <div className="mt-8 border-t-2 border-(--m-primary) bg-(--m-surface) p-5">
+        <p>
+          {CLAIM_COPY.signedInAs}
+          <strong>{viewer.email ?? ""}</strong>
+          {CLAIM_COPY.question}
+        </p>
+        <ul className="mt-4 flex flex-col gap-2">
+          {titles.map((title) => (
+            <li key={title} className="font-serif text-[1.125rem] font-semibold">
+              {title}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <form action={confirmClaim} className="mt-6">
         <input type="hidden" name="token" value={token} />
-        <button type="submit">Add to my account</button>
+        <SubmitButton pendingLabel={CLAIM_COPY.button}>{CLAIM_COPY.button}</SubmitButton>
       </form>
-    </article>
+      <form action={signOut} className="mt-4">
+        <button type="submit" className="flex min-h-12 cursor-pointer items-center font-semibold text-(--m-primary) hover:underline">
+          {CLAIM_COPY.notYou}
+        </button>
+      </form>
+    </>
   );
 }

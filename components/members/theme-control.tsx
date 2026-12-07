@@ -2,46 +2,84 @@
 
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/icon";
-import { prefCookie, THEME_COOKIE, THEMES, type Theme } from "@/lib/members/prefs";
+import { prefCookie, TEXT_SIZE_COOKIE, TEXT_SIZES, THEME_COOKIE, THEMES, type TextSize, type Theme } from "@/lib/members/prefs";
 
-const LABELS: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
+const THEME_LABELS: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
+const TEXT_SIZE_LABELS: Record<TextSize, string> = { default: "Default", large: "Large" };
 
-/**
- * Appearance: System · Light · Dark (6.6). A radio group styled as a
- * three-part pill; applies instantly (cookie + data-theme on the member root).
- */
-/** Saves the choice and applies it to every member root on the page. */
-function applyTheme(value: Theme) {
-  document.cookie = prefCookie(THEME_COOKIE, value, window.location.protocol === "https:");
-  for (const el of document.querySelectorAll<HTMLElement>('[data-area="members"]')) el.setAttribute("data-theme", value);
+/** Saves a preference cookie and applies it to every member root on the page (instant, no reload). */
+function applyPref(cookie: string, attribute: "data-theme" | "data-text-size", value: string) {
+  document.cookie = prefCookie(cookie, value, window.location.protocol === "https:");
+  for (const el of document.querySelectorAll<HTMLElement>('[data-area="members"]')) el.setAttribute(attribute, value);
 }
 
-export function ThemeControl({ initial, legend = "Appearance" }: { initial: Theme; legend?: string }) {
-  const [theme, setTheme] = useState<Theme>(initial);
+/**
+ * A radio group styled as a segmented pill (design-spec 6.6): 48 px,
+ * selected = --m-primary fill + --m-on-primary text + check icon.
+ */
+function Segmented<T extends string>({
+  legend,
+  options,
+  labels,
+  initial,
+  onChoose,
+}: {
+  legend: string;
+  options: readonly T[];
+  labels: Record<T, string>;
+  initial: T;
+  onChoose: (value: T) => void;
+}) {
+  const [selected, setSelected] = useState<T>(initial);
   const name = useId();
-
-  const choose = (value: Theme) => {
-    setTheme(value);
-    applyTheme(value);
-  };
 
   return (
     <fieldset>
       <legend className="text-small font-semibold">{legend}</legend>
       <div className="mt-2 inline-flex rounded-pill border-[1.5px] border-(--m-border) p-0.5">
-        {THEMES.map((value) => (
+        {options.map((value) => (
           <label
             key={value}
             className={`flex min-h-12 cursor-pointer items-center gap-1.5 rounded-pill px-4 text-ui font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--m-focus) ${
-              theme === value ? "bg-(--m-primary) text-(--m-on-primary)" : "text-(--m-text)"
+              selected === value ? "bg-(--m-primary) text-(--m-on-primary)" : "text-(--m-text)"
             }`}
           >
-            <input type="radio" name={name} value={value} checked={theme === value} onChange={() => choose(value)} className="sr-only" />
-            {theme === value && <Icon name="check" size={16} />}
-            {LABELS[value]}
+            <input
+              type="radio"
+              name={name}
+              value={value}
+              checked={selected === value}
+              onChange={() => {
+                setSelected(value);
+                onChoose(value);
+              }}
+              className="sr-only"
+            />
+            {selected === value && <Icon name="check" size={16} />}
+            {labels[value]}
           </label>
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** Appearance: System · Light · Dark. */
+export function ThemeControl({ initial, legend = "Appearance" }: { initial: Theme; legend?: string }) {
+  return (
+    <Segmented legend={legend} options={THEMES} labels={THEME_LABELS} initial={initial} onChoose={(v) => applyPref(THEME_COOKIE, "data-theme", v)} />
+  );
+}
+
+/** Text size: Default · Large. */
+export function TextSizeControl({ initial, legend = "Text size" }: { initial: TextSize; legend?: string }) {
+  return (
+    <Segmented
+      legend={legend}
+      options={TEXT_SIZES}
+      labels={TEXT_SIZE_LABELS}
+      initial={initial}
+      onChoose={(v) => applyPref(TEXT_SIZE_COOKIE, "data-text-size", v)}
+    />
   );
 }

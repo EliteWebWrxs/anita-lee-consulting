@@ -1,38 +1,36 @@
-import Link from "next/link";
+import { AuthHeading, AuthLinks, EmailField } from "@/components/auth/auth-parts";
+import { PasswordInput } from "@/components/auth/password-input";
+import { SubmitButton } from "@/components/auth/submit-button";
 import { AuthStatus } from "@/components/members/auth-status";
 import { signInWithPassword } from "@/lib/auth/actions";
 import { safeNextPath } from "@/lib/auth/redirect";
+import { AUTH_COPY } from "@/lib/members/member-copy";
 import { memberRoutes } from "@/lib/routes";
 import { privateMetadata } from "@/lib/seo/metadata";
 
-export const metadata = privateMetadata("Sign in with password");
+export const metadata = privateMetadata("Sign in with a password");
 
 export default async function PasswordSignInPage({ searchParams }: PageProps<"/sign-in/password">) {
   const query = await searchParams;
   const next = safeNextPath(query.next);
+  const copy = AUTH_COPY.password;
 
   return (
-    <article>
-      <h1>Sign in with a password</h1>
+    <>
+      <AuthHeading title={copy.title} />
       <AuthStatus error={query.error} notice={query.notice} />
-      <form action={signInWithPassword}>
+      <form action={signInWithPassword} className="mt-8 flex flex-col gap-6">
         <input type="hidden" name="next" value={next} />
-        <p>
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" required />
-        </p>
-        <p>
-          <label htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" autoComplete="current-password" required />
-        </p>
-        <button type="submit">Sign in</button>
+        <EmailField label={copy.email} />
+        <PasswordInput id="password" name="password" label={copy.password} autoComplete="current-password" showLabel={copy.show} />
+        <SubmitButton pendingLabel={copy.button}>{copy.button}</SubmitButton>
       </form>
-      <p>
-        <Link href={memberRoutes.signIn(next)}>Email me a code instead</Link>
-      </p>
-      <p>
-        <Link href={memberRoutes.resetPassword()}>Forgot your password?</Link>
-      </p>
-    </article>
+      <AuthLinks
+        links={[
+          { href: memberRoutes.resetPassword(), label: copy.forgot },
+          { href: memberRoutes.signIn(next), label: copy.useCode },
+        ]}
+      />
+    </>
   );
 }

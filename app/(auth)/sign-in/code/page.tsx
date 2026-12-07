@@ -1,40 +1,57 @@
 import Link from "next/link";
+import { CodeInput } from "@/components/auth/code-input";
+import { AuthHeading } from "@/components/auth/auth-parts";
+import { ResendCode } from "@/components/auth/resend-code";
+import { SubmitButton } from "@/components/auth/submit-button";
 import { AuthStatus } from "@/components/members/auth-status";
 import { verifySignInCode } from "@/lib/auth/actions";
+import { maskEmail, readPendingEmail } from "@/lib/auth/pending-email";
 import { safeNextPath } from "@/lib/auth/redirect";
+import { AUTH_COPY } from "@/lib/members/member-copy";
 import { memberRoutes } from "@/lib/routes";
 import { privateMetadata } from "@/lib/seo/metadata";
 
-export const metadata = privateMetadata("Enter your code");
+export const metadata = privateMetadata("Check your email");
 
+/** Code entry (design-spec 6.2): one input, auto-submits at 6 digits. The email is masked and read from the httpOnly cookie. */
 export default async function SignInCodePage({ searchParams }: PageProps<"/sign-in/code">) {
   const query = await searchParams;
   const next = safeNextPath(query.next);
+  const email = await readPendingEmail();
+  const copy = AUTH_COPY.code;
+  const body = email ? copy.body(maskEmail(email)) : null;
+  const codeError = query.error === "code" || query.error === "code-format";
 
   return (
-    <article>
-      <h1>Enter your code</h1>
-      <AuthStatus error={query.error} notice={query.notice} />
-      <p>We sent a 6-digit code to your email. The email also has a sign-in link you can use instead.</p>
-      <form action={verifySignInCode}>
-        <input type="hidden" name="next" value={next} />
+    <>
+      <AuthHeading title={copy.title}>
         <p>
-          <label htmlFor="code">6-digit code</label>
-          <input
-            id="code"
-            name="code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]{6}"
-            maxLength={6}
-            required
-          />
+          {body ? (
+            <>
+              {body.lead}
+              <strong>{body.email}</strong>
+              {body.tail}
+            </>
+          ) : (
+            copy.bodyNoEmail
+          )}
         </p>
-        <button type="submit">Sign in</button>
+      </AuthHeading>
+      <div id="code-status">
+        <AuthStatus error={query.error} notice={query.notice === "resent" ? "resent" : undefined} />
+      </div>
+      <form action={verifySignInCode} className="mt-8 flex flex-col gap-6">
+        <input type="hidden" name="next" value={next} />
+        <CodeInput id="code" label={copy.label} invalid={codeError} errorId="code-status" />
+        <SubmitButton pendingLabel={copy.checking}>{copy.button}</SubmitButton>
       </form>
-      <p>
-        <Link href={memberRoutes.signIn(next)}>Send a new code</Link>
-      </p>
-    </article>
+      <div className="mt-6 border-t border-(--m-line)">
+        <ResendCode next={next} className="border-b border-(--m-line) py-1" />
+        <Link href={memberRoutes.signIn(next)} className="flex min-h-12 items-center border-b border-(--m-line) font-semibold text-(--m-primary) hover:underline">
+          {copy.differentEmail}
+        </Link>
+      </div>
+      <p className="mt-6 text-small text-(--m-text-muted)">{copy.fallback}</p>
+    </>
   );
 }

@@ -28,6 +28,7 @@ export const memberRoutes = {
   signInCode: (next?: string) => (next ? `/sign-in/code?next=${encodeURIComponent(next)}` : "/sign-in/code"),
   signInPassword: (next?: string) =>
     next ? `/sign-in/password?next=${encodeURIComponent(next)}` : "/sign-in/password",
+  otherEmail: () => "/sign-in/other-email",
   resetPassword: () => "/reset-password",
   resetPasswordUpdate: () => "/reset-password/update",
   authCallback: () => "/auth/callback",
