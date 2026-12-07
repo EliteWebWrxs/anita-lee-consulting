@@ -1,127 +1,203 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { ContentText, Needed } from "@/components/content/needed";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { isSlotRenderable } from "@/lib/content/needed";
 import type { InquiryState } from "@/lib/forms/inquiry";
 import { submitContactMessage, submitSpeakingInquiry } from "@/lib/forms/inquiry-actions";
+import { CONSENT_LABEL, INQUIRY_FIELDS, type InquiryFieldDef, type InquiryKind } from "@/lib/forms/inquiry-fields";
 import { SpamFields } from "./spam-fields";
 import { TurnstileWidget } from "./turnstile-widget";
 
 const INITIAL: InquiryState = { status: "idle", errors: {} };
 
+/** Copy from docs/content/pages/speaking.md and contact.md. No auto-reply is built (README D4), so that sentence is left out. */
+const COPY: Record<InquiryKind, { button: string; sentLead: string; sentReply: string; failed: string }> = {
+  speaking: {
+    button: "Send my inquiry",
+    sentLead: "Thank you. Your inquiry is with Anita.",
+    sentReply: "You'll hear back within [NEEDED: reply time].",
+    failed: "We couldn't send your inquiry. Your details are still in the form. Please try again, or email info@anitaleeconsulting.com.",
+  },
+  contact: {
+    button: "Send message",
+    sentLead: "Thanks! Your message is with Anita.",
+    sentReply: "You'll hear back within [NEEDED: reply time].",
+    failed: "We couldn't send your message. It's still in the form. Please try again, or email info@anitaleeconsulting.com directly.",
+  },
+};
+const OFFLINE = "You're offline. Your details are still here. Try again when you're connected.";
+const REQUIRED_LEGEND = "Fields marked * are required.";
+
 /**
- * Speaking inquiry and contact forms (unstyled). Delivered to Anita's inbox
- * by email; nothing is stored on the site. On failure the typed text stays
- * in the form and the visitor is told to email directly.
+ * Speaking inquiry and contact forms (docs/design-spec.md 4.5, 5.6, 5.9).
+ * Delivered to Anita's inbox by email; nothing is stored on the site. Server
+ * validation is the authority (lib/forms/inquiry.ts); errors show inline and
+ * in a summary at the top, and focus moves to the summary.
  */
-export function InquiryForm({ kind, fallbackEmail }: { kind: "speaking" | "contact"; fallbackEmail?: string | null }) {
+export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaults?: Record<string, string> }) {
   const [state, action, pending] = useActionState(kind === "speaking" ? submitSpeakingInquiry : submitContactMessage, INITIAL);
+  const [offline, setOffline] = useState(false);
   const id = useId();
-  const field = (name: string) => `${id}-${name}`;
-  const emailDirect = fallbackEmail ? (
-    <a href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>
-  ) : (
-    "[NEEDED: public contact email in Site settings]"
-  );
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const sentRef = useRef<HTMLHeadingElement>(null);
+  const copy = COPY[kind];
+  const fields = INQUIRY_FIELDS[kind];
+  const values = state.values ?? defaults;
+  const errorEntries = fields.filter((f) => state.errors[f.name]);
+
+  useEffect(() => {
+    if (state.status === "sent") sentRef.current?.focus();
+    else if (state.status !== "idle") summaryRef.current?.focus();
+  }, [state]);
 
   if (state.status === "sent") {
     return (
-      <p role="status">
-        Thank you. Your message was sent{kind === "speaking" ? " and we’ll reply about availability" : ""}. [NEEDED: copy: reply time]
-      </p>
+      <div role="status" className="border-t-2 border-teal bg-paper p-6 text-ink">
+        <h3 ref={sentRef} tabIndex={-1} className="text-h3 font-semibold focus:outline-none">
+          {copy.sentLead}
+        </h3>
+        {isSlotRenderable(copy.sentReply) && (
+          <p className="mt-2">
+            <ContentText text={copy.sentReply} />
+          </p>
+        )}
+      </div>
     );
   }
 
+  const alert =
+    offline ? OFFLINE : state.status === "blocked" ? state.message : state.status === "error" ? copy.failed : null;
+  const fieldId = (name: string) => `${id}-${name}`;
+
   return (
-    <form action={action} noValidate>
-      <p role="alert">
-        {state.status === "invalid" && "Please fix the fields marked below."}
-        {state.status === "blocked" && state.message}
-        {(state.status === "error" || state.status === "not-configured") && (
-          <>
-            We couldn’t send your message. Please email {emailDirect} directly.
-            {state.status === "not-configured" && " [NEEDED: Resend and Turnstile keys]"}
-          </>
+    <form
+      action={action}
+      noValidate
+      // New key per server answer: inputs remount with the echoed values.
+      key={state.values ? JSON.stringify(state.values) : "initial"}
+      onSubmit={(e) => {
+        if (!navigator.onLine) {
+          e.preventDefault();
+          setOffline(true);
+          summaryRef.current?.focus();
+          return;
+        }
+        setOffline(false);
+      }}
+      className="inquiry-form"
+    >
+      <div ref={summaryRef} tabIndex={-1} className="focus:outline-none">
+        {errorEntries.length > 0 && (
+          <div role="alert" className="mb-8 border-l-2 border-danger bg-white p-5">
+            <p className="font-semibold text-danger">
+              {errorEntries.length === 1 ? "There's 1 thing to fix:" : `There are ${errorEntries.length} things to fix:`}
+            </p>
+            <ul className="mt-2 flex flex-col gap-1">
+              {errorEntries.map((f) => (
+                <li key={f.name}>
+                  <a href={`#${fieldId(f.name)}`} className="inline-link">
+                    {f.label}: {state.errors[f.name]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
-      </p>
-      <p>
-        <label htmlFor={field("name")}>Name</label>
-        <input id={field("name")} name="name" autoComplete="name" required aria-invalid={Boolean(state.errors.name)} aria-describedby={field("name-error")} />
-        <span id={field("name-error")}>{state.errors.name}</span>
-      </p>
-      <p>
-        <label htmlFor={field("email")}>Email</label>
-        <input id={field("email")} name="email" type="email" autoComplete="email" required aria-invalid={Boolean(state.errors.email)} aria-describedby={field("email-error")} />
-        <span id={field("email-error")}>{state.errors.email}</span>
-      </p>
+        {alert && (
+          <p role="alert" className="field-error mb-8 border-l-2 border-danger pl-3">
+            <Icon name="error" size={16} className="mt-0.5" />
+            <span>{alert}</span>
+          </p>
+        )}
+        {state.status === "not-configured" && (
+          <div className="mb-8">
+            <Needed>{"Resend and Turnstile keys: the form isn't connected yet"}</Needed>
+          </div>
+        )}
+      </div>
 
-      {kind === "speaking" ? (
-        <>
-          <p>
-            <label htmlFor={field("organization")}>Organization</label>
-            <input id={field("organization")} name="organization" autoComplete="organization" />
-          </p>
-          <p>
-            <label htmlFor={field("eventName")}>Event name</label>
-            <input id={field("eventName")} name="eventName" />
-          </p>
-          <p>
-            <label htmlFor={field("eventDate")}>Event date(s), if known</label>
-            <input id={field("eventDate")} name="eventDate" />
-          </p>
-          <p>
-            <label htmlFor={field("location")}>Location, or virtual</label>
-            <input id={field("location")} name="location" />
-          </p>
-          <p>
-            <label htmlFor={field("audienceSize")}>Audience size</label>
-            <input id={field("audienceSize")} name="audienceSize" inputMode="numeric" />
-          </p>
-          <p>
-            <label htmlFor={field("audienceType")}>Who is the audience?</label>
-            <input id={field("audienceType")} name="audienceType" />
-          </p>
-          <p>
-            <label htmlFor={field("budget")}>Budget range</label>
-            <select id={field("budget")} name="budget" defaultValue="">
-              <option value="">Prefer not to say</option>
-              <option value="[NEEDED: budget ranges]">[NEEDED: budget ranges]</option>
-            </select>
-          </p>
-        </>
-      ) : (
-        <p>
-          <label htmlFor={field("role")}>I’m a…</label>
-          <select id={field("role")} name="role" defaultValue="">
-            <option value="">Choose one</option>
-            <option value="clinician">Clinician</option>
-            <option value="organization">Organization</option>
-            <option value="other">Other</option>
-          </select>
-        </p>
-      )}
-
-      <p>
-        <label htmlFor={field("message")}>{kind === "speaking" ? "About the event" : "Message"}</label>
-        <span id={field("message-help")}>Please don’t include patient information or your own health information.</span>
-        <textarea
-          id={field("message")}
-          name="message"
-          rows={6}
-          required
-          aria-invalid={Boolean(state.errors.message)}
-          aria-describedby={`${field("message-help")} ${field("message-error")}`}
-        />
-        <span id={field("message-error")}>{state.errors.message}</span>
-      </p>
-      <p>
-        <input id={field("consent")} name="marketingConsent" type="checkbox" value="yes" />
-        <label htmlFor={field("consent")}>Send me Anita’s emails too (optional, unsubscribe any time)</label>
-      </p>
+      <p className="text-small text-fg-muted">{REQUIRED_LEGEND}</p>
+      <div className={`mt-6 grid gap-6 ${kind === "speaking" ? "lg:grid-cols-2" : ""}`}>
+        {fields.map((field) => (
+          <Field key={field.name} field={field} id={fieldId(field.name)} value={values[field.name]} error={state.errors[field.name]} />
+        ))}
+        <label className="flex min-h-12 cursor-pointer items-start gap-3 py-3 lg:col-span-2">
+          <input
+            name="marketingConsent"
+            type="checkbox"
+            value="yes"
+            defaultChecked={values.marketingConsent === "yes"}
+            className="mt-0.5 h-6 w-6 shrink-0 accent-teal"
+          />
+          <span>{CONSENT_LABEL[kind]}</span>
+        </label>
+      </div>
       <SpamFields />
       <TurnstileWidget resetKey={state} />
-      <button type="submit" disabled={pending}>
-        {pending ? "Sending…" : kind === "speaking" ? "Request availability" : "Send message"}
-      </button>
+      <Button type="submit" size="lg" loading={pending} loadingLabel="Sending…" className="mt-6 w-full sm:w-auto">
+        {copy.button}
+      </Button>
     </form>
+  );
+}
+
+function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string; value?: string; error?: string }) {
+  const helpId = field.help ? `${id}-help` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [helpId, errorId].filter(Boolean).join(" ") || undefined;
+  const common = {
+    id,
+    name: field.name,
+    required: field.required,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": describedBy,
+    defaultValue: value ?? "",
+    className: "field mt-3",
+  } as const;
+
+  return (
+    <div
+      className={field.wide ? "lg:col-span-2" : ""}
+      data-show-when={field.showWhen ? `${field.showWhen.field}=${field.showWhen.value}` : undefined}
+    >
+      <label htmlFor={id} className="field-label">
+        {field.label}
+        {field.required && <span aria-hidden="true"> *</span>}
+      </label>
+      {field.help && (
+        <p id={helpId} className="field-help mt-1">
+          {field.help}
+        </p>
+      )}
+      {field.type === "select" ? (
+        <select {...common}>
+          <option value="">Choose one</option>
+          {field.options?.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      ) : field.type === "textarea" ? (
+        <textarea {...common} rows={6} maxLength={field.max} className="field mt-3 min-h-36" />
+      ) : (
+        <input
+          {...common}
+          type={field.type}
+          inputMode={field.type === "email" ? "email" : undefined}
+          autoComplete={field.autoComplete}
+          maxLength={field.max}
+        />
+      )}
+      {error && (
+        <p id={errorId} className="field-error mt-2">
+          <Icon name="error" size={16} className="mt-0.5" />
+          <span>{error}</span>
+        </p>
+      )}
+    </div>
   );
 }

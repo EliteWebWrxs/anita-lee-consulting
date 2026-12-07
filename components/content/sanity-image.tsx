@@ -6,10 +6,12 @@ export function SanityImage({
   image,
   sizes = "100vw",
   priority = false,
+  className,
 }: {
   image: SanityImageValue | null | undefined;
   sizes?: string;
   priority?: boolean;
+  className?: string;
 }) {
   if (!image?.url || !image.width || !image.height) return null;
   return (
@@ -20,6 +22,7 @@ export function SanityImage({
       height={image.height}
       sizes={sizes}
       priority={priority}
+      className={className ?? "block h-auto w-full"}
     />
   );
 }

@@ -1,0 +1,21 @@
+import { ContentText } from "@/components/content/needed";
+import { isRenderable } from "@/lib/content/needed";
+
+/** Closing deep-teal room: H2, a line, then the page's final actions. */
+export function CloseRoom({ id, heading, body, children }: { id: string; heading: string; body?: string; children: React.ReactNode }) {
+  return (
+    <section data-tone="dark" aria-labelledby={id} className="room">
+      <div className="wrap">
+        <h2 id={id} className="max-w-[24ch] text-h2 font-semibold text-paper">
+          {heading}
+        </h2>
+        {body && isRenderable(body) && (
+          <p className="mt-4 max-w-[56ch] text-fog">
+            <ContentText text={body} />
+          </p>
+        )}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">{children}</div>
+      </div>
+    </section>
+  );
+}

@@ -47,3 +47,21 @@ export function stripNeeded(input: string | null | undefined): string {
     .map((part) => part.text)
     .join(" ");
 }
+
+/**
+ * Like isRenderable, but in production also drops a slot whose marker sits
+ * inside a sentence ("About [NEEDED: minutes] each day") or right after a
+ * label ("Live Q&A: [NEEDED]"), where removing only the marker would leave
+ * broken text.
+ */
+export function isSlotRenderable(input: string | null | undefined, show: boolean = showNeeded()): boolean {
+  const parts = parseNeeded(input);
+  if (show) return parts.length > 0;
+  if (!parts.some((part) => part.kind === "text")) return false;
+  const neededAt = parts.findIndex((part) => part.kind === "needed");
+  if (neededAt === -1) return true;
+  const before = parts[neededAt - 1];
+  const midSentence = parts.slice(neededAt + 1).some((part) => part.kind === "text");
+  const afterLabel = before?.kind === "text" && before.text.endsWith(":");
+  return !midSentence && !afterLabel;
+}

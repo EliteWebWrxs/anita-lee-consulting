@@ -18,7 +18,17 @@ function form(fields: Record<string, string>): FormData {
 }
 
 const inquiry = (extra: Record<string, string> = {}) =>
-  form({ name: "Ana Lee", email: "Ana@Example.com", message: "Keynote for 200 NPs", organization: "State NP Assoc", "cf-turnstile-response": "XXXX.DUMMY.TOKEN.XXXX", ...extra });
+  form({
+    name: "Ana Lee",
+    email: "Ana@Example.com",
+    message: "Keynote for 200 NPs",
+    organization: "State NP Assoc",
+    eventDate: "May 2027",
+    location: "Virtual",
+    role: "Press or partner",
+    "cf-turnstile-response": "XXXX.DUMMY.TOKEN.XXXX",
+    ...extra,
+  });
 
 beforeEach(() => {
   resetSpamLimiter();
@@ -91,6 +101,16 @@ describe("speaking and contact forms", () => {
   it("silently drops honeypot submissions (looks sent, nothing sent)", async () => {
     const d = deps(siteverify(true) as unknown as typeof fetch);
     expect((await handleInquiry("contact", inquiry({ website: "x" }), d)).status).toBe("sent");
+    expect(d.send).not.toHaveBeenCalled();
+  });
+
+  it("checks required fields and select options per form", async () => {
+    const d = deps(siteverify(true) as unknown as typeof fetch);
+    const speaking = await handleInquiry("speaking", form({ name: "A", email: "a@b.co", location: "On the moon" }), d);
+    expect(speaking).toMatchObject({ status: "invalid", errors: { organization: expect.any(String), eventDate: expect.any(String), location: "Choose one option." } });
+    expect(speaking.errors.message).toBeUndefined();
+    const contact = await handleInquiry("contact", inquiry({ role: "" }), d);
+    expect(contact.errors.role).toBe("Choose one option.");
     expect(d.send).not.toHaveBeenCalled();
   });
 

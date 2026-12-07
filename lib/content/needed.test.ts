@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hasText, isRenderable, parseNeeded, showNeeded, stripNeeded } from "./needed";
+import { hasText, isRenderable, isSlotRenderable, parseNeeded, showNeeded, stripNeeded } from "./needed";
 
 describe("parseNeeded", () => {
   it("splits text and markers", () => {
@@ -43,5 +43,15 @@ describe("showNeeded", () => {
     expect(showNeeded()).toBe(false);
     vi.stubEnv("NEXT_PUBLIC_SHOW_NEEDED", "on");
     expect(showNeeded()).toBe(true);
+  });
+});
+
+describe("isSlotRenderable", () => {
+  it("drops broken sentences in production only", () => {
+    expect(isSlotRenderable("About [NEEDED: minutes] each day", false)).toBe(false);
+    expect(isSlotRenderable("Live Q&A: [NEEDED: when]", false)).toBe(false);
+    expect(isSlotRenderable("Training only. [NEEDED: confirm]", false)).toBe(true);
+    expect(isSlotRenderable("[NEEDED: x]", false)).toBe(false);
+    expect(isSlotRenderable("About [NEEDED: minutes] each day", true)).toBe(true);
   });
 });

@@ -58,6 +58,7 @@ export function SignupForm({
   buttonLabel,
   consent,
   variant = "standard",
+  successCopy,
 }: {
   formLocation: FormLocation;
   leadSource?: LeadSource;
@@ -70,6 +71,8 @@ export function SignupForm({
   /** Consent line from Sanity (e.g. a resource landing page); defaults to the content's line. */
   consent?: string | null;
   variant?: "standard" | "compact";
+  /** Placement-specific success text (e.g. the popup's single line). */
+  successCopy?: { heading: string; body?: string };
 }) {
   const [state, action, pending] = useActionState<SignupState, FormData>(subscribe, { status: "idle" });
   const [email, setEmail] = useState("");
@@ -86,12 +89,13 @@ export function SignupForm({
   }, [state.status]);
 
   if (state.status === "done") {
+    const successBody = successCopy ? successCopy.body : SIGNUP_COPY.successBody;
     return (
       <div role="status" className="border-t-2 border-teal bg-paper p-6 text-ink">
         <Heading ref={successRef} tabIndex={-1} className="text-h3 font-semibold">
-          {SIGNUP_COPY.successHeading}
+          {successCopy?.heading ?? SIGNUP_COPY.successHeading}
         </Heading>
-        <p className="mt-2">{SIGNUP_COPY.successBody}</p>
+        {successBody && <p className="mt-2">{successBody}</p>}
       </div>
     );
   }

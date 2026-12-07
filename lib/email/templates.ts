@@ -96,7 +96,7 @@ export function inquiryNotificationEmail(kind: "contact" | "speaking", fields: I
     .filter(([, value]) => value !== "")
     .map(([label, value]) => `${label}: ${value}`);
   return {
-    subject: kind === "speaking" ? `Speaking inquiry: ${fields.Organization || fields.Name || "new"}` : `Website message from ${fields.Name || "a visitor"}`,
+    subject: kind === "speaking" ? `Speaking inquiry: ${fields.Organization || fields["Your name"] || "new"}` : `Website message from ${fields["Your name"] || "a visitor"}`,
     text: [`New ${kind === "speaking" ? "speaking inquiry" : "contact message"} from the website.`, "Reply to this email to answer them directly.", "", ...lines].join("\n"),
   };
 }
