@@ -141,3 +141,13 @@ Answers go here as they arrive. Work that doesn't depend on them proceeds with `
 | 9 | Current social profiles that are live (to fix dead links) | Footer, schema `sameAs` |
 | 10 | Privacy policy, terms of sale and refund policy: does she have them, or a lawyer to provide them? Stripe and Mailchimp effectively require them. **Not in the scope list** | Checkout, signup forms |
 | 11 | WordPress export or admin access for the full URL list and blog/media (crawl of the public site is the fallback) | Redirect map completeness |
+
+## Decisions 2026-12-06 (after phase 1)
+
+- **Design direction: B · Full Circle** (recommended version: SVG/CSS rings, no WebGL; borrow A's stage chips in the hero and C's "booking a speaker?" link).
+- **Bio:** use the WordPress About text and the "three decades in healthcare" line for now. Credentials stay `[NEEDED]` until Anita supplies them.
+- **Challenge:** General Admission $97, VIP $197 (includes live Q&A). Confirmed current.
+- **Testimonials:** use the 3 from the WordPress shop page (developer approved, 2026-12-06). They are about the book and brunch, so place them where that context is honest (About/speaking), not as proof of clinician business results. Amazon-sourced quotes keep their "via Amazon" attribution.
+- **Photos:** all of her WordPress photos are approved for use, including the watermarked mic photo and the event photos with attendees.
+- **Process:** phase 2 (copy + design spec) runs straight into phase 3 (homepage + one lesson page). Stop after phase 3 for feedback.
+- **Developer is handling:** `.env.local` test keys, Docker/local Supabase, the tools-logic approval, downloads storage decision, Sanity/Mailchimp plans, challenge dates.
