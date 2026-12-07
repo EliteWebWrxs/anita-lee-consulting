@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 /**
  * One 6-digit code input (design-spec 6.2), not six boxes. Submits the form
@@ -16,10 +18,10 @@ export function CodeInput({ id, label, invalid, errorId }: { id: string; label: 
 
   return (
     <div>
-      <label htmlFor={id} className="field-label">
+      <Label htmlFor={id}>
         {label}
-      </label>
-      <input
+      </Label>
+      <Input
         ref={ref}
         id={id}
         name="code"
@@ -30,7 +32,7 @@ export function CodeInput({ id, label, invalid, errorId }: { id: string; label: 
         required
         aria-invalid={invalid || undefined}
         aria-describedby={invalid ? errorId : undefined}
-        className="field code-input mt-3"
+        className="mt-3 min-h-16 text-center font-serif text-[1.75rem] tracking-[0.5em] tabular-nums"
         onChange={(e) => {
           const digits = e.currentTarget.value.replace(/\D/g, "").slice(0, 6);
           if (digits !== e.currentTarget.value) e.currentTarget.value = digits;

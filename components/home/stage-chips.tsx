@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Icon } from "@/components/ui/icon";
+import { Chip } from "@/components/ui/chip";
 import type { StageChip } from "@/lib/home/content";
 
 /**
@@ -21,18 +21,14 @@ export function StageChips({ legend, groupLabel, chips }: { legend: string; grou
       <legend className="eyebrow mb-3 text-fog">{legend}</legend>
       <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap md:gap-3">
         {chips.map((chip) => (
-          <label key={chip.value} className="chip">
-            <input
-              type="radio"
-              name={name}
-              value={chip.value}
-              className="sr-only"
-              checked={value === chip.value}
-              onChange={() => setValue(chip.value)}
-            />
-            <Icon name="check" size={16} className="chip-check" />
-            {chip.label}
-          </label>
+          <Chip
+            key={chip.value}
+            name={name}
+            value={chip.value}
+            checked={value === chip.value}
+            onChange={() => setValue(chip.value)}
+            label={chip.label}
+          />
         ))}
       </div>
       <div aria-live="polite" className="chip-reveal mt-3 min-h-[88px] md:min-h-16">

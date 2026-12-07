@@ -55,3 +55,11 @@ describe("isSlotRenderable", () => {
     expect(isSlotRenderable("About [NEEDED: minutes] each day", true)).toBe(true);
   });
 });
+
+describe("bare [NEEDED] markers", () => {
+  it("treats [NEEDED] without a note as a marker, not text", () => {
+    expect(parseNeeded("[NEEDED]")).toEqual([{ kind: "needed", note: "" }]);
+    expect(isRenderable("[NEEDED]", false)).toBe(false);
+    expect(stripNeeded("Day 1 [NEEDED]")).toBe("Day 1");
+  });
+});

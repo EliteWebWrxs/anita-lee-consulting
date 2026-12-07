@@ -217,7 +217,7 @@ export default function ChallengePage() {
       <section aria-labelledby="challenge-host" className="room pt-0">
         <div className="wrap grid grid-cols-4 gap-x-4 md:grid-cols-8 md:gap-x-6 lg:grid-cols-12 lg:items-center">
           <div className="relative col-span-4 aspect-[4/5] w-full max-w-[320px] md:col-span-3 lg:col-span-5">
-            <Image src="/images/anita-speaking-qa.jpg" alt={host.imageAlt} fill sizes="320px" className="object-cover object-[63%_40%]" />
+            <Image src="/images/anita-speaking-qa-4x5.jpg" alt={host.imageAlt} fill sizes="320px" className="object-cover" />
           </div>
           <div className="col-span-4 mt-8 md:col-span-5 md:mt-0 lg:col-span-7">
             <h2 id="challenge-host" className="text-h2 font-semibold">

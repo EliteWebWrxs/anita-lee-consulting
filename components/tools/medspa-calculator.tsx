@@ -5,13 +5,17 @@ import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
 import { RevenueDial } from "@/components/rings/revenue-dial";
 import { RingSpinner } from "@/components/rings/ring-spinner";
-import { ArrowLink, Button } from "@/components/ui/button";
+import { ArrowLink, Button, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { isRenderable } from "@/lib/content/needed";
 import { CALCULATOR } from "@/lib/pages/calculator";
 import { track } from "@/lib/analytics/events";
 import { CALCULATOR_ID, FIXED_COST_KEYS, LIMITS, type Adjustment, type CalculatorResult, type ValidationError } from "@/lib/tools/medspa-calculator";
 import { runCalculator, type CalculatorState } from "./calculator-actions";
+import { FieldError, FieldHelp, Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Alert } from "@/components/ui/alert";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const money = (cents: number) => usd.format(cents / 100);
@@ -122,7 +126,7 @@ export function MedspaCalculator() {
 
         <fieldset>
           <legend className="font-serif text-h3 font-semibold">{CALCULATOR.services.heading}</legend>
-          <p className="field-help mt-1">{CALCULATOR.services.help}</p>
+          <FieldHelp className="mt-1">{CALCULATOR.services.help}</FieldHelp>
           <div className="mt-5 flex flex-col gap-4">
             {rows.map((rowId, i) => {
               const label = names[rowId]?.trim() || `Service ${i + 1}`;
@@ -132,10 +136,10 @@ export function MedspaCalculator() {
                   <legend className="sr-only">{`Service ${i + 1}`}</legend>
                   <div className="flex items-end gap-3">
                     <div className="flex-1">
-                      <label htmlFor={`calc-services-${i}-name`} className="field-label">
+                      <Label htmlFor={`calc-services-${i}-name`}>
                         {CALCULATOR.services.name}
-                      </label>
-                      <input
+                      </Label>
+                      <Input
                         id={`calc-services-${i}-name`}
                         name={`services.${i}.name`}
                         maxLength={LIMITS.maxServiceNameLength}
@@ -144,7 +148,7 @@ export function MedspaCalculator() {
                           const value = e.currentTarget.value;
                           setNames((n) => ({ ...n, [rowId]: value }));
                         }}
-                        className="field mt-2"
+                        className="mt-2"
                       />
                     </div>
                     {rows.length > 1 && (
@@ -152,7 +156,7 @@ export function MedspaCalculator() {
                         type="button"
                         aria-label={CALCULATOR.services.removeLabel(label)}
                         onClick={() => setRows((r) => r.filter((id) => id !== rowId))}
-                        className="btn btn-text"
+                        className={buttonClass({ variant: "text" })}
                       >
                         {CALCULATOR.services.remove}
                       </button>
@@ -184,7 +188,7 @@ export function MedspaCalculator() {
 
         <fieldset className="calc-provider mt-12">
           <legend className="font-serif text-h3 font-semibold">{CALCULATOR.provider.heading}</legend>
-          {errorFor("providerCompensation.model") && <FieldError id="calc-compensation-model-error" text={CALCULATOR.messages.model} />}
+          {errorFor("providerCompensation.model") && <InlineError id="calc-compensation-model-error" text={CALCULATOR.messages.model} />}
           <div className="mt-4 flex flex-col">
             {(
               [
@@ -210,7 +214,7 @@ export function MedspaCalculator() {
 
         <fieldset className="mt-12">
           <legend className="font-serif text-h3 font-semibold">{CALCULATOR.fixed.heading}</legend>
-          <p className="field-help mt-1">{CALCULATOR.fixed.help}</p>
+          <FieldHelp className="mt-1">{CALCULATOR.fixed.help}</FieldHelp>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {FIXED_COST_KEYS.map((key) => (
               <NumberField
@@ -237,7 +241,7 @@ export function MedspaCalculator() {
           <Button type="submit" size="lg" loading={pending} loadingLabel={CALCULATOR.calculating} className="w-full sm:w-auto">
             {CALCULATOR.calculate}
           </Button>
-          <button type="button" onClick={clearAll} className="btn btn-text">
+          <button type="button" onClick={clearAll} className={buttonClass({ variant: "text" })}>
             {CALCULATOR.reset}
           </button>
         </div>
@@ -297,13 +301,13 @@ function NumberField({
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className="flex flex-col">
-      <label htmlFor={id} className="field-label">
+      <Label htmlFor={id}>
         {label}
-      </label>
+      </Label>
       {help && (
-        <p id={helpId} className="field-help mt-1">
+        <FieldHelp id={helpId} className="mt-1">
           {help}
-        </p>
+        </FieldHelp>
       )}
       <div className="relative mt-auto pt-2">
         {isMoney && (
@@ -311,27 +315,27 @@ function NumberField({
             $
           </span>
         )}
-        <input
+        <Input
           id={id}
           name={name}
           inputMode={whole ? "numeric" : "decimal"}
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={[helpId, errorId].filter(Boolean).join(" ") || undefined}
-          className={`field tabular-nums ${isMoney ? "pl-8" : ""}`}
+          className={cn("tabular-nums", isMoney && "pl-8")}
         />
       </div>
-      {error && <FieldError id={errorId ?? ""} text={errorMessage(error)} />}
+      {error && <InlineError id={errorId ?? ""} text={errorMessage(error)} />}
     </div>
   );
 }
 
-function FieldError({ id, text }: { id: string; text: string }) {
+function InlineError({ id, text }: { id: string; text: string }) {
   return (
-    <p id={id} className="field-error mt-2">
+    <FieldError id={id} className="mt-2">
       <Icon name="error" size={16} className="mt-0.5" />
       <span>{text}</span>
-    </p>
+    </FieldError>
   );
 }
 
@@ -357,7 +361,7 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
   return (
     <div>
       {adjustments.length > 0 && (
-        <div className="notice mb-6 flex gap-3">
+        <Alert className="mb-6">
           <Icon name="info" className="mt-0.5 shrink-0" />
           <ul className="flex flex-col gap-1 text-small">
             {adjustments.map((a) => (
@@ -366,7 +370,7 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
               </li>
             ))}
           </ul>
-        </div>
+        </Alert>
       )}
 
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
@@ -420,10 +424,10 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
             <Row label={R.fixed} value={money(result.fixedCostsCents)} />
             <Row label={loss ? R.loss : R.profit} value={`${loss ? "−" : ""}${money(Math.abs(result.estimatedMonthlyProfitCents))}`} strong />
           </dl>
-          <details className="faq mt-2 border-b border-line">
+          <details className="group mt-2 border-b border-line">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
               {R.fixedToggle}
-              <span aria-hidden="true" className="faq-icon">
+              <span aria-hidden="true" className="transition-transform duration-200 ease-standard group-open:rotate-45 motion-reduce:transition-none">
                 <Icon name="plus" size={18} />
               </span>
             </summary>
@@ -473,10 +477,10 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
         </div>
       )}
 
-      <details className="faq mt-8 border-y border-line">
+      <details className="group mt-8 border-y border-line">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
           {CALCULATOR.how.heading}
-          <span aria-hidden="true" className="faq-icon">
+          <span aria-hidden="true" className="transition-transform duration-200 ease-standard group-open:rotate-45 motion-reduce:transition-none">
             <Icon name="plus" size={18} />
           </span>
         </summary>
@@ -505,7 +509,7 @@ function ResultView({ result, adjustments }: { result: CalculatorResult; adjustm
       <div data-tone="dark" className="mt-10 p-6 md:p-8">
         <h3 className="text-h3 font-semibold text-paper">{CALCULATOR.next.heading}</h3>
         <p className="mt-3 text-fog">{CALCULATOR.next.body}</p>
-        <a href={CALCULATOR.next.primary.href} className="btn btn-primary mt-6">
+        <a href={CALCULATOR.next.primary.href} className={buttonClass({ className: "mt-6" })}>
           {CALCULATOR.next.primary.label}
         </a>
         <div className="mt-4">

@@ -6,6 +6,7 @@ import { Seal } from "@/components/rings/seal";
 import { Icon } from "@/components/ui/icon";
 import { track } from "@/lib/analytics/events";
 import { SignupForm } from "./signup-form";
+import { buttonClass } from "@/components/ui/button";
 
 const DISMISS_KEY = "alc-popup-dismissed-until";
 const HIDE_DAYS = 30;
@@ -147,7 +148,7 @@ export function SignupPopup() {
           successCopy={{ heading: COPY.success }}
         />
       </div>
-      <button type="button" onClick={close} className="btn btn-text mt-2">
+      <button type="button" onClick={close} className={buttonClass({ variant: "text", className: "mt-2" })}>
         {COPY.noThanks}
       </button>
     </div>

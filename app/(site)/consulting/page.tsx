@@ -8,6 +8,7 @@ import { StepLine } from "@/components/page/step-line";
 import { YouTubeFacade } from "@/components/page/youtube-facade";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowLink, ButtonLink } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { isRenderable } from "@/lib/content/needed";
 import { FOOTER_COPY } from "@/lib/content/microcopy";
 import { COACH_VIDEO, CONSULTING, SHOW_ONE_HOUR_SESSIONS } from "@/lib/pages/consulting";
@@ -67,41 +68,47 @@ export default function ConsultingPage() {
             {ways.heading}
           </h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
-            <article aria-labelledby="ways-clinicians" className="border-[1.5px] border-line bg-white p-6 md:p-10 lg:col-span-7">
-              <h3 id="ways-clinicians" className="text-h3 font-semibold">
-                {ways.clinicians.title}
-              </h3>
-              <p className="mt-4 max-w-[60ch]">{ways.clinicians.body}</p>
+            <Card role="group" aria-labelledby="ways-clinicians" className="border-[1.5px] border-line bg-white lg:col-span-7">
+              <CardHeader>
+                <CardTitle id="ways-clinicians">{ways.clinicians.title}</CardTitle>
+                <CardDescription className="max-w-[60ch]">{ways.clinicians.body}</CardDescription>
+              </CardHeader>
               {isRenderable(ways.clinicians.scope) && (
-                <div className="mt-4 text-small">
+                <CardContent className="text-small">
                   <ContentText text={ways.clinicians.scope} />
-                </div>
+                </CardContent>
               )}
-              <ButtonLink href={ways.clinicians.cta.href} size="lg" className="mt-8 w-full sm:w-auto">
-                {ways.clinicians.cta.label}
-              </ButtonLink>
-            </article>
-            <article aria-labelledby="ways-orgs" data-tone="mist" className="p-6 md:p-10 lg:col-span-5">
-              <h3 id="ways-orgs" className="text-h3 font-semibold">
-                {ways.organizations.title}
-              </h3>
-              <p className="mt-4">{ways.organizations.body}</p>
-              <dl className="mt-6 flex flex-col gap-4">
-                {ways.organizations.services.map((service) => (
-                  <div key={service.label}>
-                    <dt className="inline font-semibold">{service.label}:</dt> <dd className="inline">{service.text}</dd>
+              <CardFooter className="pt-8">
+                <ButtonLink href={ways.clinicians.cta.href} size="lg" className="w-full sm:w-auto">
+                  {ways.clinicians.cta.label}
+                </ButtonLink>
+              </CardFooter>
+            </Card>
+            <Card role="group" aria-labelledby="ways-orgs" data-tone="mist" className="bg-mist lg:col-span-5">
+              <CardHeader>
+                <CardTitle id="ways-orgs">{ways.organizations.title}</CardTitle>
+                <CardDescription>{ways.organizations.body}</CardDescription>
+              </CardHeader>
+              <CardContent className="mt-6">
+                <dl className="flex flex-col gap-4">
+                  {ways.organizations.services.map((service) => (
+                    <div key={service.label}>
+                      <dt className="inline font-semibold">{service.label}:</dt> <dd className="inline">{service.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {isRenderable(ways.organizations.scope) && (
+                  <div className="mt-4 text-small">
+                    <ContentText text={ways.organizations.scope} />
                   </div>
-                ))}
-              </dl>
-              {isRenderable(ways.organizations.scope) && (
-                <div className="mt-4 text-small">
-                  <ContentText text={ways.organizations.scope} />
-                </div>
-              )}
-              <ButtonLink href={ways.organizations.cta.href} variant="secondary" size="lg" className="mt-8 w-full sm:w-auto">
-                {ways.organizations.cta.label}
-              </ButtonLink>
-            </article>
+                )}
+              </CardContent>
+              <CardFooter className="pt-8">
+                <ButtonLink href={ways.organizations.cta.href} variant="secondary" size="lg" className="w-full sm:w-auto">
+                  {ways.organizations.cta.label}
+                </ButtonLink>
+              </CardFooter>
+            </Card>
           </div>
         </div>
       </section>
@@ -162,15 +169,10 @@ export default function ConsultingPage() {
             <YouTubeFacade videoId={COACH_VIDEO.id} title={COACH_VIDEO.title} />
           </div>
           <p className="mt-4">
-            <a href={`https://www.youtube.com/watch?v=${COACH_VIDEO.id}`} className="arrow-link">
-              <span>
-                {video.caption}
-                <span className="sr-only"> {FOOTER_COPY.youtubeSuffix}</span>
-              </span>
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
-            </a>
+            <ArrowLink external href={`https://www.youtube.com/watch?v=${COACH_VIDEO.id}`}>
+              {video.caption}
+              <span className="sr-only"> {FOOTER_COPY.youtubeSuffix}</span>
+            </ArrowLink>
           </p>
         </div>
       </section>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ContentText } from "@/components/content/needed";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ArrowLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { FOOTER_COPY } from "@/lib/content/microcopy";
 import { isRenderable, isSlotRenderable } from "@/lib/content/needed";
@@ -104,12 +104,9 @@ function QuickRoutes({ className }: { className?: string }) {
           <li key={item.link.href} className="border-b border-line py-3">
             <p className="font-semibold">{item.lead}</p>
             {item.text && <p className="mt-1 text-small text-ink-muted">{item.text}</p>}
-            <Link href={item.link.href} className="arrow-link mt-1 min-h-12">
-              <span>{item.link.label}</span>
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
+            <ArrowLink href={item.link.href} className="mt-1">
+              {item.link.label}
+            </ArrowLink>
           </li>
         ))}
       </ul>

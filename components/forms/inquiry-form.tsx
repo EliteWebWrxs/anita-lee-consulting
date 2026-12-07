@@ -11,6 +11,11 @@ import { submitContactMessage, submitSpeakingInquiry } from "@/lib/forms/inquiry
 import { CONSENT_LABEL, INQUIRY_FIELDS, type InquiryFieldDef, type InquiryKind } from "@/lib/forms/inquiry-fields";
 import { SpamFields } from "./spam-fields";
 import { TurnstileWidget } from "./turnstile-widget";
+import { FieldError, FieldHelp, Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 
 const INITIAL: InquiryState = { status: "idle", errors: {} };
 
@@ -121,10 +126,10 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
           </div>
         )}
         {alert && (
-          <p role="alert" className="field-error mb-8 border-l-2 border-danger pl-3">
+          <FieldError role="alert" className="mb-8 border-l-2 border-danger pl-3">
             <Icon name="error" size={16} className="mt-0.5" />
             <span>{alert}</span>
-          </p>
+          </FieldError>
         )}
         {state.status === "not-configured" && (
           <div className="mb-8">
@@ -139,13 +144,7 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
           <Field key={field.name} field={field} id={fieldId(field.name)} value={values[field.name]} error={state.errors[field.name]} />
         ))}
         <label className="flex min-h-12 cursor-pointer items-start gap-3 py-3 lg:col-span-2">
-          <input
-            name="marketingConsent"
-            type="checkbox"
-            value="yes"
-            defaultChecked={values.marketingConsent === "yes"}
-            className="mt-0.5 h-6 w-6 shrink-0 accent-teal"
-          />
+          <Checkbox name="marketingConsent" value="yes" defaultChecked={values.marketingConsent === "yes"} className="mt-0.5" />
           <span>{CONSENT_LABEL[kind]}</span>
         </label>
       </div>
@@ -184,7 +183,7 @@ function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
     defaultValue: value ?? "",
-    className: "field mt-3",
+    className: "mt-3",
   } as const;
 
   return (
@@ -192,28 +191,28 @@ function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string
       className={field.wide ? "lg:col-span-2" : ""}
       data-show-when={field.showWhen ? `${field.showWhen.field}=${field.showWhen.value}` : undefined}
     >
-      <label htmlFor={id} className="field-label">
+      <Label htmlFor={id}>
         {field.label}
         {field.required && <span aria-hidden="true"> *</span>}
-      </label>
+      </Label>
       {field.help && (
-        <p id={helpId} className="field-help mt-1">
+        <FieldHelp id={helpId} className="mt-1">
           {field.help}
-        </p>
+        </FieldHelp>
       )}
       {field.type === "select" ? (
-        <select {...common}>
+        <NativeSelect {...common}>
           <option value="">Choose one</option>
           {field.options?.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       ) : field.type === "textarea" ? (
-        <textarea {...common} rows={6} maxLength={field.max} className="field mt-3 min-h-36" />
+        <Textarea {...common} rows={6} maxLength={field.max} className="mt-3 min-h-36" />
       ) : (
-        <input
+        <Input
           {...common}
           type={field.type}
           inputMode={field.type === "email" ? "email" : undefined}
@@ -222,10 +221,10 @@ function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string
         />
       )}
       {error && (
-        <p id={errorId} className="field-error mt-2">
+        <FieldError id={errorId} className="mt-2">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{error}</span>
-        </p>
+        </FieldError>
       )}
     </div>
   );

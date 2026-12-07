@@ -10,6 +10,7 @@ import { routes, TOOL_SLUGS } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { webApplicationGraph } from "@/lib/seo/schema";
 import { QUIZ_CONTENT_STATUS } from "@/lib/tools/readiness-quiz";
+import { buttonClass } from "@/components/ui/button";
 
 const PATH = routes.freeResource(TOOL_SLUGS.quiz);
 
@@ -39,7 +40,7 @@ export default function QuizPage() {
                 </li>
               ))}
             </ul>
-            <a href="#quiz" className="btn btn-primary btn-lg mt-6 w-full sm:w-auto">
+            <a href="#quiz" className={buttonClass({ size: "lg", className: "mt-6 w-full sm:w-auto" })}>
               {QUIZ.start}
             </a>
             {isRenderable(QUIZ.note) && (

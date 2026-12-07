@@ -8,7 +8,8 @@
 
 export type TextPart = { kind: "text"; text: string } | { kind: "needed"; note: string };
 
-const MARKER = /\[NEEDED:\s*([^\]]*)\]/g;
+/** `[NEEDED: note]` or a bare `[NEEDED]`. */
+const MARKER = /\[NEEDED(?::\s*([^\]]*))?\]/g;
 
 export function showNeeded(): boolean {
   return process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_NEEDED === "on";

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/icon";
 import { LESSON_COPY } from "@/lib/members/lesson-copy";
+import { Alert } from "@/components/ui/alert";
 
 const subscribe = (callback: () => void) => {
   window.addEventListener("online", callback);
@@ -18,9 +19,9 @@ export function OfflineBanner() {
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
   if (online) return null;
   return (
-    <p role="status" className="offline-banner flex items-start gap-2 px-6 py-3 text-small">
+    <Alert role="status" className="gap-2 px-6 py-3 text-small [[data-theme=dark]_&]:border-l-4 [[data-theme=dark]_&]:border-brass">
       <Icon name="offline" size={20} />
       {LESSON_COPY.offlineBanner}
-    </p>
+    </Alert>
   );
 }

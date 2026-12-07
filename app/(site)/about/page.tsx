@@ -56,7 +56,7 @@ export default async function AboutPage() {
               </p>
             ))}
           </div>
-          <div className="relative col-span-4 mt-10 w-full max-w-[360px] md:col-span-5 lg:col-span-4 lg:col-start-8 lg:mt-0">
+          <div className="relative col-span-4 mt-10 w-full max-w-[360px] md:col-span-5 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:justify-self-end">
             <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute -bottom-[12%] -left-[18%] w-[70%] overflow-visible">
               <circle cx="50" cy="50" r="49" fill="none" stroke="var(--color-brass)" strokeWidth="1.5px" vectorEffect="non-scaling-stroke" />
             </svg>
@@ -77,7 +77,7 @@ export default async function AboutPage() {
 
       {/* 2. Fact block (M) */}
       <section data-tone="mist" aria-labelledby="about-facts" className="room">
-        <div className="wrap max-w-[64rem]">
+        <div className="wrap">
           <h2 id="about-facts" className="sr-only">
             Facts about Anita Lee
           </h2>
@@ -106,7 +106,7 @@ export default async function AboutPage() {
             )}
           </div>
           <div className="relative col-span-5 col-start-8 hidden aspect-[2/3] lg:block">
-            <Image src="/images/anita-red-dress-2x3.jpg" alt={why.imageAlt} fill sizes="38vw" className="object-cover" />
+            <Image src="/images/anita-red-dress-2x3.jpg" alt={why.imageAlt} fill sizes="(min-width: 1440px) 520px, 38vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -165,8 +165,8 @@ export default async function AboutPage() {
       <section aria-labelledby="about-book" className="room pt-0">
         <div className="wrap grid grid-cols-4 gap-x-4 border-t border-line pt-[var(--section-y)] md:grid-cols-8 md:gap-x-6 lg:grid-cols-12">
           <div className="col-span-4 md:col-span-3 lg:col-span-3">
-            <div className="relative aspect-[2/3] w-[200px]">
-              <Image src="/images/grieving-with-grace-cover.jpg" alt={book.coverAlt} fill sizes="200px" className="object-cover" />
+            <div className="w-[200px]">
+              <Image src="/images/grieving-with-grace-cover.jpg" alt={book.coverAlt} width={800} height={1050} sizes="200px" className="block h-auto w-full" />
             </div>
           </div>
           <div className="col-span-4 mt-8 md:col-span-5 md:mt-0 lg:col-span-8 lg:col-start-5">
@@ -200,7 +200,7 @@ export default async function AboutPage() {
             <TestimonialList items={[inPerson.testimonial]} className="mt-10" />
           </div>
           <div className="relative col-span-4 mt-10 aspect-[3/2] w-full max-w-[640px] md:col-span-8 lg:col-span-6 lg:col-start-7 lg:mt-0">
-            <Image src="/images/brunch-audience.jpg" alt={inPerson.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[45%_62%]" />
+            <Image src="/images/brunch-audience.jpg" alt={inPerson.imageAlt} fill sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

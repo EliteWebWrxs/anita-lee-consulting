@@ -40,14 +40,15 @@ export function PathSection({ path }: { path: HomeContent["path"] }) {
               <p className="mt-1 flex flex-wrap gap-x-2">
                 {arc.links.map((link, i) => (
                   <span key={link.href} className="inline-flex items-center">
-                    {i > 0 && (
-                      <span aria-hidden="true" className="mr-2 text-ink-muted">
-                        ·
-                      </span>
-                    )}
                     <Link href={link.href} className="inline-flex min-h-12 items-center font-semibold text-teal underline decoration-1 underline-offset-[0.18em] hover:decoration-2">
                       {link.label}
                     </Link>
+                    {/* Separator trails the link, so a wrapped line never starts with "·". */}
+                    {i < arc.links.length - 1 && (
+                      <span aria-hidden="true" className="ml-2 text-ink-muted">
+                        ·
+                      </span>
+                    )}
                   </span>
                 ))}
               </p>

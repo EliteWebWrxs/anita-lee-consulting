@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 /** H1 (serif 1.75rem) and optional body for an auth page (design-spec 6.2). */
 export function AuthHeading({ title, children }: { title: string; children?: React.ReactNode }) {
@@ -14,10 +16,10 @@ export function AuthHeading({ title, children }: { title: string; children?: Rea
 export function EmailField({ id = "email", label }: { id?: string; label: string }) {
   return (
     <div>
-      <label htmlFor={id} className="field-label">
+      <Label htmlFor={id}>
         {label}
-      </label>
-      <input id={id} name="email" type="email" inputMode="email" autoComplete="email" required className="field mt-3" />
+      </Label>
+      <Input id={id} name="email" type="email" inputMode="email" autoComplete="email" required className="mt-3" />
     </div>
   );
 }

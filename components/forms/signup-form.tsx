@@ -14,6 +14,9 @@ import type { SignupState } from "@/lib/mailchimp/signup";
 import type { FormLocation, LeadSource, QuizStage } from "@/lib/mailchimp/tags";
 import { SpamFields } from "./spam-fields";
 import { TurnstileWidget } from "./turnstile-widget";
+import { FieldError, Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 
 type ClientIssue = "offline" | null;
 
@@ -145,17 +148,17 @@ export function SignupForm({
       <div className={`flex flex-col gap-4 ${heading ? "mt-5" : ""}`}>
         {!compact && (
           <div>
-            <label htmlFor={`${id}-first`} className="field-label">
+            <Label htmlFor={`${id}-first`}>
               {SIGNUP_COPY.firstNameLabel}
-            </label>
-            <input id={`${id}-first`} name="firstName" autoComplete="given-name" maxLength={60} className="field mt-3" />
+            </Label>
+            <Input id={`${id}-first`} name="firstName" autoComplete="given-name" maxLength={60} className="mt-3" />
           </div>
         )}
         <div>
-          <label htmlFor={`${id}-email`} className="field-label">
+          <Label htmlFor={`${id}-email`}>
             {SIGNUP_COPY.emailLabel}
-          </label>
-          <input
+          </Label>
+          <Input
             ref={emailRef}
             id={`${id}-email`}
             name="email"
@@ -167,37 +170,37 @@ export function SignupForm({
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={fieldError ? true : undefined}
             aria-describedby={fieldError ? `${id}-email-error` : undefined}
-            className="field mt-3"
+            className="mt-3"
           />
           {fieldError && (
-            <p id={`${id}-email-error`} className="field-error mt-2">
+            <FieldError id={`${id}-email-error`} className="mt-2">
               <Icon name="error" size={16} className="mt-0.5" />
               <span>{fieldError}</span>
-            </p>
+            </FieldError>
           )}
         </div>
         {askInterest && !compact && (
           <div>
-            <label htmlFor={`${id}-interest`} className="field-label">
+            <Label htmlFor={`${id}-interest`}>
               {SIGNUP_COPY.interestLabel}
-            </label>
-            <select id={`${id}-interest`} name="interest" defaultValue="" className="field mt-3">
+            </Label>
+            <NativeSelect id={`${id}-interest`} name="interest" defaultValue="" className="mt-3">
               {SIGNUP_COPY.interestOptions.map((option) => (
                 <option key={option.label} value={option.value}>
                   {option.label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
         )}
         <SpamFields />
         <TurnstileWidget resetKey={state} />
 
         {alert && (
-          <p role="alert" className="field-error border-l-2 border-danger pl-3">
+          <FieldError role="alert" className="border-l-2 border-danger pl-3">
             <Icon name="error" size={16} className="mt-0.5" />
             <span>{alert}</span>
-          </p>
+          </FieldError>
         )}
         {state.status === "not-configured" && <Needed>{SIGNUP_COPY.errors.notConnected}</Needed>}
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 /**
  * Password field with a 48 px "Show" toggle (aria-pressed, design-spec 6.2). With `rules`,
@@ -32,9 +34,9 @@ export function PasswordInput({
 
   return (
     <div>
-      <label htmlFor={id} className="field-label">
+      <Label htmlFor={id}>
         {label}
-      </label>
+      </Label>
       {rules && (
         <ul id={rulesId} className="mt-2 flex flex-col gap-1 text-small text-(--m-text-muted)">
           {rules.map((rule) => (
@@ -48,7 +50,7 @@ export function PasswordInput({
         </ul>
       )}
       <div className="relative mt-3">
-        <input
+        <Input
           id={id}
           name={name}
           type={visible ? "text" : "password"}
@@ -57,7 +59,7 @@ export function PasswordInput({
           required
           aria-describedby={rulesId}
           onChange={(e) => setValue(e.currentTarget.value)}
-          className="field pr-20"
+          className="pr-20"
         />
         <button
           type="button"

@@ -6,6 +6,7 @@ import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { isRenderable, isSlotRenderable } from "@/lib/content/needed";
 import type { RichText as RichTextValue } from "@/lib/content/types";
 import { THANKS_SHARED, type ThanksCopy } from "@/lib/pages/thanks";
+import { Alert } from "@/components/ui/alert";
 
 /**
  * Resource and newsletter thank-you page (docs/design-spec.md 4.17): seal,
@@ -59,11 +60,11 @@ export function ThanksView({
         )}
 
         {listFailed ? (
-          <p role="status" className="notice mt-8 text-left">
+          <Alert role="status" className="mt-8 text-left">
             {THANKS_SHARED.listFailed}
-          </p>
+          </Alert>
         ) : (
-          copy.confirmNote && <p className="notice mt-8 text-left">{THANKS_SHARED.confirmNote}</p>
+          copy.confirmNote && <Alert className="mt-8 text-left">{THANKS_SHARED.confirmNote}</Alert>
         )}
 
         <section data-tone="dark" aria-label="Next step" className="mt-12 p-6 text-left md:p-8">

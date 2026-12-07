@@ -92,11 +92,11 @@ export default async function MemberCoursePage({ params }: PageProps<"/members/c
             if (lessons.length === 0) return null;
             const done = lessons.filter((l) => statusOf(l._id) === "done").length;
             return (
-              <details key={courseModule._id} open={courseModule._id === currentModule || (!currentModule && index === 0)} className="faq border-b border-(--m-line)">
+              <details key={courseModule._id} open={courseModule._id === currentModule || (!currentModule && index === 0)} className="group border-b border-(--m-line)">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
                   <span className="flex-1 text-[1.125rem] font-semibold">{COURSE_COPY.module(index + 1, courseModule.title ?? "")}</span>
                   <span className="text-small text-(--m-text-muted)">{COURSE_COPY.moduleCount(done, lessons.length)}</span>
-                  <span aria-hidden="true" className="faq-icon text-(--m-text-muted)">
+                  <span aria-hidden="true" className="transition-transform duration-200 ease-standard group-open:rotate-45 motion-reduce:transition-none text-(--m-text-muted)">
                     <Icon name="plus" size={20} />
                   </span>
                 </summary>

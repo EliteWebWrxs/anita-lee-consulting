@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics/events";
 import { onBookingSuccess } from "./booking-events";
 import { CalcomEmbed } from "./calcom-embed";
 import { CalendlyEmbed } from "./calendly-embed";
+import { Alert } from "@/components/ui/alert";
 
 /**
  * The one booking component (docs/design-spec.md 4.12). Provider via
@@ -48,10 +49,10 @@ export function BookingEmbed() {
 
   return (
     <div>
-      <p className="notice flex gap-3">
+      <Alert>
         <Icon name="info" className="mt-0.5" />
         <span>{BOOKING_COPY.privacy}</span>
-      </p>
+      </Alert>
       <div className="mt-6">
         <Provider />
       </div>

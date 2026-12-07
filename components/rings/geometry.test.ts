@@ -11,7 +11,7 @@ import {
   progressValue,
   segments,
 } from "./geometry";
-import { HERO_MIRROR } from "./mirror-trace";
+import { HERO_MIRROR, HERO_MIRROR_GAP, rimArc } from "./mirror-trace";
 
 describe("ring geometry", () => {
   it("uses C = 2πr = 326.73 for r = 52", () => {
@@ -95,5 +95,15 @@ describe("ring geometry", () => {
     expect(crop.cx).toBe(62.5);
     expect(crop.cy).toBeCloseTo(21.67, 2);
     expect(HERO_MIRROR.native34.viewBox).toBe("0 0 120 160");
+  });
+});
+
+describe("mirror rim arc", () => {
+  it("leaves out the stretch behind Anita's head and measures the drawn length", () => {
+    const { d, length } = rimArc(50, 50, 10);
+    const gap = HERO_MIRROR_GAP.to - HERO_MIRROR_GAP.from;
+    expect(d.startsWith("M ")).toBe(true);
+    expect(d).toContain(" A 10 10 0 1 1 ");
+    expect(length).toBeCloseTo(((360 - gap) / 360) * 2 * Math.PI * 10, 1);
   });
 });

@@ -6,6 +6,7 @@ import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { offerItem, track } from "@/lib/analytics/events";
 import { startCheckout, type CheckoutState } from "@/lib/stripe/actions";
+import { FieldError } from "@/components/ui/label";
 
 const MESSAGES: Record<Exclude<CheckoutState["status"], "idle" | "not-configured">, string> = {
   unavailable: "This isn’t available to buy right now.",
@@ -65,10 +66,10 @@ export function CheckoutButton({
         </div>
       )}
       {(state.status === "error" || state.status === "unavailable") && (
-        <p role="alert" className="field-error mt-3">
+        <FieldError role="alert" className="mt-3">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{state.status === "error" ? (errorMessage ?? MESSAGES.error) : MESSAGES.unavailable}</span>
-        </p>
+        </FieldError>
       )}
     </form>
   );

@@ -1,3 +1,4 @@
+import { Alert } from "@/components/ui/alert";
 import { Icon } from "@/components/ui/icon";
 import { AUTH_ERRORS, AUTH_NOTICES, authMessage } from "@/lib/auth/messages";
 
@@ -17,12 +18,9 @@ export function AuthStatus({ error, notice }: { error?: unknown; notice?: unknow
 /** A notice (role="status") or error (role="alert") block in member tokens. */
 export function StatusBlock({ kind, children }: { kind: "status" | "alert"; children: React.ReactNode }) {
   return (
-    <p
-      role={kind}
-      className={`notice flex gap-3 ${kind === "alert" ? "border-l-2 border-(--m-error) text-(--m-error)" : ""}`}
-    >
-      <Icon name={kind === "alert" ? "error" : "info"} className="mt-0.5 shrink-0" />
+    <Alert role={kind} variant={kind === "alert" ? "destructive" : "notice"}>
+      <Icon name={kind === "alert" ? "error" : "info"} />
       <span>{children}</span>
-    </p>
+    </Alert>
   );
 }

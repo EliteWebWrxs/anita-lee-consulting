@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first, then WebP (docs/design-spec.md 3.1).
     formats: ["image/avif", "image/webp"],
+    // One quality for every image: 85 keeps faces and text crisp on 2x screens
+    // (75, the default, looked soft). Any `quality` prop is coerced to this.
+    qualities: [85],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   async headers() {

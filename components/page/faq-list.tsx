@@ -20,12 +20,12 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <div className="border-t border-line">
       {items.map((faq) => (
-        <details key={faq.question} className="faq group border-b border-line">
+        <details key={faq.question} className="group border-b border-line">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-h4 font-semibold group-open:text-teal [&::-webkit-details-marker]:hidden">
             <span>
               <ContentText text={faq.question} />
             </span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" className="faq-icon shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" className="transition-transform duration-200 ease-standard group-open:rotate-45 motion-reduce:transition-none shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75">
               <path d="M12 5v14M5 12h14" />
             </svg>
           </summary>

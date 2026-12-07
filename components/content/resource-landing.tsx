@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
+import { Seal } from "@/components/rings/seal";
 import { ArrowLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { isRenderable } from "@/lib/content/needed";
@@ -45,8 +46,19 @@ export function ResourceLanding({ resource, copy }: { resource: FreeResource | n
         {resource?.image ? (
           <SanityImage image={resource.image} priority sizes="280px" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center bg-paper p-4">
-            <ContentText text={copy.coverNeeded} />
+          // Until the designed cover exists: a typographic cover from the page's own title and the seal.
+          <div className="flex h-full flex-col justify-between bg-paper p-6 text-ink shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+            <div>
+              <p className="eyebrow text-brass-ink">{copy.eyebrow}</p>
+              <p className="mt-3 font-serif text-[1.625rem] leading-[1.1] font-semibold text-balance">{heading}</p>
+            </div>
+            <div className="flex items-end justify-between gap-3">
+              <p className="arc-label text-[0.625rem] text-teal">Align · Build · Create</p>
+              <Seal size={56} alt="" />
+            </div>
+            <div className="absolute inset-x-0 -bottom-10">
+              <ContentText text={copy.coverNeeded} />
+            </div>
           </div>
         )}
       </div>
@@ -177,14 +189,19 @@ export function ToolLanding({
   return (
     <>
       <section className="room pb-10">
-        <div className={`wrap ${max}`}>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold">{heading}</h1>
-          <div className="mt-4 max-w-[60ch]">{intro}</div>
+        {/* Full-width wrap, width limited inside it: content lines up with the top bar's left edge. */}
+        <div className="wrap">
+          <div className={max}>
+            <p className="eyebrow">{eyebrow}</p>
+            <h1 className="mt-2 max-w-[22ch] text-h1 font-semibold">{heading}</h1>
+            <div className="mt-4 max-w-[60ch]">{intro}</div>
+          </div>
         </div>
       </section>
       <section data-tone="mist" className="room">
-        <div className={`wrap ${max}`}>{children}</div>
+        <div className="wrap">
+          <div className={max}>{children}</div>
+        </div>
       </section>
     </>
   );

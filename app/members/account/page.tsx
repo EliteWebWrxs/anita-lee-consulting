@@ -11,6 +11,8 @@ import { readMemberPrefs } from "@/lib/members/prefs-server";
 import { memberRoutes } from "@/lib/routes";
 import { privateMetadata } from "@/lib/seo/metadata";
 import { openBillingPortal, updateDisplayName } from "./actions";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export const metadata = privateMetadata(ACCOUNT_COPY.title);
 
@@ -46,10 +48,10 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
             {query.notice === "profile-error" && <StatusBlock kind="alert">{ACCOUNT_COPY.name.failed}</StatusBlock>}
             <form action={updateDisplayName} className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end">
               <div className="flex-1">
-                <label htmlFor="displayName" className="field-label">
+                <Label htmlFor="displayName">
                   {ACCOUNT_COPY.name.label}
-                </label>
-                <input id="displayName" name="displayName" maxLength={80} defaultValue={profile?.display_name ?? ""} autoComplete="name" className="field mt-3" />
+                </Label>
+                <Input id="displayName" name="displayName" maxLength={80} defaultValue={profile?.display_name ?? ""} autoComplete="name" className="mt-3" />
               </div>
               <SubmitButton variant="secondary" pendingLabel={LESSON_COPY.saving} className="w-full sm:w-auto">
                 {ACCOUNT_COPY.name.save}

@@ -5,13 +5,14 @@ import { ContentText } from "@/components/content/needed";
 import { SignupForm } from "@/components/forms/signup-form";
 import { SegmentedRing } from "@/components/rings/segmented-ring";
 import { StageRing } from "@/components/rings/stage-ring";
-import { ArrowLink, Button, ButtonLink } from "@/components/ui/button";
+import { ArrowLink, Button, ButtonLink, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { isRenderable } from "@/lib/content/needed";
 import { QUESTION_TEXT, QUIZ } from "@/lib/pages/quiz";
 import { track } from "@/lib/analytics/events";
 import { DIMENSIONS, QUESTIONS, QUIZ_ID, STAGE_THRESHOLDS_PERCENT, type QuizResult } from "@/lib/tools/readiness-quiz";
 import { runQuiz, type QuizState } from "./quiz-actions";
+import { FieldError } from "@/components/ui/label";
 
 const TOTAL = QUESTIONS.length;
 const noop = () => () => {};
@@ -92,7 +93,7 @@ export function ReadinessQuiz() {
               <SegmentedRing n={TOTAL} done={index} current={index} size={56} />
               <p className="flex-1 text-ui font-semibold">{QUIZ.progress(index + 1, TOTAL)}</p>
               {enhanced && index > 0 && (
-                <button type="button" onClick={() => goTo(index - 1)} className="btn btn-text">
+                <button type="button" onClick={() => goTo(index - 1)} className={buttonClass({ variant: "text" })}>
                   {QUIZ.back}
                 </button>
               )}
@@ -108,14 +109,14 @@ export function ReadinessQuiz() {
             </legend>
             <div className="clear-both pt-1">
               {invalid && (
-                <p id={`${question.id}-error`} className="field-error mt-3">
+                <FieldError id={`${question.id}-error`} className="mt-3">
                   <Icon name="error" size={16} className="mt-0.5" />
                   <span>{QUIZ.chooseOne}</span>
-                </p>
+                </FieldError>
               )}
               <div className={`mt-5 flex flex-col gap-3 ${invalid ? "border-l-2 border-danger pl-3" : ""}`}>
                 {question.options.map((option) => (
-                  <label key={option.id} className="quiz-option flex min-h-14 cursor-pointer items-center gap-3 border-[1.5px] border-ink-muted bg-white px-4 py-3">
+                  <label key={option.id} className="flex min-h-14 cursor-pointer items-center gap-3 border-[1.5px] border-ink-muted bg-white px-4 py-3 has-checked:border-2 has-checked:border-teal has-checked:bg-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal">
                     <input
                       type="radio"
                       name={question.id}
@@ -140,10 +141,10 @@ export function ReadinessQuiz() {
         );
       })}
       {(!enhanced || step === TOTAL - 1) && shown.status === "invalid" && !missing && (
-        <p role="alert" className="field-error mb-4">
+        <FieldError role="alert" className="mb-4">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{QUIZ.chooseOne}</span>
-        </p>
+        </FieldError>
       )}
       <Button type="submit" size="lg" loading={pending} loadingLabel={QUIZ.scoring} className="mt-8 w-full sm:w-auto">
         {!enhanced || step === TOTAL - 1 ? QUIZ.seeResult : QUIZ.next}
@@ -282,7 +283,7 @@ function QuizResultView({
         />
       </div>
 
-      <button type="button" onClick={onRetake} className="btn btn-text mt-8">
+      <button type="button" onClick={onRetake} className={buttonClass({ variant: "text", className: "mt-8" })}>
         {QUIZ.result.retake}
       </button>
     </div>

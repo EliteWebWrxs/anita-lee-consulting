@@ -171,13 +171,13 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
           {course.modules?.length ? (
             <div className="mt-8 border-t border-line">
               {course.modules.map((m, i) => (
-                <details key={m._id} className="faq group border-b border-line">
+                <details key={m._id} className="group border-b border-line">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-h4 font-semibold group-open:text-teal [&::-webkit-details-marker]:hidden">
                     <span>
                       <span className="mr-3 font-serif text-brass-ink">{String(i + 1).padStart(2, "0")}</span>
                       {m.title}
                     </span>
-                    <Icon name="plus" className="faq-icon" />
+                    <Icon name="plus" className="transition-transform duration-200 ease-standard group-open:rotate-45 motion-reduce:transition-none" />
                   </summary>
                   <div className="pb-6">
                     {m.summary && <p className="max-w-[60ch]">{m.summary}</p>}

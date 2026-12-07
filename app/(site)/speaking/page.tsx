@@ -6,7 +6,7 @@ import { RoomRows } from "@/components/page/room-rows";
 import { TestimonialList } from "@/components/page/testimonial-list";
 import { YouTubeFacade } from "@/components/page/youtube-facade";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ArrowLink } from "@/components/ui/button";
+import { ArrowLink, buttonClass } from "@/components/ui/button";
 import { isRenderable, isSlotRenderable } from "@/lib/content/needed";
 import { COACH_VIDEO } from "@/lib/pages/consulting";
 import { SPEAKING } from "@/lib/pages/speaking";
@@ -51,7 +51,7 @@ export default function SpeakingPage() {
               </div>
             )}
             <p className="mt-5 max-w-[54ch] text-fog">{hero.subhead}</p>
-            <a href={hero.primary.href} className="btn btn-primary btn-lg mt-8 w-full sm:w-auto">
+            <a href={hero.primary.href} className={buttonClass({ size: "lg", className: "mt-8 w-full sm:w-auto" })}>
               {hero.primary.label}
             </a>
             {isRenderable(hero.oneSheet) && (
@@ -143,10 +143,10 @@ export default function SpeakingPage() {
           </div>
           <div className="col-span-4 mt-10 flex flex-col gap-4 md:col-span-8 lg:col-span-6 lg:col-start-7 lg:mt-0">
             <div className="relative aspect-[3/2] w-full max-w-[640px]">
-              <Image src="/images/brunch-audience.jpg" alt={event.audienceAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[45%_62%]" />
+              <Image src="/images/brunch-audience.jpg" alt={event.audienceAlt} fill sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-[3/2] w-full max-w-[560px]">
-              <Image src="/images/anita-speaking-qa.jpg" alt={event.qaAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[63%_37%]" />
+              <Image src="/images/anita-speaking-qa.jpg" alt={event.qaAlt} fill sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw" className="object-cover object-[63%_37%]" />
             </div>
           </div>
         </div>

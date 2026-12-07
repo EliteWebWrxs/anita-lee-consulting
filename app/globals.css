@@ -87,6 +87,32 @@
   --color-eyebrow: var(--tone-eyebrow);
   --color-rule: var(--tone-line);
   --color-danger: var(--tone-error);
+
+  /* shadcn/ui semantic colours, bridged to the room tones so every shadcn
+     component follows paper, mist and deep-teal rooms and the member theme. */
+  --color-background: var(--tone-bg);
+  --color-foreground: var(--tone-fg);
+  --color-card: var(--tone-surface);
+  --color-card-foreground: var(--tone-fg);
+  --color-popover: var(--tone-surface);
+  --color-popover-foreground: var(--tone-fg);
+  --color-primary: var(--tone-primary-bg);
+  --color-primary-foreground: var(--tone-primary-fg);
+  --color-secondary: var(--tone-tint);
+  --color-secondary-foreground: var(--tone-fg);
+  --color-muted: var(--tone-tint);
+  --color-muted-foreground: var(--tone-fg-muted);
+  --color-accent: var(--tone-tint);
+  --color-accent-foreground: var(--tone-fg);
+  --color-destructive: var(--tone-error);
+  --color-border: var(--tone-line);
+  --color-input: var(--tone-field-border);
+  --color-ring: var(--tone-focus);
+  /* Square corners everywhere except pills (1.6). */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 }
 
 :root {
@@ -346,300 +372,108 @@
     color: var(--color-ink);
   }
 
-  /* Inline body links (4.4) */
-  .prose-links a,
-  a.inline-link {
-    color: var(--tone-link);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-  .prose-links a:hover,
-  a.inline-link:hover {
+}
+
+/* =============================================================================
+   Layout and type utilities (Tailwind v4 @utility, so variants such as lg:
+   and hover: work). Interactive components (Button, Input, Chip, Alert …)
+   are shadcn/ui components in components/ui and carry their own classes.
+   ========================================================================== */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+@utility room {
+  padding-block: var(--section-y);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--tone-eyebrow);
+}
+
+@utility arc-label {
+  font-family: var(--font-serif);
+  font-size: var(--text-arc);
+  line-height: var(--text-arc--line-height);
+  letter-spacing: var(--text-arc--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@utility serif-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Inline body link (4.4). */
+@utility inline-link {
+  color: var(--tone-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  &:hover {
     text-decoration-thickness: 2px;
   }
 }
 
-/* =============================================================================
-   Components
-   ========================================================================== */
-@layer components {
-  .wrap {
-    margin-inline: auto;
-    width: 100%;
-    max-width: calc(var(--container) + 2 * var(--gutter));
-    padding-inline: var(--gutter);
-  }
-
-  .room {
-    padding-block: var(--section-y);
-  }
-
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: var(--text-eyebrow);
-    line-height: var(--text-eyebrow--line-height);
-    letter-spacing: var(--text-eyebrow--letter-spacing);
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--tone-eyebrow);
-  }
-
-  .arc-label {
-    font-family: var(--font-serif);
-    font-size: var(--text-arc);
-    line-height: var(--text-arc--line-height);
-    letter-spacing: var(--text-arc--letter-spacing);
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  .serif-italic {
-    font-family: var(--font-serif-italic);
-    font-style: italic;
-    font-weight: 400;
-  }
-
-  .skip-link {
-    position: absolute;
-    left: 1rem;
-    top: 0.75rem;
-    z-index: var(--z-skip);
-    transform: translateY(-200%);
-    border-radius: var(--radius-pill);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    padding: 0.75rem 1.25rem;
-    font-weight: 600;
-    font-size: var(--text-ui);
-  }
-  .skip-link:focus-visible,
-  .skip-link:focus {
-    transform: none;
-    outline: 2px solid var(--color-teal);
-    outline-offset: 2px;
-  }
-
-  /* --- Buttons (4.3) -------------------------------------------------- */
-  .btn {
-    --btn-h: 3rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: var(--btn-h);
-    padding-inline: 1.625rem;
-    border-radius: var(--radius-pill);
-    border: 1.5px solid transparent;
-    font-family: var(--font-sans);
-    font-size: var(--text-ui);
-    line-height: var(--text-ui--line-height);
-    letter-spacing: var(--text-ui--letter-spacing);
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      background-color var(--d-fast) var(--e-standard),
-      border-color var(--d-fast) var(--e-standard),
-      color var(--d-fast) var(--e-standard);
-  }
-  .btn:active:not([aria-disabled="true"]):not(:disabled) {
-    transform: translateY(1px);
-  }
-  .btn-lg {
-    --btn-h: 3.5rem;
-  }
-  .btn-primary {
-    background-color: var(--tone-primary-bg);
-    color: var(--tone-primary-fg);
-  }
-  .btn-primary:hover {
-    background-color: var(--tone-primary-hover);
-  }
-  .btn-secondary {
-    border-color: var(--tone-secondary-border);
-    color: var(--tone-secondary-fg);
-    background-color: transparent;
-  }
-  .btn-secondary:hover {
-    background-color: var(--tone-tint);
-  }
-  .btn-text {
-    min-height: 3rem;
-    padding-inline: 0;
+/* Links inside rich text. */
+@utility prose-links {
+  & a {
     color: var(--tone-link);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
   }
-  .btn-text:hover {
+  & a:hover {
     text-decoration-thickness: 2px;
   }
-  .btn:disabled,
-  .btn[aria-disabled="true"] {
-    background-color: var(--color-line);
-    border-color: var(--color-line);
-    color: var(--color-ink-muted);
-    cursor: not-allowed;
-  }
-  .btn[aria-busy="true"] {
-    cursor: progress;
-  }
+}
 
-  /* Standalone link with arrow (4.4) */
-  .arrow-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3rem;
-    gap: 0.375rem;
-    font-size: var(--text-ui);
-    font-weight: 600;
-    color: var(--tone-link);
-    text-decoration: none;
-  }
-  .arrow-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.25em;
-  }
-  .arrow-link .arrow {
-    display: inline-block;
-    transition: transform var(--d-fast) var(--e-standard);
-  }
-  .arrow-link:hover .arrow {
-    transform: translateX(3px);
-  }
-
-  /* --- Form fields (4.5) ---------------------------------------------- */
-  .field-label {
-    display: block;
-    font-size: var(--text-ui);
-    line-height: var(--text-ui--line-height);
-    font-weight: 600;
-    color: var(--tone-fg);
-  }
-  .field-help {
-    font-size: var(--text-small);
-    color: var(--tone-fg-muted);
-  }
-  .field {
-    display: block;
-    width: 100%;
-    min-height: 3.5rem;
-    padding-inline: 1rem;
-    border: 1.5px solid var(--tone-field-border);
-    border-radius: 0;
-    background-color: var(--color-white);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.4;
-    transition: border-color var(--d-fast) var(--e-standard);
-  }
-  [data-area="members"] .field {
-    background-color: var(--m-surface);
-    color: var(--m-text);
-  }
-  .field:hover {
-    border-color: var(--tone-field-hover);
-  }
-  .field:focus-visible,
-  .field:focus {
-    border-color: var(--tone-focus);
-    outline: 2px solid var(--tone-focus);
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: var(--z-skip);
+  transform: translateY(-200%);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: var(--text-ui);
+  &:focus,
+  &:focus-visible {
+    transform: none;
+    outline: 2px solid var(--color-teal);
     outline-offset: 2px;
   }
-  .field[aria-invalid="true"] {
-    border: 2px solid var(--tone-error);
-  }
-  .field:disabled {
-    background-color: var(--color-paper);
-    color: var(--color-ink-muted);
-    border-color: var(--color-line);
-  }
-  select.field {
-    appearance: none;
-    padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23221825' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-  }
-  .field-error {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.375rem;
-    font-size: var(--text-small);
-    font-weight: 600;
-    color: var(--tone-error);
-  }
+}
 
-  /* --- Chips (4.6): radio group styled as pills ----------------------- */
-  .chip {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding-inline: 1.25rem;
-    border-radius: var(--radius-pill);
-    border: 1.5px solid var(--tone-fg-muted);
-    color: var(--tone-fg);
-    font-size: var(--text-ui);
-    font-weight: 600;
-    cursor: pointer;
-    user-select: none;
-    transition:
-      background-color var(--d-fast) var(--e-standard),
-      border-color var(--d-fast) var(--e-standard);
-  }
-  [data-tone="dark"] .chip {
-    border-color: var(--color-fog);
-  }
-  .chip:hover {
-    border-color: var(--tone-fg);
-    background-color: var(--tone-tint);
-  }
-  .chip .chip-check {
-    display: none;
-  }
-  .chip:has(input:checked) {
-    background-color: var(--tone-chip-checked-bg);
-    border-color: var(--tone-chip-checked-bg);
-    color: var(--tone-chip-checked-fg);
-  }
-  .chip:has(input:checked) .chip-check {
+/* [NEEDED] slot, development and review builds only (see components/content/needed.tsx). */
+@utility needed {
+  display: block;
+  border: 1.5px dashed var(--tone-fg-muted);
+  padding: 0.5rem 0.75rem;
+  color: var(--tone-fg-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
+  &:is(span) {
     display: inline-block;
-  }
-  .chip:has(input:focus-visible) {
-    outline: 2px solid var(--tone-focus);
-    outline-offset: 2px;
-  }
-
-  /* --- [NEEDED] slot (development only) ------------------------------- */
-  .needed {
-    display: block;
-    border: 1.5px dashed var(--tone-fg-muted);
-    padding: 0.5rem 0.75rem;
-    color: var(--tone-fg-muted);
-    font-family: var(--font-sans);
-    font-size: var(--text-small);
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    line-height: 1.4;
-  }
-  span.needed {
-    display: inline-block;
-  }
-
-  /* --- Notices -------------------------------------------------------- */
-  .notice {
-    background-color: var(--color-notice);
-    color: var(--color-ink);
-    padding: 1rem 1.25rem;
   }
 }
 
@@ -728,7 +562,8 @@
   height: 100%;
   pointer-events: none;
 }
-.mirror-trace circle {
+.mirror-trace circle,
+.mirror-trace path {
   fill: none;
   stroke: var(--color-brass);
 }
@@ -953,9 +788,6 @@
   .ring-spinner {
     animation: none;
   }
-  .arrow-link:hover .arrow {
-    transform: none;
-  }
 }
 
 /* =============================================================================
@@ -1029,12 +861,6 @@
 /* Lesson routes: the action bar's own spacer replaces the tab bar padding. */
 .member-shell main:has(.lesson-page) {
   padding-bottom: 0;
-}
-
-.offline-banner {
-  background-color: var(--m-notice);
-  color: var(--m-text);
-  border-left: 4px solid var(--m-notice-rule);
 }
 
 .lesson-prose {
@@ -1114,14 +940,6 @@
 /* =============================================================================
    Phase 4 page parts
    ========================================================================== */
-/* FAQ plus turns to × (4.9); instant under reduced motion via --d-fast. */
-.faq-icon {
-  transition: transform var(--d-fast) var(--e-standard);
-}
-.faq[open] .faq-icon {
-  transform: rotate(45deg);
-}
-
 /* Inquiry form: "City and state" only while Location = In person (4.5). Without :has it stays visible. */
 .inquiry-form:not(:has(select[name="location"] option[value="In person"]:checked)) [data-show-when="location=In person"] {
   display: none;
@@ -1187,37 +1005,6 @@
   color: var(--color-ink-muted);
 }
 
-/* Member-area notices follow the theme; code entry is one large tabular input (design-spec 6.1, 6.2). */
-[data-area="members"] .notice {
-  background-color: var(--m-notice);
-  color: var(--m-text);
-}
-[data-area="members"][data-theme="dark"] .notice {
-  border-left: 4px solid var(--m-accent);
-}
-.code-input {
-  min-height: 4rem;
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  letter-spacing: 0.5em;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-@keyframes skeleton-pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
-.skeleton {
-  background-color: var(--m-line);
-  animation: skeleton-pulse 1.2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
-  }
-}
-
 /* Calculator provider pay: hourly / percent fields only for their option (4.14). Without :has they stay visible. */
 @supports selector(:has(*)) {
   .calc-provider [data-show-for] {
@@ -1229,15 +1016,6 @@
   }
 }
 
-/* Quiz answers (4.15): selected = 2 px teal border + paper fill; question change crossfades. */
-.quiz-option:has(input:checked) {
-  border: 2px solid var(--color-teal);
-  background-color: var(--color-paper);
-}
-.quiz-option:has(input:focus-visible) {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
-}
 .quiz-step:not([hidden]) {
   animation: fade-in 180ms var(--e-standard);
 }
