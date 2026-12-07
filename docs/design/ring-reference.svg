@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Georgia, serif" font-size="11">
+  <!--
+    Reference drawing for docs/design-spec.md section 2 (ring system). Not a production asset.
+    Every ring uses the same geometry: viewBox 0 0 120 120, centre (60,60), main radius r = 52,
+    circumference C = 2 * PI * 52 = 326.73. Rings start at 12 o'clock: transform="rotate(-90 60 60)".
+  -->
+  <rect width="760" height="300" fill="#F5F3F1"/>
+
+  <!-- 1. ProgressRing at 65% -->
+  <g transform="translate(20 20)">
+    <svg viewBox="0 0 120 120" width="140" height="140">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#D9D3CE" stroke-width="2"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#236672" stroke-width="5"
+              stroke-dasharray="326.73 326.73" stroke-dashoffset="114.36" transform="rotate(-90 60 60)"/>
+    </svg>
+    <text x="0" y="165" fill="#221825">ProgressRing value=65</text>
+    <text x="0" y="180" fill="#5E5459">offset = C x (1 - 0.65) = 114.36</text>
+  </g>
+
+  <!-- 2. ProgressRing complete: closed ring plus the seal's two dots at 3 and 9 o'clock -->
+  <g transform="translate(200 20)">
+    <svg viewBox="0 0 120 120" width="140" height="140">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#236672" stroke-width="5"/>
+      <circle cx="8" cy="60" r="4" fill="#236672"/>
+      <circle cx="112" cy="60" r="4" fill="#236672"/>
+    </svg>
+    <text x="0" y="165" fill="#221825">value=100 (complete)</text>
+    <text x="0" y="180" fill="#5E5459">dots at (8,60) and (112,60)</text>
+  </g>
+
+  <!-- 3. Challenge: five points on deep teal, three reached -->
+  <g transform="translate(380 20)">
+    <rect width="140" height="140" fill="#173F47"/>
+    <svg viewBox="0 0 120 120" width="140" height="140">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#8BA6B1" stroke-width="1.5"/>
+      <!-- fill to point 3 of 5: arc covers 2/4... drawn as value 40 (2 of 5 gaps) -->
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#C9A15A" stroke-width="3"
+              stroke-dasharray="326.73 326.73" stroke-dashoffset="196.04" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="8" r="6" fill="#C9A15A"/>
+      <circle cx="109.46" cy="43.93" r="6" fill="#C9A15A"/>
+      <circle cx="90.57" cy="102.07" r="6" fill="#C9A15A"/>
+      <circle cx="29.43" cy="102.07" r="6" fill="#173F47" stroke="#C9A15A" stroke-width="1.5"/>
+      <circle cx="10.54" cy="43.93" r="6" fill="#173F47" stroke="#C9A15A" stroke-width="1.5"/>
+    </svg>
+    <text x="0" y="165" fill="#221825">ChallengeRing (5 points)</text>
+    <text x="0" y="180" fill="#5E5459">angles -90 + i x 72 deg</text>
+  </g>
+
+  <!-- 4. SegmentedRing: 11 quiz segments, 3 done, 1 current -->
+  <g transform="translate(560 20)">
+    <svg viewBox="0 0 120 120" width="140" height="140">
+      <!-- C/11 = 29.70; gap 2; seg = 27.70; offset_i = -(i * 29.70 + 1) -->
+      <g fill="none" stroke-width="5" transform="rotate(-90 60 60)">
+        <circle cx="60" cy="60" r="52" stroke="#236672" stroke-dasharray="27.70 299.03" stroke-dashoffset="-1"/>
+        <circle cx="60" cy="60" r="52" stroke="#236672" stroke-dasharray="27.70 299.03" stroke-dashoffset="-30.70"/>
+        <circle cx="60" cy="60" r="52" stroke="#236672" stroke-dasharray="27.70 299.03" stroke-dashoffset="-60.40"/>
+        <circle cx="60" cy="60" r="52" stroke="#236672" stroke-opacity="0.45" stroke-dasharray="27.70 299.03" stroke-dashoffset="-90.10"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-119.80"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-149.50"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-179.20"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-208.90"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-238.60"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-268.30"/>
+        <circle cx="60" cy="60" r="52" stroke="#D9D3CE" stroke-width="2" stroke-dasharray="27.70 299.03" stroke-dashoffset="-298.00"/>
+      </g>
+    </svg>
+    <text x="0" y="165" fill="#221825">SegmentedRing n=11 (quiz)</text>
+    <text x="0" y="180" fill="#5E5459">done / current (45%) / to do</text>
+  </g>
+
+  <!-- 5. Aligned seal frame: outer teal r56, brass ABC arcs r48, ink r40 -->
+  <g transform="translate(20 200)">
+    <text x="0" y="0" fill="#221825">Aligned state (AlignRings end = seal frame). Outer teal r=56 w6, brass arcs r=48 w1.5 (3 arcs, start -210 deg), ink r=40 w1.5, dots at r=48 on 3 and 9 o'clock.</text>
+  </g>
+</svg>
