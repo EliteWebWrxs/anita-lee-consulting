@@ -809,12 +809,15 @@
   .home-hero {
     --room-h: clamp(640px, 100svh - 72px, 880px);
     --photo-w: calc(var(--room-h) * 0.75);
+    /* Full bleed up to a 90rem frame; on wider screens the photo stays with
+       the content instead of drifting to the window edge. */
+    --photo-right: max(0px, (100vw - 90rem) / 2);
     min-height: var(--room-h);
   }
   .home-hero .hero-photo {
     position: absolute;
     top: 0;
-    right: 0;
+    right: var(--photo-right);
     width: var(--photo-w);
     height: var(--room-h);
     max-width: none;
@@ -822,7 +825,7 @@
     aspect-ratio: auto;
   }
   .home-hero .hero-text {
-    width: min(38rem, calc(100vw - var(--photo-w) - 40px - max(var(--gutter), (100vw - var(--container)) / 2)));
+    width: min(38rem, calc(100vw - var(--photo-w) - var(--photo-right) - 40px - max(var(--gutter), (100vw - var(--container)) / 2)));
   }
 }
 
