@@ -16,6 +16,7 @@ export const NOINDEX_PATH_PREFIXES = [
   "/claim",
   "/thanks",
   "/api/members",
+  "/dev",
 ] as const;
 
 /**

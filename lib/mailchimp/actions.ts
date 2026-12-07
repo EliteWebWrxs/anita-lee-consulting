@@ -30,5 +30,5 @@ export async function subscribe(_prev: SignupState, form: FormData): Promise<Sig
     const ok = result.status === "done";
     redirect(ok ? routes.thanks(result.resourceSlug) : `${routes.thanks(result.resourceSlug)}?list=retry`);
   }
-  return { status: result.status, message: result.message, errors: result.errors };
+  return { status: result.status, message: result.message, errors: result.errors, reason: result.reason };
 }

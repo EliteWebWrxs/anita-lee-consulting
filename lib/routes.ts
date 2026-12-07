@@ -32,6 +32,7 @@ export const memberRoutes = {
   resetPasswordUpdate: () => "/reset-password/update",
   authCallback: () => "/auth/callback",
   dashboard: () => "/members",
+  courses: () => "/members/courses",
   course: (courseSlug: string) => `/members/courses/${courseSlug}`,
   lesson: (courseSlug: string, lessonSlug: string) => `/members/courses/${courseSlug}/${lessonSlug}`,
   account: () => "/members/account",

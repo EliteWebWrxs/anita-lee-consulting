@@ -12,7 +12,13 @@ import { isFormLocation, isInterest, isLeadSource, isQuizStage, signupTags } fro
  * in headers, Sanity and redirects.
  */
 export type SignupStatus = "idle" | "invalid" | "done" | "not-configured" | "error" | "blocked";
-export type SignupState = { status: SignupStatus; message?: string; errors?: { email?: string } };
+export type SignupState = {
+  status: SignupStatus;
+  message?: string;
+  errors?: { email?: string };
+  /** Why a "blocked" result was blocked, so the form can show the matching content message. */
+  reason?: "rate_limited" | "spam_check";
+};
 
 export type SignupDeps = {
   ip: string | null;
@@ -44,6 +50,7 @@ export async function handleSignup(form: FormData, deps: SignupDeps): Promise<Si
     return {
       ...base,
       status: "blocked",
+      reason: spam.reason === "rate_limited" ? "rate_limited" : "spam_check",
       message: spam.reason === "rate_limited" ? "Too many attempts. Please wait a few minutes." : "Please complete the spam check and try again.",
     };
   }

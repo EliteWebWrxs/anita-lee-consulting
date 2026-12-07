@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
     authInterrupts: true,
   },
   images: {
+    // AVIF first, then WebP (docs/design-spec.md 3.1).
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   async headers() {

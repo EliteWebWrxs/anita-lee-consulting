@@ -1,1 +1,1090 @@
 @import "tailwindcss";
+
+/* =============================================================================
+   Design tokens: docs/design-spec.md section 1 (Direction B, Full Circle).
+   Raw palette and scale live in @theme (Tailwind utilities). Context tokens
+   (--tone-*) flip per room: light (default), dark rooms ([data-tone="dark"])
+   and the member area ([data-area="members"], light or night).
+   ========================================================================== */
+
+@theme {
+  --color-paper: #f5f3f1;
+  --color-white: #ffffff;
+  --color-mist: #e3ecee;
+  --color-ink: #221825;
+  --color-ink-muted: #5e5459;
+  --color-line: #d9d3ce;
+  --color-teal: #236672;
+  --color-teal-hover: #1b525c;
+  --color-teal-deep: #173f47;
+  --color-brass: #c9a15a;
+  --color-brass-hover: #d8b46e;
+  --color-brass-ink: #7a5818;
+  --color-aqua: #7fd9e4;
+  --color-fog: #c3d3d7;
+  --color-slate: #8ba6b1;
+  --color-error: #a3361f;
+  --color-error-on-dark: #f2a58e;
+  --color-notice: #f4ebd9;
+
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type scale (1.4), fluid 360 -> 1440 px */
+  --text-hero: clamp(2.125rem, 1.458rem + 2.963vw, 4.125rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.015em;
+  --text-h1: clamp(2.25rem, 1.667rem + 2.593vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(1.875rem, 1.417rem + 2.037vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.556vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.1875rem, 1.125rem + 0.278vw, 1.375rem);
+  --text-h4--line-height: 1.4;
+  --text-quote: clamp(1.5rem, 1.167rem + 1.481vw, 2.5rem);
+  --text-quote--line-height: 1.25;
+  --text-number: clamp(2.5rem, 1.917rem + 2.593vw, 4.25rem);
+  --text-number--line-height: 1;
+  --text-number--letter-spacing: -0.01em;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.65;
+  --text-sub: clamp(1.0625rem, 1.021rem + 0.185vw, 1.1875rem);
+  --text-sub--line-height: 1.5;
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.25;
+  --text-ui--letter-spacing: 0.005em;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-arc: 0.875rem;
+  --text-arc--line-height: 1.2;
+  --text-arc--letter-spacing: 0.16em;
+}
+
+/* Fonts and context colours resolve where they are used. */
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-serif-italic: var(--font-playfair-italic), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --color-bg: var(--tone-bg);
+  --color-surface: var(--tone-surface);
+  --color-fg: var(--tone-fg);
+  --color-fg-muted: var(--tone-fg-muted);
+  --color-link: var(--tone-link);
+  --color-eyebrow: var(--tone-eyebrow);
+  --color-rule: var(--tone-line);
+  --color-danger: var(--tone-error);
+}
+
+:root {
+  /* Spacing (1.5) */
+  --section-y: clamp(4rem, 3.167rem + 3.704vw, 6.5rem);
+  --gutter: clamp(1.5rem, 1.167rem + 1.481vw, 2.5rem);
+  --container: 80rem;
+  --measure: 42.5rem;
+
+  /* Shadows (1.6) */
+  --shadow-sheet: 0 -8px 32px rgba(34, 24, 37, 0.18);
+  --shadow-menu: 0 16px 48px rgba(23, 63, 71, 0.28);
+
+  /* Z-index (1.7) */
+  --z-ring: 1;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-bottombar: 50;
+  --z-popup: 60;
+  --z-consent: 70;
+  --z-dialog: 80;
+  --z-toast: 90;
+  --z-skip: 100;
+
+  /* Motion (1.8) */
+  --d-instant: 100ms;
+  --d-fast: 200ms;
+  --d-base: 300ms;
+  --d-slow: 600ms;
+  --d-trace: 900ms;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --e-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Light room context (default) */
+  --tone-bg: var(--color-paper);
+  --tone-surface: var(--color-white);
+  --tone-fg: var(--color-ink);
+  --tone-fg-muted: var(--color-ink-muted);
+  --tone-line: var(--color-line);
+  --tone-link: var(--color-teal);
+  --tone-focus: var(--color-teal);
+  --tone-eyebrow: var(--color-brass-ink);
+  --tone-error: var(--color-error);
+  --tone-primary-bg: var(--color-teal);
+  --tone-primary-fg: var(--color-white);
+  --tone-primary-hover: var(--color-teal-hover);
+  --tone-secondary-border: var(--color-teal);
+  --tone-secondary-fg: var(--color-teal);
+  --tone-tint: rgba(35, 102, 114, 0.08);
+  --tone-field-border: var(--color-ink-muted);
+  --tone-field-hover: var(--color-ink);
+  --tone-chip-checked-bg: var(--color-teal);
+  --tone-chip-checked-fg: var(--color-white);
+  --ring-track: var(--color-line);
+  --ring-fill: var(--color-teal);
+  --ring-point-empty: var(--tone-bg);
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-instant: 0.01ms;
+    --d-fast: 0.01ms;
+    --d-base: 0.01ms;
+    --d-slow: 0.01ms;
+    --d-trace: 0.01ms;
+  }
+}
+
+/* Dark rooms: deep teal (1.3, "Deep-teal rooms") */
+[data-tone="dark"] {
+  --tone-bg: var(--color-teal-deep);
+  --tone-surface: var(--color-teal-deep);
+  --tone-fg: var(--color-paper);
+  --tone-fg-muted: var(--color-fog);
+  --tone-line: rgba(195, 211, 215, 0.3);
+  --tone-link: var(--color-aqua);
+  --tone-focus: var(--color-aqua);
+  --tone-eyebrow: var(--color-brass);
+  --tone-error: var(--color-error-on-dark);
+  --tone-primary-bg: var(--color-brass);
+  --tone-primary-fg: var(--color-ink);
+  --tone-primary-hover: var(--color-brass-hover);
+  --tone-secondary-border: var(--color-fog);
+  --tone-secondary-fg: var(--color-paper);
+  --tone-tint: rgba(245, 243, 241, 0.08);
+  --tone-field-border: var(--color-ink-muted);
+  --tone-field-hover: var(--color-ink);
+  --tone-chip-checked-bg: var(--color-brass);
+  --tone-chip-checked-fg: var(--color-ink);
+  --ring-track: var(--color-slate);
+  --ring-fill: var(--color-brass);
+  --ring-point-empty: var(--color-teal-deep);
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+/* Light paper and mist rooms inside other contexts */
+[data-tone="paper"] {
+  --tone-bg: var(--color-paper);
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+[data-tone="mist"] {
+  --tone-bg: var(--color-mist);
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+/* =============================================================================
+   Member area (1.2). Light by default, night via data-theme or the system.
+   ========================================================================== */
+[data-area="members"] {
+  --m-bg: #f5f3f1;
+  --m-surface: #ffffff;
+  --m-text: #221825;
+  --m-text-muted: #5e5459;
+  --m-border: #5e5459;
+  --m-line: #d9d3ce;
+  --m-primary: #236672;
+  --m-primary-hover: #1b525c;
+  --m-on-primary: #ffffff;
+  --m-accent: #7a5818;
+  --m-error: #a3361f;
+  --m-focus: #236672;
+  --m-video-bg: #111a1d;
+  --m-notice: #f4ebd9;
+  --m-sheet-shadow: var(--shadow-sheet);
+  --m-sheet-border: transparent;
+  --m-image-filter: none;
+}
+
+[data-area="members"][data-theme="dark"] {
+  --m-bg: #111a1d;
+  --m-surface: #1b2629;
+  --m-text: #e8e4df;
+  --m-text-muted: #a9b4b7;
+  --m-border: #6b7b80;
+  --m-line: #2c3a3e;
+  --m-primary: #7fd9e4;
+  --m-primary-hover: #a6e6ee;
+  --m-on-primary: #111a1d;
+  --m-accent: #c9a15a;
+  --m-error: #f2a58e;
+  --m-focus: #7fd9e4;
+  --m-video-bg: #000000;
+  --m-notice: #1b2629;
+  --m-sheet-shadow: none;
+  --m-sheet-border: #2c3a3e;
+  --m-image-filter: brightness(0.9);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-area="members"][data-theme="system"] {
+    --m-bg: #111a1d;
+    --m-surface: #1b2629;
+    --m-text: #e8e4df;
+    --m-text-muted: #a9b4b7;
+    --m-border: #6b7b80;
+    --m-line: #2c3a3e;
+    --m-primary: #7fd9e4;
+    --m-primary-hover: #a6e6ee;
+    --m-on-primary: #111a1d;
+    --m-accent: #c9a15a;
+    --m-error: #f2a58e;
+    --m-focus: #7fd9e4;
+    --m-video-bg: #000000;
+    --m-notice: #1b2629;
+    --m-sheet-shadow: none;
+    --m-sheet-border: #2c3a3e;
+    --m-image-filter: brightness(0.9);
+    color-scheme: dark;
+  }
+}
+
+[data-area="members"] {
+  --tone-bg: var(--m-bg);
+  --tone-surface: var(--m-surface);
+  --tone-fg: var(--m-text);
+  --tone-fg-muted: var(--m-text-muted);
+  --tone-line: var(--m-line);
+  --tone-link: var(--m-primary);
+  --tone-focus: var(--m-focus);
+  --tone-eyebrow: var(--m-text-muted);
+  --tone-error: var(--m-error);
+  --tone-primary-bg: var(--m-primary);
+  --tone-primary-fg: var(--m-on-primary);
+  --tone-primary-hover: var(--m-primary-hover);
+  --tone-secondary-border: var(--m-primary);
+  --tone-secondary-fg: var(--m-primary);
+  --tone-tint: color-mix(in srgb, var(--m-primary) 10%, transparent);
+  --tone-field-border: var(--m-border);
+  --tone-field-hover: var(--m-text);
+  --ring-track: var(--m-line);
+  --ring-fill: var(--m-primary);
+  background-color: var(--m-bg);
+  color: var(--m-text);
+  min-height: 100dvh;
+}
+
+/* Text size: Large (1.4) scales every rem on member pages. */
+:root:has([data-area="members"][data-text-size="large"]) {
+  font-size: 112.5%;
+}
+/* Members: scroll-padding so fixed bars never hide focus (1.9). */
+:root:has([data-area="members"]) {
+  scroll-padding-bottom: 104px;
+}
+
+/* =============================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  /* Visible focus, never removed without this replacement (1.9). */
+  :focus-visible {
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-aqua);
+    color: var(--color-ink);
+  }
+
+  /* Inline body links (4.4) */
+  .prose-links a,
+  a.inline-link {
+    color: var(--tone-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .prose-links a:hover,
+  a.inline-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* =============================================================================
+   Components
+   ========================================================================== */
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .room {
+    padding-block: var(--section-y);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--tone-eyebrow);
+  }
+
+  .arc-label {
+    font-family: var(--font-serif);
+    font-size: var(--text-arc);
+    line-height: var(--text-arc--line-height);
+    letter-spacing: var(--text-arc--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .serif-italic {
+    font-family: var(--font-serif-italic);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: var(--z-skip);
+    transform: translateY(-200%);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    font-size: var(--text-ui);
+  }
+  .skip-link:focus-visible,
+  .skip-link:focus {
+    transform: none;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  /* --- Buttons (4.3) -------------------------------------------------- */
+  .btn {
+    --btn-h: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--btn-h);
+    padding-inline: 1.625rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid transparent;
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    letter-spacing: var(--text-ui--letter-spacing);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--d-fast) var(--e-standard),
+      border-color var(--d-fast) var(--e-standard),
+      color var(--d-fast) var(--e-standard);
+  }
+  .btn:active:not([aria-disabled="true"]):not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn-lg {
+    --btn-h: 3.5rem;
+  }
+  .btn-primary {
+    background-color: var(--tone-primary-bg);
+    color: var(--tone-primary-fg);
+  }
+  .btn-primary:hover {
+    background-color: var(--tone-primary-hover);
+  }
+  .btn-secondary {
+    border-color: var(--tone-secondary-border);
+    color: var(--tone-secondary-fg);
+    background-color: transparent;
+  }
+  .btn-secondary:hover {
+    background-color: var(--tone-tint);
+  }
+  .btn-text {
+    min-height: 3rem;
+    padding-inline: 0;
+    color: var(--tone-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .btn-text:hover {
+    text-decoration-thickness: 2px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    background-color: var(--color-line);
+    border-color: var(--color-line);
+    color: var(--color-ink-muted);
+    cursor: not-allowed;
+  }
+  .btn[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  /* Standalone link with arrow (4.4) */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    gap: 0.375rem;
+    font-size: var(--text-ui);
+    font-weight: 600;
+    color: var(--tone-link);
+    text-decoration: none;
+  }
+  .arrow-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+  .arrow-link .arrow {
+    display: inline-block;
+    transition: transform var(--d-fast) var(--e-standard);
+  }
+  .arrow-link:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* --- Form fields (4.5) ---------------------------------------------- */
+  .field-label {
+    display: block;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    font-weight: 600;
+    color: var(--tone-fg);
+  }
+  .field-help {
+    font-size: var(--text-small);
+    color: var(--tone-fg-muted);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding-inline: 1rem;
+    border: 1.5px solid var(--tone-field-border);
+    border-radius: 0;
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color var(--d-fast) var(--e-standard);
+  }
+  [data-area="members"] .field {
+    background-color: var(--m-surface);
+    color: var(--m-text);
+  }
+  .field:hover {
+    border-color: var(--tone-field-hover);
+  }
+  .field:focus-visible,
+  .field:focus {
+    border-color: var(--tone-focus);
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 2px;
+  }
+  .field[aria-invalid="true"] {
+    border: 2px solid var(--tone-error);
+  }
+  .field:disabled {
+    background-color: var(--color-paper);
+    color: var(--color-ink-muted);
+    border-color: var(--color-line);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23221825' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--tone-error);
+  }
+
+  /* --- Chips (4.6): radio group styled as pills ----------------------- */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--tone-fg-muted);
+    color: var(--tone-fg);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--d-fast) var(--e-standard),
+      border-color var(--d-fast) var(--e-standard);
+  }
+  [data-tone="dark"] .chip {
+    border-color: var(--color-fog);
+  }
+  .chip:hover {
+    border-color: var(--tone-fg);
+    background-color: var(--tone-tint);
+  }
+  .chip .chip-check {
+    display: none;
+  }
+  .chip:has(input:checked) {
+    background-color: var(--tone-chip-checked-bg);
+    border-color: var(--tone-chip-checked-bg);
+    color: var(--tone-chip-checked-fg);
+  }
+  .chip:has(input:checked) .chip-check {
+    display: inline-block;
+  }
+  .chip:has(input:focus-visible) {
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 2px;
+  }
+
+  /* --- [NEEDED] slot (development only) ------------------------------- */
+  .needed {
+    display: block;
+    border: 1.5px dashed var(--tone-fg-muted);
+    padding: 0.5rem 0.75rem;
+    color: var(--tone-fg-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.4;
+  }
+  span.needed {
+    display: inline-block;
+  }
+
+  /* --- Notices -------------------------------------------------------- */
+  .notice {
+    background-color: var(--color-notice);
+    color: var(--color-ink);
+    padding: 1rem 1.25rem;
+  }
+}
+
+/* =============================================================================
+   Rings (section 2). Geometry is in components/rings/geometry.ts; colours
+   and stroke widths here. Strokes are CSS pixels (non-scaling-stroke).
+   ========================================================================== */
+.ring {
+  display: block;
+  overflow: visible;
+}
+.ring-track {
+  stroke: var(--ring-track);
+  stroke-width: var(--ring-track-w, 2px);
+}
+.ring-fill {
+  stroke: var(--ring-fill);
+  stroke-width: var(--ring-fill-w, 5px);
+  transition: stroke-dashoffset var(--d-base) var(--e-out);
+}
+.ring-dot {
+  fill: var(--ring-fill);
+}
+.ring-seg-done {
+  stroke: var(--ring-fill);
+  stroke-width: 5px;
+}
+.ring-seg-current {
+  stroke: var(--ring-fill);
+  stroke-opacity: 0.45;
+  stroke-width: 5px;
+}
+.ring-seg-todo {
+  stroke: var(--ring-track);
+  stroke-width: 2px;
+}
+
+/* Challenge ring (2.4) */
+.challenge-ring .ring-track {
+  stroke-width: 1.5px;
+}
+.challenge-ring .ring-fill {
+  stroke-width: 3px;
+}
+.challenge-point {
+  fill: var(--ring-fill);
+  stroke: var(--ring-fill);
+  stroke-width: 1.5px;
+  transition: fill var(--d-base) var(--e-out);
+}
+
+/* Revenue dial, empty illustrative split (4.14) */
+.dial-seg {
+  stroke: var(--color-line);
+  stroke-width: 4px;
+}
+
+/* Mirror trace (home hero) */
+.mirror-trace {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-ring);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mirror-trace circle {
+  fill: none;
+  stroke: var(--color-brass);
+}
+.mirror-trace .trace {
+  stroke-width: 1.5px;
+}
+
+/* Alignment (2.5) */
+.align {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 1000px;
+}
+.align > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.align-l1 circle {
+  stroke: var(--color-teal);
+  stroke-width: 5px;
+}
+.align-l2 circle {
+  stroke: var(--color-brass);
+  stroke-width: 1.5px;
+  transition:
+    stroke var(--d-fast) var(--e-standard),
+    stroke-width var(--d-fast) var(--e-standard);
+}
+.align-l3 circle {
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+}
+.align-seal circle {
+  fill: var(--color-teal);
+}
+[data-active="align"] .arc-align,
+[data-active="build"] .arc-build,
+[data-active="create"] .arc-create {
+  stroke: var(--color-teal);
+  stroke-width: 4px;
+}
+.align-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+/* Loading spinner: a 90 degree arc (2.8) */
+.ring-spinner {
+  animation: ring-spin 800ms linear infinite;
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =============================================================================
+   Motion (section 7). The server HTML is always the FINAL state; these rules
+   only add motion when the visitor allows it.
+   ========================================================================== */
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: var(--trace-c);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes echo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes align-l1 {
+  from {
+    transform: rotateX(64deg) rotateZ(-14deg) translateY(-6%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes align-l2 {
+  from {
+    transform: rotateY(62deg) rotateZ(22deg) translateX(4%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes align-l3 {
+  from {
+    transform: rotateX(-52deg) rotateY(-34deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Mirror trace, desktop: on load + 400 ms, CSS only (no JS needed). */
+  @media (min-width: 64rem) {
+    .mirror-trace .trace {
+      stroke-dasharray: var(--trace-c) var(--trace-c);
+      animation: trace-draw var(--d-trace) var(--e-in-out) 400ms both;
+    }
+    .mirror-trace .echo {
+      animation: echo-in var(--d-slow) var(--e-out) 1300ms both;
+    }
+  }
+  /* Mirror trace, below lg: when the photo enters the viewport (IO hook). */
+  @media (max-width: 63.999rem) {
+    [data-motion="ready"] .mirror-trace .trace {
+      stroke-dasharray: var(--trace-c) var(--trace-c);
+      stroke-dashoffset: var(--trace-c);
+      transition: stroke-dashoffset var(--d-trace) var(--e-in-out);
+    }
+    [data-motion="ready"][data-inview] .mirror-trace .trace {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Alignment: scroll-driven where supported. */
+  @supports (animation-timeline: view()) {
+    .align-l1,
+    .align-l2,
+    .align-l3 {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+    .align-l1 {
+      animation-name: align-l1;
+    }
+    .align-l2 {
+      animation-name: align-l2;
+    }
+    .align-l3 {
+      animation-name: align-l3;
+    }
+    .align-seal {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: cover 45% cover 55%;
+    }
+  }
+  /* Alignment fallback: IntersectionObserver sets data-inview (useInView). */
+  @supports not (animation-timeline: view()) {
+    [data-motion="ready"] .align-l1,
+    [data-motion="ready"] .align-l2,
+    [data-motion="ready"] .align-l3 {
+      transition: transform var(--d-trace) var(--e-in-out);
+    }
+    [data-motion="ready"] .align-seal {
+      transition: opacity var(--d-base) var(--e-out) var(--d-trace);
+    }
+    [data-motion="ready"]:not([data-inview]) .align-l1 {
+      transform: rotateX(64deg) rotateZ(-14deg) translateY(-6%);
+    }
+    [data-motion="ready"]:not([data-inview]) .align-l2 {
+      transform: rotateY(62deg) rotateZ(22deg) translateX(4%);
+    }
+    [data-motion="ready"]:not([data-inview]) .align-l3 {
+      transform: rotateX(-52deg) rotateY(-34deg);
+    }
+    [data-motion="ready"]:not([data-inview]) .align-seal {
+      opacity: 0;
+    }
+  }
+
+  /* Challenge: points light in order, then the ring closes. One shot. */
+  [data-motion="ready"] .challenge-ring .ring-fill {
+    transition: stroke-dashoffset var(--d-slow) var(--e-out) 600ms;
+  }
+  [data-motion="ready"]:not([data-inview]) .challenge-ring .ring-fill {
+    stroke-dashoffset: var(--ring-c);
+  }
+  [data-motion="ready"]:not([data-inview]) .challenge-point {
+    fill: var(--ring-point-empty);
+  }
+  [data-motion="ready"] .challenge-point {
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  /* Stage chip reveal */
+  .chip-reveal > * {
+    animation: fade-in var(--d-fast) var(--e-standard) both;
+  }
+}
+
+/* Save-Data / reduced data: same as reduced motion for the trace and the
+   alignment (2.6). The JS hook also checks navigator.connection.saveData. */
+@media (prefers-reduced-data: reduce) {
+  .mirror-trace .trace,
+  .mirror-trace .echo,
+  .align-l1,
+  .align-l2,
+  .align-l3,
+  .align-seal {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spinner {
+    animation: none;
+  }
+  .arrow-link:hover .arrow {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   Page-level layout that utilities can't express cleanly
+   ========================================================================== */
+
+/* Signed choice: hide the cookie banner before paint (see consent.ts). */
+[data-consent] .consent-banner {
+  display: none;
+}
+
+.header-menu[open],
+.consent-settings[open] {
+  animation: fade-in var(--d-fast) var(--e-standard);
+}
+
+/* Home hero, lg+: P1 at native 3:4, anchored right, full room height (5.1). */
+@media (min-width: 64rem) {
+  .home-hero {
+    --room-h: clamp(640px, 100svh - 72px, 880px);
+    --photo-w: calc(var(--room-h) * 0.75);
+    min-height: var(--room-h);
+  }
+  .home-hero .hero-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--photo-w);
+    height: var(--room-h);
+    max-width: none;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .home-hero .hero-text {
+    width: min(38rem, calc(100vw - var(--photo-w) - 40px - max(var(--gutter), (100vw - var(--container)) / 2)));
+  }
+}
+
+/* Short, narrow phones (5.1 first-screen check): smaller subhead and top
+   padding, and the speaker strip moves into the hero after the text link. */
+@media (max-width: 374px) and (max-height: 700px) {
+  .speaker-strip {
+    display: none;
+  }
+  .home-hero .hero-text {
+    padding-top: 1rem;
+  }
+  .home-hero .hero-sub {
+    font-size: 1rem;
+  }
+  .home-hero .hero-speaker {
+    display: inline-flex;
+  }
+}
+
+/* =============================================================================
+   Member area: lesson page (6.5)
+   ========================================================================== */
+[data-area="members"] {
+  --m-notice-rule: transparent;
+}
+[data-area="members"][data-theme="dark"] {
+  --m-notice-rule: #c9a15a;
+}
+@media (prefers-color-scheme: dark) {
+  [data-area="members"][data-theme="system"] {
+    --m-notice-rule: #c9a15a;
+  }
+}
+
+/* Lesson routes: the action bar's own spacer replaces the tab bar padding. */
+.member-shell main:has(.lesson-page) {
+  padding-bottom: 0;
+}
+
+.offline-banner {
+  background-color: var(--m-notice);
+  color: var(--m-text);
+  border-left: 4px solid var(--m-notice-rule);
+}
+
+.lesson-prose {
+  max-width: 65ch;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+.lesson-prose > * + * {
+  margin-top: 1rem;
+}
+.lesson-prose h2,
+.lesson-prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lesson-prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.375rem;
+}
+.lesson-prose h3 {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+.lesson-prose ul,
+.lesson-prose ol {
+  padding-left: 1.5rem;
+}
+.lesson-prose ul {
+  list-style: disc;
+}
+.lesson-prose ol {
+  list-style: decimal;
+}
+.lesson-prose li + li {
+  margin-top: 0.5rem;
+}
+.lesson-prose li::marker {
+  color: var(--m-primary);
+}
+.lesson-prose blockquote {
+  background-color: var(--m-surface);
+  border-left: 3px solid var(--m-accent);
+  padding: 1rem 1.25rem;
+}
+.lesson-prose a {
+  color: var(--m-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.lesson-prose img {
+  width: 100%;
+  height: auto;
+  filter: var(--m-image-filter);
+}
+.lesson-prose figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  color: var(--m-text-muted);
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .check-draw path {
+    stroke-dasharray: 1;
+    animation: check-draw var(--d-fast) var(--e-out) both;
+  }
+}

@@ -40,7 +40,28 @@ export const SITE_SETTINGS_QUERY = /* groq */ `*[_id == "siteSettings"][0]{
   "defaultSeo": defaultSeo{ title, description, noIndex, "image": image${IMAGE_FIELDS} }
 }`;
 
-export const HOME_PAGE_QUERY = /* groq */ `*[_id == "siteSettings"][0].homePage->${PAGE_FIELDS}`;
+const LINK = /* groq */ `{ label, href }`;
+
+/** Typed homepage sections (lib/home/content.ts). Unset fields come back null and fall back in code. */
+const HOME_FIELDS = /* groq */ `"home": home{
+  seo,
+  "speakerLink": speakerLink${LINK},
+  "hero": hero{ ..., "primary": primary${LINK}, "secondary": secondary${LINK}, "chips": chips[]{ value, label, line, "links": links[]${LINK} } },
+  "path": path{ heading, intro, pullLine, "arcs": arcs[]{ key, name, line, "links": links[]${LINK} } },
+  "challenge": challenge{ eyebrow, heading, body, "days": days[]{ label, line }, "facts": facts[]{ label, value }, closingLine, "primary": primary${LINK}, "secondary": secondary${LINK} },
+  "tools": tools{ heading, "calculator": calculator{ title, body, note, "cta": cta${LINK} }, "quiz": quiz{ title, body, note, "cta": cta${LINK} } },
+  "about": about{ heading, body, quote, credentials, imageAlt, "link": link${LINK} },
+  "speaking": speaking{ heading, body, imageAlt, "link": link${LINK} },
+  signup
+}`;
+
+export const HOME_PAGE_QUERY = /* groq */ `*[_id == "siteSettings"][0].homePage->{
+  _id,
+  _updatedAt,
+  title,
+  ${SEO_FIELDS},
+  ${HOME_FIELDS}
+}`;
 
 export const PAGE_BY_SLUG_QUERY = /* groq */ `*[_type == "page" && slug.current == $slug][0]${PAGE_FIELDS}`;
 

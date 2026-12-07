@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { MemberShell } from "@/components/members/member-shell";
+import { buttonClass } from "@/components/ui/button";
 import { signOut } from "@/lib/auth/actions";
-import { memberRoutes } from "@/lib/routes";
+import { readMemberPrefs } from "@/lib/members/prefs-server";
 import { NOINDEX } from "@/lib/seo/metadata";
 import { SITE_NAME } from "@/lib/site";
 
@@ -14,29 +15,21 @@ export const dynamic = "force-dynamic";
  * Member area shell. It does NOT check the session: layouts don't re-run on
  * navigation, so every page checks with lib/members/guards.ts.
  */
-export default function MembersLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function MembersLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { theme, textSize } = await readMemberPrefs();
   return (
-    <>
-      <header>
-        <a href="#main">Skip to content</a>
-        <p>
-          <Link href="/">{SITE_NAME}</Link>
-        </p>
-        <nav aria-label="Member">
-          <ul>
-            <li>
-              <Link href={memberRoutes.dashboard()}>Today</Link>
-            </li>
-            <li>
-              <Link href={memberRoutes.account()}>Account</Link>
-            </li>
-          </ul>
-        </nav>
+    <MemberShell
+      theme={theme}
+      textSize={textSize}
+      navFooter={
         <form action={signOut}>
-          <button type="submit">Sign out</button>
+          <button type="submit" className={buttonClass({ variant: "secondary", className: "w-full" })}>
+            Sign out
+          </button>
         </form>
-      </header>
-      <main id="main">{children}</main>
-    </>
+      }
+    >
+      {children}
+    </MemberShell>
   );
 }

@@ -1,4 +1,5 @@
 import type { PortableTextBlock } from "next-sanity";
+import type { HomeContent } from "@/lib/home/content";
 
 export type SanityImage = {
   url: string | null;
@@ -46,6 +47,15 @@ export type Page = {
   slug: string | null;
   seo: Seo;
   sections: Section[] | null;
+};
+
+/** The home page document: SEO plus the typed `home` sections. */
+export type HomePageDoc = {
+  _id: string;
+  _updatedAt: string;
+  title: string | null;
+  seo: Seo;
+  home: Partial<HomeContent> | null;
 };
 
 export type SiteSettings = {

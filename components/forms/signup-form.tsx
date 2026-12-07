@@ -1,25 +1,50 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import Link from "next/link";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { Needed } from "@/components/content/needed";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { isEmail } from "@/lib/forms/validate";
+import { showNeeded } from "@/lib/content/needed";
+import { SIGNUP_COPY } from "@/lib/content/microcopy";
 import { subscribe } from "@/lib/mailchimp/actions";
 import type { SignupState } from "@/lib/mailchimp/signup";
-import type { FormLocation, Interest, LeadSource, QuizStage } from "@/lib/mailchimp/tags";
+import type { FormLocation, LeadSource, QuizStage } from "@/lib/mailchimp/tags";
 import { SpamFields } from "./spam-fields";
 import { TurnstileWidget } from "./turnstile-widget";
 
-const INTEREST_LABELS: Record<Interest, string> = {
-  practice: "Starting or growing a practice",
-  medspa: "MedSpa",
-  wellness: "Wellness",
-  aesthetics: "Aesthetics",
-  leadership: "Leadership",
-};
+type ClientIssue = "offline" | null;
+
+function emailError(value: string): string | null {
+  if (!value.trim()) return SIGNUP_COPY.errors.emailEmpty;
+  if (!isEmail(value.trim().toLowerCase())) return SIGNUP_COPY.errors.emailInvalid;
+  return null;
+}
+
+/** Alert text for a server result, from the content's error table. */
+function serverAlert(state: SignupState): string | null {
+  switch (state.status) {
+    case "blocked":
+      return state.reason === "rate_limited" ? SIGNUP_COPY.errors.rateLimited : SIGNUP_COPY.errors.spam;
+    case "error":
+      return SIGNUP_COPY.errors.server;
+    case "not-configured":
+      return showNeeded() ? null : SIGNUP_COPY.errors.server;
+    case "invalid":
+      return state.errors?.email ? null : (state.message ?? SIGNUP_COPY.errors.server);
+    default:
+      return null;
+  }
+}
 
 /**
- * One email signup form for every placement (unstyled). Mailchimp double
- * opt-in: people get a confirmation email first. Tags come from props that
- * the SERVER validates against the tag map; the resource tag is looked up in
- * Sanity by slug, never taken from the browser.
+ * One email signup form for every placement (docs/design-spec.md 4.5).
+ * Mailchimp double opt-in; tags are validated on the server against the tag
+ * map, the resource tag is looked up in Sanity by slug. Client checks only
+ * improve feedback: the server action validates again.
+ * Variants: `standard` (first name, email, optional interest, long consent)
+ * and `compact` (footer and popup: email only, short consent).
  * analytics: generate_lead { form_location, lead_source, interest } when status becomes "done".
  */
 export function SignupForm({
@@ -29,8 +54,10 @@ export function SignupForm({
   quizStage,
   askInterest = false,
   heading,
+  headingLevel = 2,
   buttonLabel,
   consent,
+  variant = "standard",
 }: {
   formLocation: FormLocation;
   leadSource?: LeadSource;
@@ -38,65 +65,172 @@ export function SignupForm({
   quizStage?: QuizStage;
   askInterest?: boolean;
   heading?: string | null;
+  headingLevel?: 2 | 3;
   buttonLabel?: string | null;
+  /** Consent line from Sanity (e.g. a resource landing page); defaults to the content's line. */
   consent?: string | null;
+  variant?: "standard" | "compact";
 }) {
   const [state, action, pending] = useActionState<SignupState, FormData>(subscribe, { status: "idle" });
+  const [email, setEmail] = useState("");
+  const [touched, setTouched] = useState(false);
+  const [issue, setIssue] = useState<ClientIssue>(null);
   const id = useId();
+  const emailRef = useRef<HTMLInputElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
+  const compact = variant === "compact";
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+
+  useEffect(() => {
+    if (state.status === "done") successRef.current?.focus();
+  }, [state.status]);
 
   if (state.status === "done") {
-    return <p role="status">Thanks! Check your inbox and confirm your email to finish signing up.</p>;
+    return (
+      <div role="status" className="border-t-2 border-teal bg-paper p-6 text-ink">
+        <Heading ref={successRef} tabIndex={-1} className="text-h3 font-semibold">
+          {SIGNUP_COPY.successHeading}
+        </Heading>
+        <p className="mt-2">{SIGNUP_COPY.successBody}</p>
+      </div>
+    );
   }
 
+  const clientError = touched ? emailError(email) : null;
+  const fieldError = clientError ?? (state.status === "invalid" && state.errors?.email ? SIGNUP_COPY.errors.emailInvalid : null);
+  const alert = issue === "offline" ? SIGNUP_COPY.errors.offline : serverAlert(state);
+  const label = buttonLabel ?? (compact ? SIGNUP_COPY.buttonFooter : SIGNUP_COPY.buttonGeneric);
+
   return (
-    <form action={action} noValidate aria-labelledby={heading ? `${id}-heading` : undefined}>
-      {heading && <h2 id={`${id}-heading`}>{heading}</h2>}
+    <form
+      action={action}
+      noValidate
+      aria-labelledby={heading ? `${id}-heading` : undefined}
+      onSubmit={(e) => {
+        setTouched(true);
+        if (emailError(email)) {
+          e.preventDefault();
+          emailRef.current?.focus();
+          return;
+        }
+        if (!navigator.onLine) {
+          e.preventDefault();
+          setIssue("offline");
+          return;
+        }
+        setIssue(null);
+      }}
+    >
+      {heading && (
+        <Heading id={`${id}-heading`} className="text-h3 font-semibold text-fg">
+          {heading}
+        </Heading>
+      )}
       <input type="hidden" name="formLocation" value={formLocation} />
       {leadSource && <input type="hidden" name="leadSource" value={leadSource} />}
       {resourceSlug && <input type="hidden" name="resource" value={resourceSlug} />}
       {quizStage && <input type="hidden" name="quizStage" value={quizStage} />}
-      <p>
-        <label htmlFor={`${id}-first`}>First name (optional)</label>
-        <input id={`${id}-first`} name="firstName" autoComplete="given-name" maxLength={60} />
-      </p>
-      <p>
-        <label htmlFor={`${id}-email`}>Email</label>
-        <input
-          id={`${id}-email`}
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          aria-invalid={Boolean(state.errors?.email)}
-          aria-describedby={`${id}-email-error`}
-        />
-        <span id={`${id}-email-error`}>{state.errors?.email}</span>
-      </p>
-      {askInterest && (
-        <p>
-          <label htmlFor={`${id}-interest`}>What are you building? (optional)</label>
-          <select id={`${id}-interest`} name="interest" defaultValue="">
-            <option value="">Choose one</option>
-            {Object.entries(INTEREST_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </p>
-      )}
-      <SpamFields />
-      <TurnstileWidget resetKey={state} />
-      <button type="submit" disabled={pending}>
-        {pending ? "Sending…" : (buttonLabel ?? "Sign up")}
-      </button>
-      <p>{consent ?? "[NEEDED: consent text: what they'll get, how often, and that they can unsubscribe any time]"}</p>
-      <p role="alert">
-        {state.status === "invalid" && (state.message ?? "Please check the field above.")}
-        {state.status === "blocked" && state.message}
-        {state.status === "not-configured" && "Email signup isn’t connected yet. [NEEDED: Mailchimp and Turnstile keys]"}
-        {state.status === "error" && "We couldn’t sign you up just now. Please try again in a few minutes."}
-      </p>
+
+      <div className={`flex flex-col gap-4 ${heading ? "mt-5" : ""}`}>
+        {!compact && (
+          <div>
+            <label htmlFor={`${id}-first`} className="field-label">
+              {SIGNUP_COPY.firstNameLabel}
+            </label>
+            <input id={`${id}-first`} name="firstName" autoComplete="given-name" maxLength={60} className="field mt-3" />
+          </div>
+        )}
+        <div>
+          <label htmlFor={`${id}-email`} className="field-label">
+            {SIGNUP_COPY.emailLabel}
+          </label>
+          <input
+            ref={emailRef}
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={fieldError ? true : undefined}
+            aria-describedby={fieldError ? `${id}-email-error` : undefined}
+            className="field mt-3"
+          />
+          {fieldError && (
+            <p id={`${id}-email-error`} className="field-error mt-2">
+              <Icon name="error" size={16} className="mt-0.5" />
+              <span>{fieldError}</span>
+            </p>
+          )}
+        </div>
+        {askInterest && !compact && (
+          <div>
+            <label htmlFor={`${id}-interest`} className="field-label">
+              {SIGNUP_COPY.interestLabel}
+            </label>
+            <select id={`${id}-interest`} name="interest" defaultValue="" className="field mt-3">
+              {SIGNUP_COPY.interestOptions.map((option) => (
+                <option key={option.label} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <SpamFields />
+        <TurnstileWidget resetKey={state} />
+
+        {alert && (
+          <p role="alert" className="field-error border-l-2 border-danger pl-3">
+            <Icon name="error" size={16} className="mt-0.5" />
+            <span>{alert}</span>
+          </p>
+        )}
+        {state.status === "not-configured" && <Needed>{SIGNUP_COPY.errors.notConnected}</Needed>}
+
+        <div>
+          <Button
+            type="submit"
+            variant="primary"
+            size={compact ? "md" : "lg"}
+            loading={pending}
+            loadingLabel={SIGNUP_COPY.sending}
+            className="w-full sm:w-auto"
+          >
+            {label}
+          </Button>
+          {consent ? <p className="mt-3 max-w-[60ch] text-small text-fg-muted">{consent}</p> : <ConsentLine compact={compact} />}
+        </div>
+      </div>
     </form>
+  );
+}
+
+function ConsentLine({ compact }: { compact: boolean }) {
+  const privacy = (
+    <Link href="/privacy" className="inline-link">
+      {SIGNUP_COPY.privacyLink}
+    </Link>
+  );
+  if (compact) {
+    return (
+      <p className="mt-3 text-small text-fg-muted">
+        {SIGNUP_COPY.consentShort} {privacy}
+      </p>
+    );
+  }
+  const { before, frequencyNeeded, after } = SIGNUP_COPY.consentLong;
+  return (
+    <p className="mt-3 max-w-[60ch] text-small text-fg-muted">
+      {before}
+      {showNeeded() && (
+        <>
+          , about <Needed inline>{frequencyNeeded}</Needed>
+        </>
+      )}
+      {after} {privacy}
+    </p>
   );
 }

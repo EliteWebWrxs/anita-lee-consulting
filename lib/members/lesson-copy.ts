@@ -1,0 +1,28 @@
+/** Lesson page microcopy from docs/content/members/member-area.md ("Lesson page"). */
+export const LESSON_COPY = {
+  markComplete: "Mark complete",
+  completed: "Completed",
+  undo: "Undo",
+  undoToast: "Marked as not complete.",
+  nextLesson: "Next lesson →",
+  finishCourse: "Finish course",
+  saving: "Saving…",
+  saved: "Saved",
+  queued: "Will save when you're back online",
+  /** Draft (design-spec 6.5), not in the content file yet. */
+  failedRetry: "Couldn't save. Tap to retry",
+  downloadsHeading: "Downloads",
+  downloadFailed: "Download didn't start. Try again, or check your connection.",
+  downloadDenied: "This file isn't available on your account.",
+  previousLesson: "← Previous lesson",
+  nextLessonLink: "Next lesson →",
+  playLabel: (title: string) => `Play lesson video: ${title}`,
+  resumeAt: (time: string) => `Resume at ${time}`,
+  startOver: "Start over",
+  videoOffline: "Video needs a connection. You can read the notes and download the worksheet now.",
+  videoUnavailable: "Video is temporarily unavailable. Your progress is saved.",
+  offlineBanner: "You're offline. Progress will save when you reconnect.",
+  lessonOf: (n: number, total: number) => `Lesson ${n} of ${total}`,
+  eyebrow: (moduleNumber: number, lessonNumber: number) => `Module ${moduleNumber} · Lesson ${lessonNumber}`,
+  minutes: (m: number) => `${m} min`,
+} as const;

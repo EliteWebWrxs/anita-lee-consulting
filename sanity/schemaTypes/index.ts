@@ -14,6 +14,7 @@ import { course } from "./courses/course";
 import { lesson } from "./courses/lesson";
 import { courseModule } from "./courses/module";
 import { accessibleImage } from "./objects/accessibleImage";
+import { homeContent } from "./objects/homeContent";
 import { link } from "./objects/link";
 import { richText } from "./objects/richText";
 import { seo } from "./objects/seo";
@@ -25,6 +26,7 @@ const sharedObjectTypes = [accessibleImage, seo, link, richText];
 export const websiteSchemaTypes = [
   ...sharedObjectTypes,
   ...pageSectionTypes,
+  homeContent,
   siteSettings,
   page,
   post,

@@ -1,24 +1,62 @@
 import type { Link } from "@/lib/content/types";
+import { memberRoutes } from "@/lib/routes";
+
+const link = (label: string, href: string): Link => ({ label, href, openInNewTab: false });
 
 /** Used until Site settings navigation is filled in (docs/seo-plan.md 2.1). */
 export const DEFAULT_MAIN_NAV: Link[] = [
-  { label: "Clinician to CEO", href: "/clinician-to-ceo", openInNewTab: false },
-  { label: "Courses", href: "/courses", openInNewTab: false },
-  { label: "Consulting", href: "/consulting", openInNewTab: false },
-  { label: "Speaking", href: "/speaking", openInNewTab: false },
-  { label: "Resources", href: "/resources", openInNewTab: false },
-  { label: "About", href: "/about", openInNewTab: false },
+  link("Clinician to CEO", "/clinician-to-ceo"),
+  link("Courses", "/courses"),
+  link("Consulting", "/consulting"),
+  link("Speaking", "/speaking"),
+  link("Resources", "/resources"),
+  link("About", "/about"),
 ];
 
-export const FOOTER_LINKS: Link[] = [
-  { label: "Blog", href: "/blog", openInNewTab: false },
-  { label: "Contact", href: "/contact", openInNewTab: false },
-  { label: "Book a call", href: "/book", openInNewTab: false },
+/** Footer columns from docs/content/microcopy/forms-and-site.md → Footer. */
+export const DEFAULT_FOOTER_COLUMNS: { heading: string; links: Link[] }[] = [
+  {
+    heading: "Work with Anita",
+    links: [
+      link("Clinician to CEO", "/clinician-to-ceo"),
+      link("Courses", "/courses"),
+      link("Consulting", "/consulting"),
+      link("Speaking", "/speaking"),
+      link("Book a call", "/book"),
+    ],
+  },
+  {
+    heading: "Free",
+    links: [
+      link("Startup checklist", "/resources/clinician-to-ceo-startup-checklist"),
+      link("Profit calculator", "/resources/medspa-profit-calculator"),
+      link("Self-check", "/resources/practice-ownership-readiness-quiz"),
+      link("Blog", "/blog"),
+    ],
+  },
+  {
+    heading: "About",
+    links: [link("About Anita", "/about"), link("Contact", "/contact"), link("Member sign in", memberRoutes.signIn())],
+  },
 ];
 
 export const LEGAL_LINKS: Link[] = [
-  { label: "Privacy", href: "/privacy", openInNewTab: false },
-  { label: "Terms", href: "/terms", openInNewTab: false },
-  { label: "Refund policy", href: "/refund-policy", openInNewTab: false },
-  { label: "Disclaimer", href: "/disclaimer", openInNewTab: false },
+  link("Privacy", "/privacy"),
+  link("Terms", "/terms"),
+  link("Refund policy", "/refund-policy"),
+  link("Disclaimer", "/disclaimer"),
 ];
+
+/** Social profiles shown when Sanity has none: YouTube only until others are confirmed live (4.2). */
+export const DEFAULT_SOCIAL = [{ platform: "YouTube", url: "https://www.youtube.com/@anitaleeconsulting" }];
+
+/** A real, absolute social URL (never "#" or empty). */
+export function isLiveSocialUrl(url: string | null | undefined): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}

@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { Needed } from "@/components/content/needed";
 
 type TurnstileApi = {
   render(container: HTMLElement, options: { sitekey: string; "response-field-name"?: string }): string;
@@ -21,7 +22,7 @@ const SITE_KEY = RAW_SITE_KEY && !/replace|your-/i.test(RAW_SITE_KEY) ? RAW_SITE
 /**
  * Cloudflare Turnstile, explicitly rendered so it can be reset after each
  * submit (tokens are single use). Adds the hidden `cf-turnstile-response`
- * field to the surrounding form. Unstyled. If the site key is missing the
+ * field to the surrounding form. If the site key is missing the
  * server rejects the form ("not connected yet"), so forms fail closed.
  */
 export function TurnstileWidget({ resetKey }: { resetKey: unknown }) {
@@ -43,7 +44,7 @@ export function TurnstileWidget({ resetKey }: { resetKey: unknown }) {
     if (widgetId.current) window.turnstile?.reset(widgetId.current);
   }, [resetKey]);
 
-  if (!SITE_KEY) return <p>[NEEDED: NEXT_PUBLIC_TURNSTILE_SITE_KEY] Spam protection isn’t connected yet.</p>;
+  if (!SITE_KEY) return <Needed>NEXT_PUBLIC_TURNSTILE_SITE_KEY: spam protection isn’t connected yet</Needed>;
   return (
     <>
       <Script
@@ -51,7 +52,8 @@ export function TurnstileWidget({ resetKey }: { resetKey: unknown }) {
         strategy="afterInteractive"
         onReady={() => setReady(true)}
       />
-      <div ref={container} />
+      {/* Managed mode may show a visible challenge: reserve its 65 px so nothing shifts (design-spec 4.5). */}
+      <div ref={container} className="min-h-[65px]" />
     </>
   );
 }

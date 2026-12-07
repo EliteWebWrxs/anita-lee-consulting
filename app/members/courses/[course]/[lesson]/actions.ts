@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { readText } from "@/lib/forms/validate";
 import { resolveMemberLesson } from "@/lib/members/lesson";
 import { memberRoutes } from "@/lib/routes";
 
@@ -36,15 +35,26 @@ export async function recordLessonOpened(courseSlug: string, lessonSlug: string)
   await save(courseSlug, lessonSlug, {});
 }
 
-export async function markLessonComplete(courseSlug: string, lessonSlug: string): Promise<void> {
-  await save(courseSlug, lessonSlug, { completed: true });
-  revalidatePath(memberRoutes.lesson(courseSlug, lessonSlug));
-}
-
-/** Saves the video position in whole seconds (0 to 86400). Called by the player once a host is chosen. */
-export async function saveLessonPosition(courseSlug: string, lessonSlug: string, form: FormData): Promise<void> {
-  const seconds = Number.parseInt(readText(form, "position", 6), 10);
-  if (!Number.isFinite(seconds) || seconds < 0 || seconds > 86_400) return;
-  await save(courseSlug, lessonSlug, { position: seconds });
-  revalidatePath(memberRoutes.lesson(courseSlug, lessonSlug));
+/**
+ * Progress write from the lesson page's offline queue (completion and video
+ * position). Arguments come from the browser, so they are checked here and the
+ * lesson is re-resolved with an access check in save(). Completion revalidates
+ * the lesson and course pages; position saves don't.
+ */
+export async function syncLessonProgress(
+  courseSlug: unknown,
+  lessonSlug: unknown,
+  change: unknown,
+): Promise<{ lessonJustCompleted: boolean; courseJustCompleted: boolean }> {
+  if (typeof courseSlug !== "string" || typeof lessonSlug !== "string" || typeof change !== "object" || change === null) {
+    throw new Error("Invalid progress update.");
+  }
+  const { completed, position } = change as { completed?: unknown; position?: unknown };
+  const seconds = typeof position === "number" && Number.isInteger(position) && position >= 0 && position <= 86_400 ? position : null;
+  const result = await save(courseSlug, lessonSlug, { completed: completed === true, position: seconds });
+  if (completed === true) {
+    revalidatePath(memberRoutes.lesson(courseSlug, lessonSlug));
+    revalidatePath(memberRoutes.course(courseSlug));
+  }
+  return result;
 }
