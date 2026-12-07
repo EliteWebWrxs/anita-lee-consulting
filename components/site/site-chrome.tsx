@@ -1,5 +1,6 @@
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { SignupPopup } from "@/components/forms/signup-popup";
+import { SiteJsonLd } from "@/components/seo/site-json-ld";
 import { LivePreview } from "@/components/site/live-preview";
 import { fetchPublic } from "@/lib/content/fetch";
 import { SITE_SETTINGS_QUERY } from "@/lib/content/queries";
@@ -27,6 +28,7 @@ export async function SiteChrome({
         {children}
       </main>
       <SiteFooter settings={settings} />
+      <SiteJsonLd settings={settings} />
       <ConsentBanner />
       {popup && <SignupPopup />}
       <LivePreview />

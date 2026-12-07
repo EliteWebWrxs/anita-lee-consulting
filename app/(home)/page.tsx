@@ -4,11 +4,13 @@ import { ChallengeSection } from "@/components/home/challenge-section";
 import { ChecklistSignup } from "@/components/home/checklist-signup";
 import { HomeHero } from "@/components/home/home-hero";
 import { PathSection } from "@/components/home/path-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SpeakingDoor } from "@/components/home/speaking-door";
 import { ToolsSection } from "@/components/home/tools-section";
 import { getHomePage } from "@/lib/content/pages";
 import { resolveHomeContent } from "@/lib/home/content";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PERSON_ID, webPage } from "@/lib/seo/schema";
 
 async function loadHome() {
   const page = await getHomePage();
@@ -35,6 +37,7 @@ export default async function HomePage() {
   const { content } = await loadHome();
   return (
     <>
+      <JsonLd nodes={[webPage({ path: "/", name: content.seo.title, description: content.seo.description }, "WebPage", { mentions: { "@id": PERSON_ID } })]} />
       <HomeHero hero={content.hero} speakerLink={content.speakerLink} />
       <PathSection path={content.path} />
       <ChallengeSection challenge={content.challenge} />

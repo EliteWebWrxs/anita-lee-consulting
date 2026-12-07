@@ -10,6 +10,10 @@ const PRIVATE_HEADERS = [
 const isNonProductionDeployment = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
+  // proxy.ts strips trailing slashes itself (one 301), so an old WordPress URL
+  // like `/privacy-2/` goes straight to `/privacy` instead of 308 → 301.
+  // `trailingSlash` stays false (docs/seo-plan.md 5.4, 5.7).
+  skipTrailingSlashRedirect: true,
   experimental: {
     // Enables forbidden() for "signed in but not enrolled" (real 403 status).
     authInterrupts: true,

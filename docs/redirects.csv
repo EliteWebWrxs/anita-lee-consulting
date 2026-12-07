@@ -45,7 +45,7 @@ from,to,status,notes
 /product-tag/travel-tumbler/,,410,Product tag archive (thin).
 /category/uncategorized/,/blog,301,Category archive; noindex on live site. No posts exist.
 /author/anita2911/,/about,301,Author archive (200 on live site). Person entity lives on /about.
-/feed/,/blog/feed.xml,301,Sitewide RSS. New blog feed. Only keep if the feed ships; else 410.
+/feed/,,410,"Sitewide RSS. No blog feed ships yet (no posts), so 410. Change to 301 /blog/feed.xml if a feed ships."
 /comments/feed/,,410,Comments feed; comments not used.
 /sitemap_index.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
 /wp-sitemap.xml,/sitemap.xml,301,Old sitemap file. Point crawlers at the new sitemap; remove old sitemaps in Search Console after launch.
