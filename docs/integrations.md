@@ -2,8 +2,8 @@
 
 - **Owner of this doc:** integrations-engineer
 - **Prices and plan limits checked:** 2026-12-06, on vendor sites unless marked *(third-party)*. Vendors change prices often, so check again before go-live.
-- **Status:** Plan only. Nothing is connected yet. Every integration is built in test mode first (phase 1 foundation), then finished in phase 4.
-- **Related docs:** `docs/intake.md` (brief). `docs/backend.md` does not exist yet. Supabase tables described here are **requests to supabase-architect**, not schema.
+- **Status:** Foundation step 5 built in **test mode** (see **Implemented**, near the end). Nothing has called a live service: every provider is mocked in tests, and every route fails closed (503 / "not connected yet") until its keys are set. Sections 1 to 10 are the original plan; where the build differs, **Implemented** wins.
+- **Related docs:** `docs/intake.md` (brief), `docs/backend.md` (Supabase schema and webhook RPCs, owned by supabase-architect), `docs/analytics-plan.md`.
 
 Brief items still open that affect this doc: Q1 (courses, prices, challenge paid or free, one-time vs plan vs subscription), Q6 (Mailchimp audience/tags), Q7 (existing Calendly/Stripe/video accounts), Q8 (account ownership), Q10 (privacy, terms, refund policy).
 
@@ -158,7 +158,7 @@ Stripe Billing adds **0.7%** of subscription/installment volume ([pricing](https
 - Idempotency: pass an `idempotencyKey` (uuid made per click, held in the form) so a double-click doesn't create two sessions.
 - Enable Stripe's own **email receipts** in Dashboard settings (free), so we don't build receipts.
 
-### Webhook `/api/webhooks/stripe` (route handler)
+### Webhook `/api/stripe/webhook` (route handler)
 Access is granted **only here**. The success page **never** grants access. It shows "Payment received, your access is being set up," polls entitlement status for up to ~20s, and then shows "Check your email for your access link."
 
 > Stripe's guide suggests also calling fulfillment from the landing page. We deliberately don't, because the brief says webhook only. The success page reads status and never writes it.
@@ -407,7 +407,7 @@ CRON_SECRET=                    # random 32+ chars, protects /api/cron/*
 Supabase and Sanity variables are defined by their own docs (supabase-architect / Sanity setup). The integrations need server-side `SUPABASE_SECRET_KEY` (webhook writes, `auth.admin.generateLink`) and the Sanity read token for private-dataset reads.
 
 ### Dashboard steps for you (all test mode)
-1. **Stripe:** use a **sandbox**. Create test Products and Prices with lookup keys (placeholder amounts, clearly named "TEST"). Turn on customer email receipts. Configure the Customer Portal (invoices, payment method, cancel off unless subscriptions). Install the Stripe CLI, run `stripe login`, then `stripe listen --forward-to localhost:3000/api/webhooks/stripe` and copy its `whsec_…` into `STRIPE_WEBHOOK_SECRET`. Create a sandbox secret key and put it in `STRIPE_SECRET_KEY`. Later, add the deployed endpoint with **only** the events in section 3.
+1. **Stripe:** use a **sandbox**. Create test Products and Prices with lookup keys (placeholder amounts, clearly named "TEST"). Turn on customer email receipts. Configure the Customer Portal (invoices, payment method, cancel off unless subscriptions). Install the Stripe CLI, run `stripe login`, then `stripe listen --forward-to localhost:3000/api/stripe/webhook` and copy its `whsec_…` into `STRIPE_WEBHOOK_SECRET`. Create a sandbox secret key and put it in `STRIPE_SECRET_KEY`. Later, add the deployed endpoint with **only** the events in section 3.
 2. **Mailchimp:** create an audience **"ALC – TEST"** (or, if the plan allows only one audience, ask before testing in the real one). Turn on double opt-in in its settings. Set the confirmation redirect URL to `http://localhost:3000/subscribed` (or the preview URL). Create an API key named "website-test". Copy the audience ID and the server prefix. Use only addresses you control (e.g. `you+test1@…`).
 3. **Cal.com:** a test event type (hidden), plus a webhook to your tunnel URL with a secret.
 4. **Mux:** select the **Development** environment and create an access token (Mux Video read/write + System read/write for the Sanity plugin; a separate read-only token for the app). Create a signing key and a playback restriction allowing `localhost` and your preview domain.
@@ -462,6 +462,204 @@ Supabase and Sanity variables are defined by their own docs (supabase-architect 
 - [ ] GA4 production measurement ID and API secret
 - [ ] `CRON_SECRET` and Vercel Cron for `/api/cron/outbox`
 - [ ] One real low-value purchase by Anita (her own card), then refund it, to confirm grant, revoke, tag and GA4 end to end
+
+---
+
+## Implemented (foundation step 5, test mode, 2026-12-06)
+
+Everything below is built and unit-tested with mocked providers. **No live or test provider account has been called yet**: no keys exist. Each feature turns on when its keys are in `.env.local`; until then routes return **503 "not configured"** and forms say "not connected yet".
+
+Packages added: `stripe` 23.2.0 (API version pinned `2026-11-18.endive`), `resend` 6.42.0, `jose` 6.3.0, `@calcom/embed-react` 1.5.3, `@mux/mux-player-react` 3.14.1 (already present via Sanity; now a direct dependency). Mailchimp and Turnstile use plain `fetch`.
+
+### Where things live
+
+| Area | Files |
+|---|---|
+| Shared | `lib/integrations/env.ts` (placeholder-aware `readEnv`), `http.ts` (timeout + bounded retry for safe requests only), `log.ts` (ids/outcomes only, no PII) |
+| Stripe | `lib/stripe/client.ts` (server-only client), `catalog.ts` (offer refs, price -> entitlement keys, no amounts), `prices.ts` (Sanity/env lookups), `checkout.ts`, `actions.ts` (`startCheckout` server action), `portal.ts`, `webhook.ts` (event -> RPC), `webhook-route.ts` (HTTP: raw body, signature), `settings.ts`; route `app/api/stripe/webhook/route.ts`; button `components/commerce/checkout-button.tsx`; success page `components/commerce/purchase-thanks.tsx` via `/thanks/purchase` |
+| Outbox | `lib/outbox/process.ts` (lease, back-off, dead), `jobs.ts` (one handler per kind), `run.ts` (real wiring); route `app/api/cron/outbox/route.ts` |
+| Email | `lib/email/client.ts` (Resend, idempotency keys), `templates.ts` (plain text, **[NEEDED: copy]**) |
+| Mailchimp | `lib/mailchimp/client.ts`, `contacts.ts` (consent rules), `tags.ts` (the tag map), `signup.ts` + `actions.ts` (`subscribe`); form `components/forms/signup-form.tsx`, popup `signup-popup.tsx` |
+| Forms / spam | `lib/forms/turnstile.ts`, `rate-limit.ts`, `spam.ts`, `inquiry.ts` + `inquiry-actions.ts`; `components/forms/inquiry-form.tsx`, `turnstile-widget.tsx`, `spam-fields.tsx` |
+| Booking | `components/booking/booking-embed.tsx` (adapter), `calcom-embed.tsx`, `calendly-embed.tsx` (stub), `booking-events.ts` (success hook); `lib/booking/calcom-webhook.ts`; route `app/api/webhooks/calcom/route.ts` |
+| Mux | `lib/mux/token.ts` (RS256 JWT via jose), `lib/members/video.ts` (`getSignedPlayback`), `components/members/lesson-video.tsx` |
+| GA4 server events | `lib/analytics/ga-cookies.ts`, `measurement-protocol.ts` (used only by the outbox) |
+
+### Stripe
+
+- **Checkout** (`startCheckout`): the form posts only `offer` (`challenge:ga`, `challenge:vip`, `course:<slug>`, `product:<key>`) and a random attempt id. The server resolves the price: challenge from `STRIPE_PRICE_CHALLENGE_GA` / `_VIP` (amounts $97 / $197 live on the Stripe prices, never in code), courses from `stripePriceId` on the **published** course doc in the private dataset (course must be `open`), digital products from `STRIPE_DIGITAL_PRODUCTS`. It retrieves the price (must be active; recurring -> `subscription` mode) and creates a hosted session with: `client_reference_id` = Supabase user id when signed in; `customer` (existing) or `customer_email`; `customer_creation: always` (payment mode, so the Billing Portal works); `invoice_creation` (payment mode); `consent_collection.promotions: auto`; metadata `{source: alc-site, offer, course_key, entitlement_keys, ga_client_id, ga_session_id}` (also copied to the PaymentIntent / Subscription); idempotency key `checkout:<attempt>:<offer>`. GA ids are read from the `_ga` / `_ga_<id>` cookies, which exist only after analytics consent.
+- **Deviation from section 3:** lookup keys and a `products` table were replaced by `stripePriceId` on the Sanity course (supabase-architect's decision, backend.md section 1) plus env price ids for non-course offers. **Check whether `invoice_creation` adds a Stripe Invoicing fee on her plan**; drop it if Anita doesn't need invoices in the portal.
+- **Challenge and product access** use fixed entitlement keys in `entitlements.course_key`: `challenge-clinician-to-ceo` (GA and VIP) and `challenge-clinician-to-ceo-vip` (VIP only), `product-<key>`. They can gate replays, VIP Q&A or downloads later.
+- **Webhook** `/api/stripe/webhook`: `request.text()` raw body -> `stripe.webhooks.constructEvent` (400 on missing/bad signature, nothing written) -> `stripe_event_begin` (false = duplicate -> 200 no-op) -> re-fetch the object from Stripe -> one RPC -> `stripe_event_finish`. Any error: `finish('failed', code)` and **500** so Stripe retries; 2xx only after the RPC committed. Then the outbox is kicked in `after()` (best effort; cron is the durable path).
+
+| Event | Handling |
+|---|---|
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Retrieve session + line items; map price ids -> keys; `fulfill_checkout` (payment_status paid / unpaid / no_payment_required; subscriptions pass `access_until` = latest item `current_period_end` + grace). Unmapped price on a site checkout -> 500 (retry while fixed). A session with no site metadata and no mapped price (e.g. a Payment Link for her book) -> `ignored`. |
+| `checkout.session.async_payment_failed` | `fulfill_checkout(..., 'failed')` (queues the payment-failed email) |
+| `charge.refunded` | Retrieve charge; find the session by PaymentIntent; `record_refund` with **cumulative** `amount_refunded`. Full refund also queues `mailchimp_tag` `refund:<order>`. No session (subscription invoice) -> `admin_flag`, ignored. |
+| `charge.dispute.created` / `.closed` | Retrieve dispute; `record_dispute` with `open` / `won` (won, warning_closed, prevented) / `lost` |
+| `customer.subscription.updated` / `.deleted` | Retrieve subscription; `sync_subscription` (grace `STRIPE_SUBSCRIPTION_GRACE_DAYS`, default 7) |
+| `invoice.payment_failed` | No access change (Stripe dunning); `admin_flag` |
+| anything else | `ignored` |
+
+- **Success page** `/thanks/purchase` (no session id in the URL): says "Your access is being set up / check your email". It makes **no** Stripe call, no database read or write and does no polling (tested). Deviation from section 3's "polls for ~20 s": dropped to keep the page free of any order lookup.
+- **Billing portal**: "Receipts and payment methods" on `/members/account` is enabled. Server action reads the member's own `customers.stripe_customer_id` under RLS and redirects to a portal session. No customer -> "no receipts yet"; Stripe down -> "billing unavailable".
+- **Not built:** payment plans (subscription schedules, `plan_installments`, `invoice.paid` installment counting). `sync_subscription` supports them; the checkout/webhook code passes `null`. Build when Anita confirms plans (Q1).
+
+### Outbox worker and claim emails
+
+`fulfill_checkout` / `record_refund` / `record_dispute` queue rows; the worker (`after()` from the webhook, plus `GET /api/cron/outbox` with `Authorization: Bearer $CRON_SECRET`) leases each due row with a compare-and-set on `next_run_at` (5 min lease), runs it, and marks `done`. Failure back-off: 1 m, 5 m, 30 m, 2 h, 12 h, then `dead`. A provider that isn't configured **defers** the row 1 h without using an attempt.
+
+| Kind | What it does |
+|---|---|
+| `email_access` | Resolved buyer: "access ready" email with sign-in link. Pending buyer (no account, or paid with a different email while signed out): Supabase `generateLink('invite')` (falls back to `magiclink` if an unconfirmed account exists) -> `/auth/confirm?token_hash=…&type=…&next=/members`, **plus** a claim link minted at send time by `issue_claim_token` (14 days, single use) -> `/claim/<token>`. Includes items and amount paid; Stripe's own receipt is the official receipt (turn on Stripe customer emails). Skipped if the order was refunded first. Resend idempotency key `email_access/<order>`. |
+| `email_payment_failed` | "Payment didn't go through" with a link back to the sales page |
+| `mailchimp_tag` | Buyer tags; refund tags for `refund:<order>` (see consent rules) |
+| `ga4_purchase` / `ga4_refund` | Measurement Protocol, deduped in `analytics_sent` (`purchase:<pi>`, `refund:<pi>:<cumulative>`, sends only the new refunded part). **No GA client id (no consent) = not sent**, the analytics plan's safer default. |
+| `admin_flag` | Short email to `ADMIN_ALERT_EMAIL` (or `CONTACT_INBOX_EMAIL`) with the reference only, no personal data |
+
+Templates are plain text with **[NEEDED: copy]** markers (content-writer, phase 2).
+
+### Mailchimp
+
+Tag map (`lib/mailchimp/tags.ts`; reconcile with her existing tags, Q6):
+
+| Tag | When |
+|---|---|
+| `form_<location>` | every signup: `inline_blog`, `footer`, `popup_timed`, `resource_landing`, `quiz_result`, `calculator_result`, `challenge_page` (others defined) |
+| `src_<source>` | `newsletter`, `resource`, `quiz`, `calculator`, `challenge`; `src_speaking_inquiry` / `src_contact_form` only with the consent box |
+| `interest_<x>` | optional picker: practice, medspa, wellness, aesthetics, leadership |
+| resource tag | the free resource's **required** `mailchimpTag` from Sanity, looked up server-side by slug (the browser can't choose it) |
+| `stage_<stage>` | quiz result; the other three stage tags are set inactive |
+| `customer`, `cust_challenge`, `cust_challenge_vip`, course `mailchimpTag` (else `cust_course_<slug>`), `cust_product_<key>` | Stripe webhook via outbox |
+| `refunded_<…>` (buyer tag removed) | full refund |
+| `booked_discovery_call` | Cal.com webhook |
+
+Consent rules (`lib/mailchimp/contacts.ts`): new people are only ever added with `status_if_new: "pending"` (double opt-in); existing members never get a `status` field, except `transactional` -> `pending` when they opt in on a form. **unsubscribed / cleaned / archived are never changed or tagged**, and "Member In Compliance State" counts as handled. **Buyers and bookers who did not opt in are not added** (decision: skip, not `transactional`, so they don't count toward the plan's contact limit); if they are already contacts they only get tags. Buyers who ticked Stripe's consent box (`session.consent.promotions = opt_in`) are added as pending.
+
+Placements wired (all unstyled): footer, inline at the end of blog posts, timed popup (off unless `NEXT_PUBLIC_SIGNUP_POPUP=on`), resource landing pages (-> `/thanks/<slug>`, which delivers the resource immediately), quiz result (stage tag), calculator result (optional; the numbers are never sent), challenge page. Every form has Turnstile + honeypot + timing + rate limit. If Mailchimp fails, inline forms say "try again"; resource pages still deliver and add "we couldn't add you to the list". **Deviation:** failed signups are not queued, because the outbox must not hold email addresses.
+
+### Booking (Cal.com)
+
+`/book` renders `BookingEmbed` (Cal.com inline embed via `@calcom/embed-react`, namespace `discovery`, plus a plain "Book on Cal.com" fallback link) above help text: "Please don't include patient information or your own health information." On `bookingSuccessfulV2` it dispatches a DOM event `alc:book_call` (`{provider, eventTypeId}`, no PII) for the analytics module (`onBookingSuccess` in `components/booking/booking-events.ts`). `NEXT_PUBLIC_BOOKING_PROVIDER=calendly` switches to the Calendly adapter, which is a **stub** (link only).
+
+Webhook `/api/webhooks/calcom`: hex HMAC-SHA256 of the raw body vs `X-Cal-Signature-256`, constant time (401 if wrong, 503 if no secret). Only `BOOKING_CREATED` is acted on; reads name, email and the consent question (`CALCOM_CONSENT_FIELD`, default `marketing-consent`); intake answers are never read or forwarded. The Mailchimp call runs inline and returns 502 on failure so Cal.com retries (tagging is idempotent, so duplicates are harmless; no dedupe table). **Confirm the hex encoding with Cal.com's "Ping test"**: their docs name the header and algorithm but not the encoding.
+
+Owner: add the intake questions from section 1 in Cal.com, with the no-PHI help text above the free-text field, and a checkbox question with identifier `marketing-consent`.
+
+### Speaking and contact forms
+
+`/speaking` and `/contact` use `InquiryForm`. Server actions validate, run the spam checks (honeypot and too-fast submissions look successful but send nothing; rate limit 5 per 10 min per IP per form, **in-memory per server instance**, so a soft limit; Turnstile fails closed), then send via Resend to `CONTACT_INBOX_EMAIL` with reply-to = the sender. Optional consent box -> Mailchimp pending + `src_*` tag (message text never sent). Nothing is stored on the site. Failure: "We couldn't send your message. Please email <address> directly", typed text kept. Speaking budget ranges are **[NEEDED]**.
+
+### Mux
+
+`getSignedPlayback(lessonId)` is called by the lesson page only after `resolveMemberLesson` passed `has_course_access`. It reads `video{provider, videoId, durationSeconds}` from the private dataset, requires `provider == "mux"`, and signs three RS256 JWTs with jose (`aud` v / t / s, `sub` = playback id, `kid`, optional `playback_restriction_id`, `exp` = now + length + 2 h). The page renders `LessonVideo` (Mux Player, default controls). Missing keys, no Mux video, or a signing/Sanity error -> "Video is temporarily unavailable. Your progress is saved."; text and downloads still render. Auto-saving position from the player is not wired yet (the manual form remains).
+
+### `.env.local`: keys you must add (test values only; never paste them in chat)
+
+All names are also in `.env.example` with comments.
+
+```
+# Stripe (sandbox)
+STRIPE_SECRET_KEY=sk_test_…            # or a restricted rk_test_ key
+STRIPE_WEBHOOK_SECRET=whsec_…          # printed by `stripe listen`
+STRIPE_PRICE_CHALLENGE_GA=price_…      # test price, $97 one-time
+STRIPE_PRICE_CHALLENGE_VIP=price_…     # test price, $197 one-time
+STRIPE_DIGITAL_PRODUCTS=               # optional: key=price_…,key2=price_…
+STRIPE_SUBSCRIPTION_GRACE_DAYS=7       # optional
+STRIPE_ALLOW_PROMOTION_CODES=false     # optional
+SUPABASE_SECRET_KEY=sb_secret_…        # webhook + outbox (already in .env.example)
+
+# Mailchimp (test audience)
+MAILCHIMP_API_KEY=…
+MAILCHIMP_SERVER_PREFIX=us21           # yours
+MAILCHIMP_AUDIENCE_ID=…
+
+# Resend
+RESEND_API_KEY=re_…
+EMAIL_FROM=Anita Lee <onboarding@resend.dev>   # Resend's test sender until a domain is verified
+CONTACT_INBOX_EMAIL=you@…              # an inbox you control
+ADMIN_ALERT_EMAIL=                     # optional
+EMAIL_REPLY_TO=                        # optional
+
+# Turnstile (Cloudflare's published test keys work locally)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Cal.com
+NEXT_PUBLIC_BOOKING_PROVIDER=calcom
+NEXT_PUBLIC_CALCOM_BOOKING_LINK=<username>/discovery-call
+CALCOM_WEBHOOK_SECRET=…
+CALCOM_CONSENT_FIELD=marketing-consent
+
+# Mux (Development environment signing key)
+MUX_SIGNING_KEY_ID=…
+MUX_SIGNING_PRIVATE_KEY=…              # base64 PEM as shown by Mux
+MUX_PLAYBACK_RESTRICTION_ID=           # optional
+
+# GA4 server events (optional locally)
+NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-…
+GA4_API_SECRET=…
+
+# Jobs
+CRON_SECRET=<32+ random characters>    # e.g. `openssl rand -hex 32`
+NEXT_PUBLIC_SIGNUP_POPUP=off
+```
+Sanity (`SANITY_COURSES_READ_TOKEN`) and Supabase public keys must also be set for course checkout and webhooks to resolve prices and write access.
+
+### Local Stripe testing
+
+```
+stripe login
+stripe listen --forward-to localhost:3000/api/stripe/webhook
+# copy the whsec_… it prints into STRIPE_WEBHOOK_SECRET, restart `npm run dev`
+stripe events resend evt_…        # duplicate delivery -> second call is a no-op (200)
+```
+Then visit a course sales page (status `open`, `stripePriceId` set to a **test** price) or `/clinician-to-ceo`, and pay with a test card (any future expiry, any CVC, any ZIP):
+
+| Card / account | Result |
+|---|---|
+| `4242 4242 4242 4242` | Success -> access granted by the webhook, access email queued |
+| `4000 0000 0000 0002` | Generic decline (Checkout shows it; nothing granted) |
+| `4000 0000 0000 9995` | Insufficient funds decline |
+| `4000 0027 6000 3184` | Always asks for 3D Secure |
+| `4000 0000 0000 0259` | Payment succeeds, then a fraudulent **dispute** -> access suspended |
+| `4000 0000 0000 1976` | Dispute as an inquiry |
+| US bank account, routing `110000000`, account `000123456789` / `000111111113` | ACH success / failure -> `async_payment_succeeded` / `_failed` |
+| Refund in the Dashboard (full, then partial on another order) | Full revokes + refund tags; partial keeps access + admin flag |
+
+Run the outbox by hand: `curl -H "Authorization: Bearer $CRON_SECRET" localhost:3000/api/cron/outbox`.
+
+### Test results (2026-12-06)
+
+`npm run typecheck`: pass (no errors). `npm run lint`: pass (0 problems). `npm test`: **20 files, 243 tests passed**. `npm run build`: compiled successfully, 23 static pages generated, new dynamic routes `/api/stripe/webhook`, `/api/webhooks/calcom`, `/api/cron/outbox`.
+
+Integration tests added: Stripe signature wrong / tampered / missing -> 400 and nothing processed; keys missing -> 503; processing error -> 500; duplicate event -> no RPC beyond `stripe_event_begin`; `checkout.session.completed` -> `fulfill_checkout` with exact args (client_reference_id, email, keys, pi, customer); VIP -> both keys; unpaid and async-failed statuses; subscription `access_until`; unmapped price -> failed + retry; foreign session ignored; full refund -> `record_refund` (cumulative) + refund tag job; partial refund; refund without session -> admin flag; dispute open and status mapping; subscription deleted -> `sync_subscription`; `invoice.payment_failed` -> flag only. Success page renders with Stripe, Supabase and Sanity mocked to throw, and its source has no RPC / fetch / polling. Checkout params (client_reference_id, metadata, GA ids, no amounts, idempotency key, inactive price). Mailchimp tag mapping, quiz stage replacement, consent rules (pending only, never touch unsubscribed/cleaned/archived, compliance state, no-consent buyers skipped), subscriber hash, Basic auth, 404, 429 retry, 401 bad key. Cal.com hex signature valid/invalid, 401 / 503 / ignore / 502-retry, no intake text forwarded. Forms: bad Turnstile, honeypot, too fast, rate limit, not configured, Resend failure, server-side resource tag. Outbox: invite + claim link email, magic-link fallback, resolved buyer, refunded-first, defer, buyer tags with Stripe consent, GA4 send + dedupe, lease skip, back-off and dead. Mux: RS256 claims verified with the public key; missing/broken key; non-Mux id. All three integration routes return 503 with no keys and make no network call.
+
+### Not tested yet (needs real test accounts)
+
+- Real Stripe sandbox round trip (CLI forwarding, line items, consent checkbox rendering for US buyers, portal configuration, `invoice_creation` behaviour), async ACH, disputes, test-clock subscriptions.
+- Real Supabase: `generateLink` invite vs existing-user behaviour, the RPCs against hosted Postgres (pgTAP ran on PGlite only, backend.md section 10), service-role grants on `outbox` / `analytics_sent` through PostgREST.
+- Real Mailchimp audience (double opt-in email, tag creation, compliance-state message text), Resend delivery and idempotency (409 on reused key), Turnstile widget in a browser, Cal.com embed event and webhook encoding, Mux playback with a real signing key and restriction, GA4 Measurement Protocol (validate with `/debug/mp/collect`).
+- No browser/E2E tests were run.
+
+### Stubs and open items
+
+- Calendly adapter (link only). Payment plans. Player position auto-save. Popup exit-intent variant. Email copy, popup heading, consent text, reply-time text, speaking budget ranges: **[NEEDED]**.
+- Rate limit is per instance (in memory). Add a shared store if spam gets through Turnstile.
+- Reserve the free-resource slug `purchase` (it is the checkout success page); a Sanity validation rule would make that explicit.
+- Vercel Cron is not configured in the repo: add `{"crons":[{"path":"/api/cron/outbox","schedule":"*/5 * * * *"}]}` to `vercel.json` once on Vercel Pro (Hobby only allows daily crons).
+
+### Go-live additions (on top of the checklist in section 10)
+
+- [ ] Stripe live webhook endpoint `https://<domain>/api/stripe/webhook`, API version `2026-11-18.endive`, events exactly: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`.
+- [ ] Live challenge prices in `STRIPE_PRICE_CHALLENGE_GA/_VIP`; every open course's `stripePriceId` switched to its **live** price at the same moment the live key goes in.
+- [ ] Stripe customer emails (receipts) on; Customer Portal: invoices + payment methods, cancel only if subscriptions exist.
+- [ ] `CRON_SECRET` + Vercel Cron every 5 min; check admin for `dead` outbox rows after launch day.
+- [ ] Resend domain verified; `EMAIL_FROM` on that domain; final email copy in `lib/email/templates.ts`.
+- [ ] Turnstile production widget for the live hostname(s).
+- [ ] Cal.com production webhook + secret; consent question identifier matches `CALCOM_CONSENT_FIELD`.
+- [ ] Mux Production signing key + playback restriction for the live domain.
 
 ---
 

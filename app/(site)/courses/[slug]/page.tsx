@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { CheckoutButton } from "@/components/commerce/checkout-button";
 import { Needed } from "@/components/content/needed";
 import { RichText } from "@/components/content/rich-text";
 import { SanityImage } from "@/components/content/sanity-image";
@@ -86,14 +87,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
       <section aria-labelledby="enrol">
         <h2 id="enrol">Enrol</h2>
         {course.priceDisplay ? <p>{course.priceDisplay}</p> : <Needed>price (intake Q1)</Needed>}
-        {course.status === "open" && (
-          // Stripe Checkout (server-created session) is connected in phase 4. analytics: begin_checkout.
-          <p>
-            <button type="button" disabled>
-              Enrol (checkout connected in phase 4)
-            </button>
-          </p>
-        )}
+        {course.status === "open" && <CheckoutButton offer={`course:${slug}`} label="Enrol" />}
         {course.status === "comingSoon" && <p>Coming soon.</p>}
         {course.status === "closed" && <p>Enrolment is closed.</p>}
         <p>

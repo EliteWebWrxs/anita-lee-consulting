@@ -86,6 +86,11 @@ export const FREE_RESOURCE_THANKS_QUERY = /* groq */ `*[_type == "freeResource" 
   deliveryPath
 }`;
 
+/** SERVER. The Mailchimp tag for a free resource (signup action). Not rendered. */
+export const FREE_RESOURCE_SIGNUP_QUERY = /* groq */ `*[_type == "freeResource" && slug.current == $slug][0]{
+  "slug": slug.current, mailchimpTag
+}`;
+
 /** Sitemap: real `_updatedAt` for lastmod, and the noindex flag (docs/seo-plan.md 5.1). */
 export const SITEMAP_QUERY = /* groq */ `{
   "pages": *[_type == "page" && defined(slug.current)]{ "slug": slug.current, _updatedAt, "noIndex": seo.noIndex },

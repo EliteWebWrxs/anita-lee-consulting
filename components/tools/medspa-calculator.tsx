@@ -1,5 +1,6 @@
 "use client";
 
+import { SignupForm } from "@/components/forms/signup-form";
 import { useActionState, useState } from "react";
 import { FIXED_COST_KEYS, LIMITS, type CalculatorResult, type FixedCostKey } from "@/lib/tools/medspa-calculator";
 import { runCalculator, type CalculatorState } from "./calculator-actions";
@@ -122,7 +123,13 @@ export function MedspaCalculator() {
             ))}
           </ul>
         )}
-        {state.status === "done" && <CalculatorResultView result={state.result} adjusted={state.adjustments.length} />}
+        {state.status === "done" && (
+          <>
+            <CalculatorResultView result={state.result} adjusted={state.adjustments.length} />
+            {/* Optional email capture. The numbers are NOT sent anywhere. */}
+            <SignupForm formLocation="calculator_result" leadSource="calculator" heading="Want tips on improving these numbers?" buttonLabel="Email me" />
+          </>
+        )}
       </section>
     </>
   );

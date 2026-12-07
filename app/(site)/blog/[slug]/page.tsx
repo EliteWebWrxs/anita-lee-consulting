@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { RichText } from "@/components/content/rich-text";
+import { SignupForm } from "@/components/forms/signup-form";
 import { SanityImage } from "@/components/content/sanity-image";
 import { fetchPublic } from "@/lib/content/fetch";
 import { POST_BY_SLUG_QUERY } from "@/lib/content/queries";
@@ -44,6 +45,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       </p>
       <SanityImage image={post.mainImage} priority sizes="(max-width: 720px) 100vw, 720px" />
       <RichText value={post.body} />
+      <SignupForm formLocation="inline_blog" leadSource="newsletter" askInterest heading="Get new articles by email" />
       {post.relatedResource?.slug && (
         <aside aria-label="Free resource">
           <p>

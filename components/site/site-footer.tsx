@@ -3,6 +3,7 @@ import type { SiteSettings } from "@/lib/content/types";
 import { memberRoutes } from "@/lib/routes";
 import { SITE_NAME } from "@/lib/site";
 import { CmsLink } from "@/components/content/cms-link";
+import { SignupForm } from "@/components/forms/signup-form";
 import { FOOTER_LINKS, LEGAL_LINKS } from "./nav-links";
 
 export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
@@ -13,6 +14,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
   return (
     <footer>
       <p>Align, Build, Create.</p>
+      <SignupForm formLocation="footer" leadSource="newsletter" askInterest heading="Get Anita’s emails" />
       {columns.map((column, i) => (
         <nav key={i} aria-label={column.heading ?? "Footer"}>
           {column.heading && <h2>{column.heading}</h2>}

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { DIMENSION_LABELS, QUESTIONS, QUIZ_CONTENT_STATUS, STAGE_LABELS } from "@/lib/tools/readiness-quiz";
+import { SignupForm } from "@/components/forms/signup-form";
 import { runQuiz, type QuizState } from "./quiz-actions";
 
 /**
@@ -54,6 +55,13 @@ export function ReadinessQuiz() {
             </ul>
             <p>Suggested next focus: {DIMENSION_LABELS[state.result.focusArea]}</p>
             <p>{state.result.disclaimer}</p>
+            <SignupForm
+              formLocation="quiz_result"
+              leadSource="quiz"
+              quizStage={state.result.stage}
+              heading="Get next steps for your stage by email"
+              buttonLabel="Email me"
+            />
           </>
         )}
       </section>

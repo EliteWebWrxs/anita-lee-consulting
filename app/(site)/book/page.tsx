@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CmsPage, cmsPageMetadata } from "@/components/content/cms-page";
-import { Needed } from "@/components/content/needed";
+import { BookingEmbed } from "@/components/booking/booking-embed";
 
 const SLUG = "book";
 
@@ -13,8 +13,11 @@ export default function BookPage() {
     <CmsPage slug={SLUG} title="Book a discovery call">
       <section aria-labelledby="calendar">
         <h2 id="calendar">Choose a time</h2>
-        {/* Booking embed loads here only (Cal.com vs Calendly pending). analytics: book_call_open / book_call. */}
-        <Needed>booking tool decision (Cal.com or Calendly) and intake questions</Needed>
+        <p>
+          The booking form asks a few questions about your business. Please don’t include patient information or your
+          own health information.
+        </p>
+        <BookingEmbed />
         <p>
           Prefer to write? <Link href="/contact">Contact us</Link>.
         </p>

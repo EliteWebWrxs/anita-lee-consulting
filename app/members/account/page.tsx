@@ -4,7 +4,7 @@ import { signOut } from "@/lib/auth/actions";
 import { requireMember } from "@/lib/members/guards";
 import { memberRoutes } from "@/lib/routes";
 import { privateMetadata } from "@/lib/seo/metadata";
-import { updateDisplayName } from "./actions";
+import { openBillingPortal, updateDisplayName } from "./actions";
 
 export const metadata = privateMetadata("Account");
 
@@ -53,10 +53,13 @@ export default async function AccountPage({ searchParams }: PageProps<"/members/
         ) : (
           <p>No purchases yet.</p>
         )}
-        {/* Server action creating a Stripe Billing Portal session goes here (docs/integrations.md). */}
-        <button type="button" disabled>
-          Receipts and payment methods (Stripe portal, connected in phase 4)
-        </button>
+        {query.notice === "billing-none" && <p role="status">There are no Stripe receipts for this account yet.</p>}
+        {query.notice === "billing-unavailable" && (
+          <p role="alert">Billing is unavailable right now. Please try again in a few minutes.</p>
+        )}
+        <form action={openBillingPortal}>
+          <button type="submit">Receipts and payment methods</button>
+        </form>
       </section>
 
       <section aria-labelledby="support">

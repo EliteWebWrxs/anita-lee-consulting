@@ -91,3 +91,30 @@ export const MEMBER_DOWNLOAD_FILE_QUERY = /* groq */ `*[_type == "lesson" && _id
 
 /** Fields a public query must never contain (checked by tests). */
 export const PAID_FIELD_NAMES = ["body", "video", "videoId", "downloads", "file.asset", "stripePriceId"] as const;
+
+/**
+ * SERVER (commerce). Never rendered: used by the checkout action and the
+ * Stripe webhook to map a course to its Stripe price. `stripePriceId` is
+ * not secret, but it is kept out of PUBLIC_* queries so the client never
+ * chooses or sees which price is charged.
+ */
+export const SERVER_COURSE_CHECKOUT_QUERY = /* groq */ `*[_type == "course" && slug.current == $slug][0]{
+  _id, title, "slug": slug.current, status, stripePriceId, mailchimpTag
+}`;
+
+/** SERVER. Courses unlocked by the given Stripe price ids (webhook). */
+export const SERVER_COURSES_BY_PRICE_QUERY = /* groq */ `*[_type == "course" && stripePriceId in $priceIds]{
+  _id, title, "slug": slug.current, stripePriceId, mailchimpTag
+}`;
+
+/** SERVER. Names and buyer tags for course keys (outbox emails and Mailchimp tags). */
+export const SERVER_COURSES_COMMERCE_BY_ID_QUERY = /* groq */ `*[_type == "course" && _id in $ids]{
+  _id, title, "slug": slug.current, mailchimpTag
+}`;
+
+/**
+ * PAID. The lesson's video host id, read ONLY by getSignedPlayback after
+ * has_course_access passed. Never sent to the browser except as the Mux
+ * playback id paired with a short-lived signed token.
+ */
+export const MEMBER_LESSON_VIDEO_QUERY = /* groq */ `*[_type == "lesson" && _id == $lessonId][0].video{ provider, videoId, durationSeconds }`;

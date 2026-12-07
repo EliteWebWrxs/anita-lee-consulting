@@ -79,7 +79,7 @@ Every function has `set search_path = ''`, explicit `revoke ... from public, ano
 
 ## 5. Flows and edge cases
 
-**Webhook grant (service role only).** `/api/webhooks/stripe` verifies the signature on the raw body, then:
+**Webhook grant (service role only).** `/api/stripe/webhook` verifies the signature on the raw body, then:
 1. `stripe_event_begin(evt.id, type, object_id, livemode)`. If false, return 200 (duplicate already processed).
 2. Re-fetch the object from Stripe (session with `line_items`, charge, subscription). Map line item price ids to course `_id`s through Sanity.
 3. Call one function, `fulfill_checkout` / `record_refund` / `record_dispute` / `sync_subscription`. Each is a single transaction that also inserts outbox rows.

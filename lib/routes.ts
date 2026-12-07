@@ -16,6 +16,12 @@ export const routes = {
   thanks: (slug: string) => `/thanks/${slug}`,
 } as const;
 
+/**
+ * Reserved /thanks slug for Stripe Checkout's success_url. A free resource
+ * must never use this slug.
+ */
+export const PURCHASE_THANKS_SLUG = "purchase";
+
 /** App-owned member, auth and admin URLs. None of these are indexable. */
 export const memberRoutes = {
   signIn: (next?: string) => (next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in"),

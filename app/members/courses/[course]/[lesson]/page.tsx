@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Needed } from "@/components/content/needed";
 import { RichText } from "@/components/content/rich-text";
+import { LessonVideo } from "@/components/members/lesson-video";
 import { fetchCourses } from "@/lib/courses/fetch";
 import { MEMBER_LESSON_CONTENT_QUERY } from "@/lib/courses/queries";
 import type { MemberLessonContent } from "@/lib/courses/types";
@@ -54,9 +55,16 @@ export default async function LessonPage({ params }: PageProps<"/members/courses
       {content.hasVideo && (
         <section aria-label="Video">
           {playback ? (
-            <p>[Video player for signed playback renders here]</p>
+            <LessonVideo
+              playbackId={playback.playbackId}
+              token={playback.token}
+              thumbnailToken={playback.thumbnailToken}
+              storyboardToken={playback.storyboardToken}
+              title={content.title ?? "Lesson video"}
+              lessonId={lesson._id}
+            />
           ) : (
-            <p>The video player is not connected yet. [NEEDED: video host decision, docs/sanity.md]</p>
+            <p>Video is temporarily unavailable. Your progress is saved.</p>
           )}
           {progressRow && progressRow.last_position_seconds > 0 && <p>Resume at {formatPosition(progressRow.last_position_seconds)}</p>}
         </section>
@@ -125,7 +133,9 @@ async function loadPlayback(lessonId: string): Promise<SignedPlayback | null> {
   try {
     return await getSignedPlayback(lessonId);
   } catch (error) {
-    if (error instanceof VideoNotConfiguredError) return null;
-    throw error;
+    // Not configured, no Mux video on the lesson, or a Mux/Sanity outage: the
+    // lesson text and downloads still render.
+    console.warn(JSON.stringify({ scope: "mux.playback", lesson: lessonId, error: error instanceof VideoNotConfiguredError ? "not_configured" : "sign_failed" }));
+    return null;
   }
 }
