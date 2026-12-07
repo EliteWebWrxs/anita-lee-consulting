@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { syncLessonProgress } from "@/app/members/courses/[course]/[lesson]/actions";
 import { Icon } from "@/components/ui/icon";
+import { track, type LessonAnalytics } from "@/lib/analytics/events";
 import { buttonClass } from "@/components/ui/button";
 import { hasPendingCompletion, parseQueue, QUEUE_KEY, type QueuedWrite } from "@/lib/members/progress-queue";
 import { LESSON_COPY } from "@/lib/members/lesson-copy";
@@ -69,8 +70,10 @@ export function LessonActionBar({
   nextHref,
   finishHref,
   canUndo,
+  analytics,
 }: {
   target: ProgressTarget;
+  analytics?: LessonAnalytics;
   initialDone: boolean;
   nextHref: string | null;
   finishHref: string;
@@ -95,15 +98,24 @@ export function LessonActionBar({
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  const completing = useRef(false);
   const markComplete = useCallback(() => {
     setOverride(true);
     setAnimate(true);
     write(target.course, target.lesson, { completed: true });
-    // analytics: lesson_complete fires after the save is confirmed (docs/analytics-plan.md).
+    completing.current = true;
   }, [target.course, target.lesson, write]);
+
+  // analytics: lesson_complete once the completion is saved (not on the optimistic tap).
+  useEffect(() => {
+    if (status !== "saved" || !completing.current) return;
+    completing.current = false;
+    if (analytics) track("lesson_complete", analytics);
+  }, [status, analytics]);
 
   const undo = useCallback(() => {
     forget(target.course, target.lesson);
+    completing.current = false;
     setOverride(false);
     setAnimate(false);
     setToast(LESSON_COPY.undoToast);

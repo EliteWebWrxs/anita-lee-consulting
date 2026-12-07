@@ -9,7 +9,8 @@ import { ArrowLink, Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { isRenderable } from "@/lib/content/needed";
 import { QUESTION_TEXT, QUIZ } from "@/lib/pages/quiz";
-import { DIMENSIONS, QUESTIONS, STAGE_THRESHOLDS_PERCENT, type QuizResult } from "@/lib/tools/readiness-quiz";
+import { track } from "@/lib/analytics/events";
+import { DIMENSIONS, QUESTIONS, QUIZ_ID, STAGE_THRESHOLDS_PERCENT, type QuizResult } from "@/lib/tools/readiness-quiz";
 import { runQuiz, type QuizState } from "./quiz-actions";
 
 const TOTAL = QUESTIONS.length;
@@ -21,6 +22,7 @@ const ARC_LABELS = { align: "Align", build: "Build", create: "Create" } as const
  * Without JS all 11 questions render in one form. With JS: one question per
  * screen, no auto-advance, focus to each new legend. Scoring runs on the
  * server (lib/tools/readiness-quiz); answers are not stored.
+ * analytics: quiz_start on the first answer, quiz_complete with the stage only.
  */
 export function ReadinessQuiz() {
   const [state, action, pending] = useActionState<QuizState, FormData>(runQuiz, { status: "idle" });
@@ -34,8 +36,11 @@ export function ReadinessQuiz() {
   const legendRefs = useRef<(HTMLLegendElement | null)[]>([]);
   const resultRef = useRef<HTMLHeadingElement>(null);
 
+  const started = useRef(false);
   useEffect(() => {
-    if (state.status === "done") resultRef.current?.focus();
+    if (state.status !== "done") return;
+    resultRef.current?.focus();
+    track("quiz_complete", { quiz_id: QUIZ_ID, result_stage: state.result.stage });
   }, [state]);
 
   const shown: QuizState = cleared ? { status: "idle" } : state;
@@ -117,6 +122,10 @@ export function ReadinessQuiz() {
                       value={option.id}
                       required
                       onChange={() => {
+                        if (!started.current) {
+                          started.current = true;
+                          track("quiz_start", { quiz_id: QUIZ_ID });
+                        }
                         setAnswers((a) => ({ ...a, [question.id]: option.id }));
                         setMissing(null);
                       }}

@@ -6,6 +6,7 @@ import { Needed } from "@/components/content/needed";
 import { RingSpinner } from "@/components/rings/ring-spinner";
 import { buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { track } from "@/lib/analytics/events";
 import { onBookingSuccess } from "./booking-events";
 import { CalcomEmbed } from "./calcom-embed";
 import { CalendlyEmbed } from "./calendly-embed";
@@ -15,7 +16,8 @@ import { CalendlyEmbed } from "./calendly-embed";
  * NEXT_PUBLIC_BOOKING_PROVIDER ("calcom" default, "calendly" stub). Reserves
  * its height (no layout shift), shows a loading line, and after 8 s without
  * the calendar shows the content's fallback with a direct Cal.com link.
- * analytics: book_call via onBookingSuccess (./booking-events).
+ * analytics: book_call_open on mount (the /book page embed), book_call on
+ * the provider's booking-success message (./booking-events). Discovery calls only.
  */
 const PROVIDER = process.env.NEXT_PUBLIC_BOOKING_PROVIDER === "calendly" ? "calendly" : "calcom";
 const CAL_LINK = process.env.NEXT_PUBLIC_CALCOM_BOOKING_LINK?.trim();
@@ -37,6 +39,13 @@ export const BOOKING_COPY = {
 } as const;
 
 export function BookingEmbed() {
+  useEffect(() => {
+    track("book_call_open", { call_type: "discovery", form_location: "book_page" });
+    return onBookingSuccess((detail) =>
+      track("book_call", { call_type: "discovery", booking_source: detail.provider === "calendly" ? "calendly" : "cal_com" }),
+    );
+  }, []);
+
   return (
     <div>
       <p className="notice flex gap-3">

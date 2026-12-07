@@ -1,3 +1,4 @@
+import type { LessonAnalytics } from "@/lib/analytics/events";
 import Link from "next/link";
 import { LESSON_STATUS_LABELS, type LessonStatus } from "@/lib/members/progress";
 import { LESSON_COPY } from "@/lib/members/lesson-copy";
@@ -26,6 +27,8 @@ export type LessonViewProps = {
   resumeSeconds: number;
   target: ProgressTarget;
   canUndo: boolean;
+  /** Ids for lesson_complete / file_download (live lessons only). */
+  analytics?: LessonAnalytics;
 };
 
 /**
@@ -72,7 +75,7 @@ export function LessonView(props: LessonViewProps) {
             </h2>
             <ul className="mt-3 border-t border-(--m-line)">
               {props.downloads.map((download) => (
-                <DownloadRow key={download.key} download={download} />
+                <DownloadRow key={download.key} download={download} lessonId={props.analytics?.lesson_id} />
               ))}
             </ul>
           </section>
@@ -102,6 +105,7 @@ export function LessonView(props: LessonViewProps) {
       <div aria-hidden="true" className="h-[calc(124px+env(safe-area-inset-bottom))] lg:hidden" />
       <LessonActionBar
         target={props.target}
+        analytics={props.analytics}
         initialDone={status === "done"}
         nextHref={props.next?.href ?? null}
         finishHref={course.href}

@@ -45,6 +45,7 @@ export default async function ThanksPage({ params, searchParams }: PageProps<"/t
       body={thanks?.thankYouBody}
       fileUrl={fileUrl}
       listFailed={listFailed}
+      resourceId={slug}
     />
   );
 }

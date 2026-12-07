@@ -8,14 +8,16 @@
 import type { FormLocation } from "@/lib/mailchimp/tags";
 
 type CallType = "discovery" | "consulting" | "speaking";
-type Item = { item_id: string; item_name: string; item_category: "challenge" | "course" | "consulting"; price?: number; quantity?: number };
+export type AnalyticsItem = { item_id: string; item_name: string; item_category: "challenge" | "course" | "consulting"; price?: number; quantity?: number };
+
+export type LessonAnalytics = { course_id: string; module_id: string; lesson_id: string; lesson_position: number };
 
 export type EventMap = {
   page_view: { page_location: string; page_title?: string };
   generate_lead: { form_location: FormLocation; lead_source: string; interest?: string };
   login: { method: "email" | "code" | "password" };
-  view_item: { items: Item[]; value?: number; currency?: "USD" };
-  begin_checkout: { items: Item[]; value?: number; currency?: "USD" };
+  view_item: { items: AnalyticsItem[]; value?: number; currency?: "USD" };
+  begin_checkout: { items: AnalyticsItem[]; value?: number; currency?: "USD" };
   book_call: { call_type: CallType; booking_source: "cal_com" | "calendly" };
   book_call_open: { call_type: CallType; form_location: string };
   speaking_inquiry: { inquiry_type: string; org_type: string };
@@ -24,8 +26,8 @@ export type EventMap = {
   quiz_complete: { quiz_id: string; result_stage: string };
   calculator_complete: { calculator_id: string; result_band: string };
   resource_download: { resource_id: string; file_type: string };
-  lesson_start: { course_id: string; module_id: string; lesson_id: string; lesson_position: number };
-  lesson_complete: { course_id: string; module_id: string; lesson_id: string; lesson_position: number };
+  lesson_start: LessonAnalytics;
+  lesson_complete: LessonAnalytics;
   file_download: { lesson_id: string; file_type: string };
   form_error: { area: "signup" | "checkout" | "booking" | "inquiry" | "contact"; error_code: string };
   consent_update: { analytics: "granted" | "denied" };
@@ -58,4 +60,17 @@ export function track<E extends EventName>(name: E, params: EventMap[E]): void {
   const gtag = (window as Window & { gtag?: Gtag }).gtag;
   if (!gtag) return;
   gtag("event", name, { ...sanitizeParams(params), ...(GA_DEBUG ? { debug_mode: true } : {}) });
+}
+
+/** GA item for a checkout offer ("challenge:vip", "course:slug"). The price is the displayed one, never the Stripe amount. */
+export function offerItem(offer: string, name: string, priceDisplay?: string | null): AnalyticsItem {
+  const [kind = "", id = ""] = offer.split(":");
+  const price = Number(priceDisplay?.replace(/[$,\s]/g, ""));
+  return {
+    item_id: kind === "challenge" ? `challenge_${id}` : id,
+    item_name: name,
+    item_category: kind === "challenge" ? "challenge" : "course",
+    ...(Number.isFinite(price) && price > 0 ? { price } : {}),
+    quantity: 1,
+  };
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Needed } from "@/components/content/needed";
 import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { offerItem, track } from "@/lib/analytics/events";
 import { startCheckout, type CheckoutState } from "@/lib/stripe/actions";
 
 const MESSAGES: Record<Exclude<CheckoutState["status"], "idle" | "not-configured">, string> = {
@@ -15,6 +16,7 @@ const MESSAGES: Record<Exclude<CheckoutState["status"], "idle" | "not-configured
  * Buy button (docs/design-spec.md 4.13). Posts only an offer reference; the
  * server picks the price and redirects to Stripe's hosted Checkout.
  * analytics: begin_checkout on submit (client), purchase from the webhook (server).
+ * Failures fire form_error { area: "checkout" }.
  */
 export function CheckoutButton({
   offer,
@@ -22,9 +24,14 @@ export function CheckoutButton({
   variant = "primary",
   errorMessage,
   className,
+  itemName,
+  priceDisplay,
 }: {
   offer: string;
   label: string;
+  /** For begin_checkout: the product name and displayed price (e.g. "$97"). */
+  itemName: string;
+  priceDisplay?: string | null;
   variant?: ButtonVariant;
   /** Page-specific wording for the error state (e.g. the challenge's). */
   errorMessage?: string;
@@ -34,8 +41,19 @@ export function CheckoutButton({
   // New random id per mount: Stripe dedupes double clicks with it.
   const [attempt] = useState(() => crypto.randomUUID());
 
+  useEffect(() => {
+    if (state.status === "error" || state.status === "unavailable") track("form_error", { area: "checkout", error_code: state.status });
+  }, [state]);
+
   return (
-    <form action={action} className={className}>
+    <form
+      action={action}
+      className={className}
+      onSubmit={() => {
+        const item = offerItem(offer, itemName, priceDisplay);
+        track("begin_checkout", { items: [item], ...(item.price ? { value: item.price, currency: "USD" as const } : {}) });
+      }}
+    >
       <input type="hidden" name="offer" value={offer} />
       <input type="hidden" name="attempt" value={attempt} />
       <Button type="submit" variant={variant} size="lg" loading={pending} loadingLabel="Opening secure checkout…" className="w-full">

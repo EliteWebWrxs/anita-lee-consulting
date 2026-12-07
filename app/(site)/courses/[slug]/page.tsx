@@ -10,6 +10,8 @@ import { RichText } from "@/components/content/rich-text";
 import { SanityImage } from "@/components/content/sanity-image";
 import { CheckList } from "@/components/page/check-list";
 import { FaqList, type Faq } from "@/components/page/faq-list";
+import { TrackViewItem } from "@/components/analytics/track-view-item";
+import { offerItem } from "@/lib/analytics/events";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ArrowLink, ButtonLink } from "@/components/ui/button";
@@ -62,7 +64,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
   const buy = (id: string, variant: "primary" | "secondary" = "primary") =>
     open ? (
       <div id={id}>
-        <CheckoutButton offer={`course:${slug}`} label={enrollLabel} variant={variant} />
+        <CheckoutButton offer={`course:${slug}`} itemName={name} priceDisplay={course.priceDisplay} label={enrollLabel} variant={variant} />
       </div>
     ) : (
       <div id={id}>
@@ -75,6 +77,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
   return (
     <>
+      <TrackViewItem items={[offerItem(`course:${slug}`, name, course.priceDisplay)]} />
       <JsonLd
         nodes={[
           ...courseGraph({
@@ -279,7 +282,7 @@ export default async function CourseSalesPage({ params }: PageProps<"/courses/[s
 
       {open && (
         <StickyBuyBar name={name}>
-          <CheckoutButton offer={`course:${slug}`} label={enrollLabel} />
+          <CheckoutButton offer={`course:${slug}`} itemName={name} priceDisplay={course.priceDisplay} label={enrollLabel} />
         </StickyBuyBar>
       )}
     </>

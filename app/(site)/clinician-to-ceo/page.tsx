@@ -7,9 +7,11 @@ import { CheckList } from "@/components/page/check-list";
 import { FaqList } from "@/components/page/faq-list";
 import { ChallengeRing } from "@/components/rings/challenge-ring";
 import { InView } from "@/components/rings/in-view";
+import { TrackViewItem } from "@/components/analytics/track-view-item";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowLink, buttonClass } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { offerItem } from "@/lib/analytics/events";
 import { hasText, isRenderable, isSlotRenderable } from "@/lib/content/needed";
 import { CHALLENGE, type Seat } from "@/lib/pages/challenge";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -34,6 +36,7 @@ export default function ChallengePage() {
 
   return (
     <>
+      <TrackViewItem items={join.seats.map((seat) => offerItem(`challenge:${seat.tier}`, `Clinician to CEO challenge, ${seat.name}`, seat.price))} />
       <JsonLd
         nodes={[
           ...offerServiceGraph({
@@ -254,7 +257,7 @@ export default function ChallengePage() {
           <p className="mt-4 max-w-[56ch] text-fog">{close.body}</p>
           <div className="mt-8 grid max-w-[44rem] gap-4 sm:grid-cols-2">
             {join.seats.map((seat) => (
-              <CheckoutButton key={seat.tier} offer={`challenge:${seat.tier}`} label={seat.button} variant={seat.tier === "vip" ? "primary" : "secondary"} errorMessage={join.unavailable} />
+              <CheckoutButton key={seat.tier} offer={`challenge:${seat.tier}`} itemName={`Clinician to CEO challenge, ${seat.name}`} priceDisplay={seat.price} label={seat.button} variant={seat.tier === "vip" ? "primary" : "secondary"} errorMessage={join.unavailable} />
             ))}
           </div>
         </div>
@@ -302,7 +305,7 @@ function SeatPanel({ seat, extraRow, unavailable }: { seat: Seat; extraRow: stri
           <ContentText text={seat.note} />
         </p>
       )}
-      <CheckoutButton offer={`challenge:${seat.tier}`} label={seat.button} errorMessage={unavailable} className="mt-auto pt-8" />
+      <CheckoutButton offer={`challenge:${seat.tier}`} itemName={`Clinician to CEO challenge, ${seat.name}`} priceDisplay={seat.price} label={seat.button} errorMessage={unavailable} className="mt-auto pt-8" />
     </article>
   );
 }

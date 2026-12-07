@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { buttonClass } from "@/components/ui/button";
+import { track } from "@/lib/analytics/events";
 import { CONSENT_COPY, FOOTER_COPY } from "@/lib/content/microcopy";
 import { CONSENT_COOKIE, OPEN_CONSENT_EVENT, readConsent, type ConsentChoice } from "./consent";
 
@@ -14,7 +15,8 @@ function saveConsent(choice: ConsentChoice) {
   document.cookie = `${CONSENT_COOKIE}=${choice}; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax${secure}`;
   document.documentElement.dataset.consent = choice;
   (window as Window & { gtag?: Gtag }).gtag?.("consent", "update", { analytics_storage: choice });
-  // analytics: consent_update { analytics: choice } once GA is wired (docs/analytics-plan.md).
+  // Sent only when granted (track() is a no-op without consent).
+  track("consent_update", { analytics: choice });
 }
 
 /**

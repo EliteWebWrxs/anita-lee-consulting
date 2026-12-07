@@ -1,3 +1,4 @@
+import { TrackedDownload } from "@/components/analytics/tracked-download";
 import { ContentText, Needed } from "@/components/content/needed";
 import { RichText } from "@/components/content/rich-text";
 import { Seal } from "@/components/rings/seal";
@@ -17,7 +18,10 @@ export function ThanksView({
   body,
   fileUrl,
   listFailed = false,
+  resourceId,
 }: {
+  /** Resource slug for resource_download. */
+  resourceId?: string;
   copy: ThanksCopy;
   /** Sanity overrides. */
   heading?: string | null;
@@ -39,10 +43,10 @@ export function ThanksView({
 
         {action?.kind === "download" &&
           (fileUrl ? (
-            <a href={fileUrl} className={buttonClass({ size: "lg", className: "mt-8 w-full sm:w-auto" })} download>
+            <TrackedDownload href={fileUrl} resourceId={resourceId ?? "resource"} className={buttonClass({ size: "lg", className: "mt-8 w-full sm:w-auto" })}>
               {/* "(PDF, [size])": the size slot drops with its brackets in production until it's known. */}
               {isSlotRenderable(action.label) ? <ContentText text={action.label} /> : action.label.split(" (")[0]}
-            </a>
+            </TrackedDownload>
           ) : (
             <div className="mt-8">
               <Needed>PDF file in Sanity (delivery file for this resource)</Needed>

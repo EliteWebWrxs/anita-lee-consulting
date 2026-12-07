@@ -4,6 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { ContentText, Needed } from "@/components/content/needed";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { track } from "@/lib/analytics/events";
 import { isSlotRenderable } from "@/lib/content/needed";
 import type { InquiryState } from "@/lib/forms/inquiry";
 import { submitContactMessage, submitSpeakingInquiry } from "@/lib/forms/inquiry-actions";
@@ -42,6 +43,8 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
   const [offline, setOffline] = useState(false);
   const id = useId();
   const summaryRef = useRef<HTMLDivElement>(null);
+  /** Select answers from the last submit (categorical only; never free text) for the analytics event. */
+  const sentValues = useRef<Record<string, string>>({});
   const sentRef = useRef<HTMLHeadingElement>(null);
   const copy = COPY[kind];
   const fields = INQUIRY_FIELDS[kind];
@@ -49,9 +52,16 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
   const errorEntries = fields.filter((f) => state.errors[f.name]);
 
   useEffect(() => {
-    if (state.status === "sent") sentRef.current?.focus();
-    else if (state.status !== "idle") summaryRef.current?.focus();
-  }, [state]);
+    if (state.status === "sent") {
+      sentRef.current?.focus();
+      const values = sentValues.current;
+      if (kind === "speaking") track("speaking_inquiry", speakingParams(values));
+      else track("contact_submit", { inquiry_type: slug(values.role) });
+    } else if (state.status !== "idle") {
+      summaryRef.current?.focus();
+      track("form_error", { area: kind === "speaking" ? "inquiry" : "contact", error_code: state.status });
+    }
+  }, [state, kind]);
 
   if (state.status === "sent") {
     return (
@@ -86,6 +96,10 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
           return;
         }
         setOffline(false);
+        const data = new FormData(e.currentTarget);
+        sentValues.current = Object.fromEntries(
+          fields.filter((f) => f.type === "select").map((f) => [f.name, String(data.get(f.name) ?? "")]),
+        );
       }}
       className="inquiry-form"
     >
@@ -142,6 +156,21 @@ export function InquiryForm({ kind, defaults = {} }: { kind: InquiryKind; defaul
       </Button>
     </form>
   );
+}
+
+/** Dropdown answer → short snake_case value for GA ("Healthcare organization" → "healthcare_organization"). */
+function slug(value: string | undefined): string {
+  return (value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "unspecified";
+}
+
+/** analytics-plan: inquiry_type keynote / workshop / other; org_type healthcare_org / other (from dropdowns only). */
+function speakingParams(values: Record<string, string>) {
+  const format = values.format ?? "";
+  const healthcare = /nurses|physicians|healthcare/i.test(values.audienceType ?? "");
+  return {
+    inquiry_type: format === "Keynote" ? "keynote" : format === "Workshop" ? "workshop" : "other",
+    org_type: healthcare ? "healthcare_org" : "other",
+  };
 }
 
 function Field({ field, id, value, error }: { field: InquiryFieldDef; id: string; value?: string; error?: string }) {

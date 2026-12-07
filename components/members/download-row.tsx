@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/icon";
+import { track } from "@/lib/analytics/events";
 import { LESSON_COPY } from "@/lib/members/lesson-copy";
 
 export type LessonDownload = {
@@ -28,7 +29,7 @@ function fileNameFrom(disposition: string | null, fallback: string): string {
  * a failure or lost access shows the right message under the row instead of
  * an error page. analytics: file_download on success.
  */
-export function DownloadRow({ download }: { download: LessonDownload }) {
+export function DownloadRow({ download, lessonId }: { download: LessonDownload; lessonId?: string }) {
   const [problem, setProblem] = useState<"failed" | "denied" | null>(download.demoState ?? null);
   const [busy, setBusy] = useState(false);
   const metaId = useId();
@@ -52,6 +53,7 @@ export function DownloadRow({ download }: { download: LessonDownload }) {
       link.href = url;
       link.download = fileNameFrom(response.headers.get("Content-Disposition"), download.name);
       link.click();
+      if (lessonId) track("file_download", { lesson_id: lessonId, file_type: (download.type ?? "file").toLowerCase() });
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {
       setProblem("failed");

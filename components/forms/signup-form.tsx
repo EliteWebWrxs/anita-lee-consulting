@@ -5,6 +5,7 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { Needed } from "@/components/content/needed";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { track } from "@/lib/analytics/events";
 import { isEmail } from "@/lib/forms/validate";
 import { showNeeded } from "@/lib/content/needed";
 import { SIGNUP_COPY } from "@/lib/content/microcopy";
@@ -85,8 +86,14 @@ export function SignupForm({
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   useEffect(() => {
-    if (state.status === "done") successRef.current?.focus();
-  }, [state.status]);
+    if (state.status === "done") {
+      successRef.current?.focus();
+      track("generate_lead", { form_location: formLocation, lead_source: leadSource ?? resourceSlug ?? "newsletter" });
+    } else if (state.status === "error" || state.status === "blocked" || state.status === "invalid") {
+      track("form_error", { area: "signup", error_code: state.status });
+    }
+    // One event per server answer (the state object changes once per submit).
+  }, [state, formLocation, leadSource, resourceSlug]);
 
   if (state.status === "done") {
     const successBody = successCopy ? successCopy.body : SIGNUP_COPY.successBody;

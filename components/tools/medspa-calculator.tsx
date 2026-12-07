@@ -9,7 +9,8 @@ import { ArrowLink, Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { isRenderable } from "@/lib/content/needed";
 import { CALCULATOR } from "@/lib/pages/calculator";
-import { FIXED_COST_KEYS, LIMITS, type Adjustment, type CalculatorResult, type ValidationError } from "@/lib/tools/medspa-calculator";
+import { track } from "@/lib/analytics/events";
+import { CALCULATOR_ID, FIXED_COST_KEYS, LIMITS, type Adjustment, type CalculatorResult, type ValidationError } from "@/lib/tools/medspa-calculator";
 import { runCalculator, type CalculatorState } from "./calculator-actions";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -58,7 +59,7 @@ let nextRowId = 1;
  * and maths (lib/tools/medspa-calculator); nothing is stored or sent. Works
  * without JS as a plain form (one service). With JS the form isn't reset
  * after a run, so numbers stay put while the member tweaks them.
- * analytics: calculator_complete (result_band only, never numbers) — chunk E.
+ * analytics: calculator_complete with result_band only (never the typed numbers).
  */
 export function MedspaCalculator() {
   const [state, action, pending] = useActionState<CalculatorState, FormData>(runCalculator, { status: "idle" });
@@ -74,6 +75,7 @@ export function MedspaCalculator() {
   const errorFor = (path: string) => errors.find((e) => e.path === path);
 
   useEffect(() => {
+    if (state.status === "done") track("calculator_complete", { calculator_id: CALCULATOR_ID, result_band: state.result.resultBand });
     if (state.status === "done") {
       if (window.matchMedia("(max-width: 63.99rem)").matches) resultRef.current?.scrollIntoView({ block: "start" });
       resultRef.current?.focus({ preventScroll: true });

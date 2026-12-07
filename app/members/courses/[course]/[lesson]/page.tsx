@@ -46,6 +46,7 @@ export default async function LessonPage({ params }: PageProps<"/members/courses
   const next = lessons[index + 1];
   const { moduleNumber, lessonInModule } = lessonNumbers(outline, lesson);
   const title = content.title ?? lesson.title ?? "Lesson";
+  const analytics = { course_id: outline._id, module_id: lesson.moduleId, lesson_id: lesson._id, lesson_position: lesson.position };
 
   const video: LessonVideoSource | null = !content.hasVideo
     ? null
@@ -62,7 +63,7 @@ export default async function LessonPage({ params }: PageProps<"/members/courses
 
   return (
     <>
-      <RecordLessonOpen action={recordLessonOpened.bind(null, courseSlug, lessonSlug)} />
+      <RecordLessonOpen action={recordLessonOpened.bind(null, courseSlug, lessonSlug)} firstOpen={!progressRow} analytics={analytics} />
       <LessonView
         course={{ title: outline.title ?? "Course", href: memberRoutes.course(courseSlug) }}
         position={lesson.position}
@@ -87,6 +88,7 @@ export default async function LessonPage({ params }: PageProps<"/members/courses
         target={{ mode: "live", course: courseSlug, lesson: lessonSlug }}
         // Undo needs an "unmark" action; save_lesson_progress never undoes completion (design-spec 6.5: omit Undo).
         canUndo={false}
+        analytics={analytics}
       />
     </>
   );
