@@ -3,12 +3,16 @@ import { describe, expect, it } from "vitest";
 import { parseNeeded } from "@/lib/content/needed";
 import { ABOUT } from "./about";
 import { BOOK } from "./book";
+import { CALCULATOR } from "./calculator";
 import { CHALLENGE } from "./challenge";
+import { CHECKLIST } from "./checklist";
 import { CONSULTING } from "./consulting";
 import { CONTACT } from "./contact";
 import { COURSE_TEMPLATE, COURSES_INDEX } from "./courses";
+import { QUESTION_TEXT, QUIZ } from "./quiz";
 import { RESOURCES } from "./resources";
 import { SPEAKING } from "./speaking";
+import { PURCHASE_THANKS, SUBSCRIBED, THANKS, THANKS_SHARED } from "./thanks";
 
 /** The content file with markdown emphasis removed, so "*Grieving With Grace*" matches plain text. */
 function source(file: string): string {
@@ -98,5 +102,69 @@ describe("page copy is verbatim from docs/content/pages", () => {
   it("states no price beyond the confirmed $97 GA and $197 VIP", () => {
     const all = JSON.stringify([ABOUT, CONSULTING, CHALLENGE, COURSES_INDEX, SPEAKING, RESOURCES, BOOK, CONTACT]);
     expect(all.match(/\$\d+(?:,\d{3})*/g)?.sort()).toEqual(["$197", "$197", "$197", "$97", "$97", "$97", "$97"].sort());
+  });
+});
+
+/** Layout labels and design-spec strings in the tool and thank-you modules (not single runs in their content file). */
+const TOOL_LAYOUT = new Set([
+  "Payment processing",
+  "e.g. Neurotoxin, per area",
+  "Calculating…",
+  "Enter your numbers and press Calculate my estimate.",
+  "Costs exceed revenue",
+  "By service",
+  "By service table",
+  "Service",
+  "Next",
+  "Back",
+  "Choose one answer to continue",
+  "Scoring…",
+  "Your stage",
+  "Next steps",
+  "Suggested next focus",
+  "Align",
+  "Build",
+  "Create",
+  "Early days",
+  "Solid",
+  "What's inside",
+  "Who made this",
+  "About Anita",
+  "Align:",
+  "Build:",
+  "Create:",
+  "Who it's for:",
+  "What it isn't:",
+  "Business education, not legal, financial or clinical advice.",
+  "Download the checklist (PDF,",
+  ")",
+  "What to do now",
+  "Go to sign in",
+  "Back to home",
+  "Nothing after 15 minutes? Email ",
+  "info@anitaleeconsulting.com",
+  " with the email you paid with. Don't send card details.",
+  "Take the free self-check and see where you are on the circle.",
+  "Run my numbers",
+  "See the Clinician to CEO challenge",
+  "The startup checklist has the questions",
+  "Run your numbers",
+  "See the challenge",
+  "Book a call with Anita",
+  "Get the startup checklist",
+]);
+
+const RESOURCE_COPY: [string, string, unknown][] = [
+  ["content/resources/medspa-profit-calculator.md", "CALCULATOR", CALCULATOR],
+  ["content/resources/readiness-quiz.md", "QUIZ", [QUIZ, QUESTION_TEXT]],
+  ["content/resources/startup-checklist.md", "CHECKLIST", CHECKLIST],
+  ["content/pages/thanks-and-delivery.md", "THANKS", [THANKS_SHARED, THANKS, SUBSCRIBED, PURCHASE_THANKS]],
+];
+
+describe("tool, landing and thank-you copy is verbatim from docs/content", () => {
+  it.each(RESOURCE_COPY)("%s → %s", (file, _name, copy) => {
+    const md = source(file);
+    const missing = runs(copy).filter((text) => !TOOL_LAYOUT.has(text) && !LAYOUT_STRINGS.has(text) && !md.includes(text.trim()) && !SHARED.includes(text));
+    expect(missing).toEqual([]);
   });
 });

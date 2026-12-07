@@ -1,31 +1,58 @@
 import type { Metadata } from "next";
-import { ResourceLanding } from "@/components/content/resource-landing";
-import { MedspaCalculator } from "@/components/tools/medspa-calculator";
-import { getFreeResource } from "@/lib/content/resources";
+import Link from "next/link";
+import { ContentText } from "@/components/content/needed";
+import { ToolLanding } from "@/components/content/resource-landing";
+import { JsonLd } from "@/components/seo/json-ld";
+import { CalculatorDisclaimer, MedspaCalculator } from "@/components/tools/medspa-calculator";
+import { isRenderable } from "@/lib/content/needed";
+import { CALCULATOR } from "@/lib/pages/calculator";
 import { routes, TOOL_SLUGS } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { webApplicationGraph } from "@/lib/seo/schema";
 
-const SLUG = TOOL_SLUGS.calculator;
+const PATH = routes.freeResource(TOOL_SLUGS.calculator);
 
-export async function generateMetadata(): Promise<Metadata> {
-  const resource = await getFreeResource(SLUG);
-  return pageMetadata({
-    title: "MedSpa Profit Calculator: Free Tool for Clinician Owners",
-    description: "Free medspa profit calculator. Estimates only; not financial advice.",
-    path: routes.freeResource(SLUG),
-    seo: resource?.seo,
-  });
+export function generateMetadata(): Metadata {
+  return pageMetadata({ ...CALCULATOR.seo, path: PATH });
 }
 
-export default async function CalculatorPage() {
-  const resource = await getFreeResource(SLUG);
+/** MedSpa profit calculator landing (docs/design-spec.md 4.14, 4.16). Copy: lib/pages/calculator.ts. */
+export default function CalculatorPage() {
   return (
-    <ResourceLanding resource={resource} fallbackTitle="MedSpa profit calculator">
-      <section aria-labelledby="calculator">
-        <h2 id="calculator">Calculator</h2>
-        <p>Results are estimates based only on the numbers you enter.</p>
+    <>
+      <JsonLd nodes={webApplicationGraph({ path: PATH, name: CALCULATOR.heading, description: CALCULATOR.seo.description })} />
+      <ToolLanding
+        eyebrow={CALCULATOR.eyebrow}
+        heading={CALCULATOR.heading}
+        width="wide"
+        intro={
+          <>
+            <p className="text-[1.125rem]">{CALCULATOR.subhead}</p>
+            <p className="mt-3">
+              <Link href="#calculator-disclaimer" className="inline-flex min-h-12 items-center rounded-pill border border-line px-4 text-small font-semibold hover:border-teal">
+                {CALCULATOR.disclaimerChip}
+              </Link>
+            </p>
+            {isRenderable(CALCULATOR.privacy) && (
+              <p className="mt-3 text-small">
+                <ContentText text={CALCULATOR.privacy} />
+              </p>
+            )}
+            <ol className="mt-6 flex list-decimal flex-col gap-1 pl-5">
+              {CALCULATOR.howTo.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="mt-3 text-small">{CALCULATOR.howToNote}</p>
+          </>
+        }
+      >
         <MedspaCalculator />
-      </section>
-    </ResourceLanding>
+        <div id="calculator-disclaimer" className="mt-12 scroll-mt-20 border-t border-line pt-6">
+          <CalculatorDisclaimer />
+        </div>
+        <p className="mt-6 text-small text-fg-muted">{CALCULATOR.madeBy}</p>
+      </ToolLanding>
+    </>
   );
 }

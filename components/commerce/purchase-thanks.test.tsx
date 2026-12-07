@@ -33,7 +33,7 @@ describe("checkout success page", () => {
     } as never);
     const html = renderToStaticMarkup(element);
     expect(html).toContain("Your access is being set up");
-    expect(html).toContain("Check your email");
+    expect(html).toContain("Within a few minutes you&#x27;ll get an email");
     expect(html).not.toContain("cs_test_forged");
   });
 

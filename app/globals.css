@@ -650,6 +650,8 @@
 .ring {
   display: block;
   overflow: visible;
+  /* The class name also matches Tailwind's `ring` utility (a 1 px box-shadow); cancel it. */
+  box-shadow: none;
 }
 .ring-track {
   stroke: var(--ring-track);
@@ -695,6 +697,26 @@
 .dial-seg {
   stroke: var(--color-line);
   stroke-width: 4px;
+}
+/* Live dial: costs ink-muted 4 px, profit teal 8 px; segments fade in over 600 ms
+   (a dasharray draw-in rendered wrong end states in Chrome). */
+.dial-cost,
+.dial-profit {
+  animation: fade-in 600ms var(--e-out) both;
+}
+.dial-cost {
+  stroke: var(--color-ink-muted);
+  stroke-width: 4px;
+}
+.dial-profit {
+  stroke: var(--color-teal);
+  stroke-width: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-cost,
+  .dial-profit {
+    animation: none;
+  }
 }
 
 /* Mirror trace (home hero) */
@@ -1192,6 +1214,35 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton {
+    animation: none;
+  }
+}
+
+/* Calculator provider pay: hourly / percent fields only for their option (4.14). Without :has they stay visible. */
+@supports selector(:has(*)) {
+  .calc-provider [data-show-for] {
+    display: none;
+  }
+  .calc-provider:has(input[value="hourly"]:checked) [data-show-for="hourly"],
+  .calc-provider:has(input[value="percent"]:checked) [data-show-for="percent"] {
+    display: grid;
+  }
+}
+
+/* Quiz answers (4.15): selected = 2 px teal border + paper fill; question change crossfades. */
+.quiz-option:has(input:checked) {
+  border: 2px solid var(--color-teal);
+  background-color: var(--color-paper);
+}
+.quiz-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+.quiz-step:not([hidden]) {
+  animation: fade-in 180ms var(--e-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-step:not([hidden]) {
     animation: none;
   }
 }
