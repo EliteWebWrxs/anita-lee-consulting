@@ -77,7 +77,7 @@ Legal, licensing and financial content is marked for Anita's review.
 
 ## Stack
 
-Next.js App Router (16.2.4 in this repo; read `node_modules/next/dist/docs/` before writing code), strict TypeScript, Sanity, Vercel. Supabase only for member accounts, course access and progress.
+Next.js App Router (16.5.0 in this repo, upgraded from 16.2.4 for security advisories; read `node_modules/next/dist/docs/` before writing code), strict TypeScript, Sanity, Vercel. Supabase only for member accounts, course access and progress.
 
 ## Design
 
