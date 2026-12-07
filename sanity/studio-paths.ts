@@ -1,7 +1,2 @@
-/** Embedded Studio mount point and per-workspace base paths. */
+/** Single embedded Studio for every content type. */
 export const STUDIO_BASE_PATH = "/studio";
-
-export const STUDIO_PATHS = {
-  website: `${STUDIO_BASE_PATH}/website`,
-  courses: `${STUDIO_BASE_PATH}/courses`,
-} as const;

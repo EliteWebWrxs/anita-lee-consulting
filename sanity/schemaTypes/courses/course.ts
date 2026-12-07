@@ -3,10 +3,8 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { mailchimpTagField, needsReviewField, slugField } from "../fields";
 
 /**
- * Lives in the PRIVATE courses dataset with its modules and lessons, so the
- * ordered module references are real references (cross-dataset references
- * need an Enterprise plan). The public site reads ONLY the sales fields of
- * this document, server-side, with a token. See docs/sanity.md.
+ * Course, module and lesson references all live in production. Public pages
+ * receive only sales fields; paid lesson reads require member entitlement.
  */
 export const course = defineType({
   name: "course",

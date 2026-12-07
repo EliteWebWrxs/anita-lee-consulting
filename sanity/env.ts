@@ -15,14 +15,12 @@ export const PLACEHOLDER_PROJECT_ID = "placeholder";
 export interface SanityEnvInput {
   projectId?: string;
   dataset?: string;
-  coursesDataset?: string;
   apiVersion?: string;
 }
 
 export interface SanityEnv {
   projectId: string;
   dataset: string;
-  coursesDataset: string;
   apiVersion: string;
   isConfigured: boolean;
 }
@@ -40,7 +38,6 @@ export function readSanityEnv(input: SanityEnvInput): SanityEnv {
   return {
     projectId: isConfigured ? projectId : PLACEHOLDER_PROJECT_ID,
     dataset: input.dataset?.trim() || "production",
-    coursesDataset: input.coursesDataset?.trim() || "courses",
     apiVersion: input.apiVersion?.trim() || DEFAULT_API_VERSION,
     isConfigured,
   };
@@ -49,6 +46,5 @@ export function readSanityEnv(input: SanityEnvInput): SanityEnv {
 export const sanityEnv = readSanityEnv({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-  coursesDataset: process.env.NEXT_PUBLIC_SANITY_COURSES_DATASET,
   apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
 });

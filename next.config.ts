@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
     qualities: [85],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
+  async redirects() {
+    return [
+      { source: "/studio/website/:path*", destination: "/studio/:path*", permanent: false },
+      { source: "/studio/courses/:path*", destination: "/studio/:path*", permanent: false },
+    ];
+  },
   async headers() {
     return [
       ...NOINDEX_PATH_PREFIXES.flatMap((prefix) => [

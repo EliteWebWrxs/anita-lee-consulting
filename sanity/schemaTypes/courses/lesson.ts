@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { needsReviewField, slugField } from "../fields";
 
 /**
- * PAID CONTENT. Lives only in the private courses dataset.
+ * PAID CONTENT. Lives only in the shared dataset.
  * - `body`, `video` and `downloads` are only read server-side after an
  *   entitlement check.
  * - `video.videoId` is an id on the video host, never a playable public URL;

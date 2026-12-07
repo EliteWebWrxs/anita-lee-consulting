@@ -8,7 +8,7 @@ import { isMuxPlaybackId, muxSigningConfig, signMuxToken } from "@/lib/mux/token
  *
  * Contract: call ONLY after has_course_access passed for the member's own
  * session (resolveMemberLesson does this for the lesson page). Reads the
- * playback id from the private dataset server-side and returns short-lived
+ * playback id from the shared dataset server-side and returns short-lived
  * tokens bound to that one playback id. Never returns the signing key or a
  * reusable public URL.
  */

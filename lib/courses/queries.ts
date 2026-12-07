@@ -1,7 +1,7 @@
 import { IMAGE_FIELDS, richTextProjection, SEO_FIELDS } from "../content/fragments";
 
 /**
- * Queries for the PRIVATE courses dataset. Two kinds, kept apart on purpose:
+ * Queries for the shared production dataset. Two kinds, kept apart on purpose:
  *
  * PUBLIC_* : explicit allow-lists of sales and outline fields. Never `...`,
  *            never lesson `body`, `video` or `downloads`, never asset URLs of

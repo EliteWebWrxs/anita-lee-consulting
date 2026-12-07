@@ -6,7 +6,6 @@ describe("readSanityEnv", () => {
     expect(readSanityEnv({})).toEqual({
       projectId: PLACEHOLDER_PROJECT_ID,
       dataset: "production",
-      coursesDataset: "courses",
       apiVersion: DEFAULT_API_VERSION,
       isConfigured: false,
     });

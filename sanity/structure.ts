@@ -2,10 +2,10 @@ import { CogIcon } from "@sanity/icons/Cog";
 import type { StructureResolver } from "sanity/structure";
 import { SITE_SETTINGS_ID } from "./schemaTypes/documents/siteSettings";
 
-/** Desk structure for the public "website" workspace. */
-export const websiteStructure: StructureResolver = (S) =>
+/** All content in one Studio and one dataset. */
+export const studioStructure: StructureResolver = (S) =>
   S.list()
-    .title("Website")
+    .title("Anita Lee Consulting")
     .items([
       S.listItem()
         .title("Site settings")
@@ -28,13 +28,7 @@ export const websiteStructure: StructureResolver = (S) =>
       S.documentTypeListItem("event").title("Events"),
       S.divider(),
       S.documentTypeListItem("redirect").title("Redirects"),
-    ]);
-
-/** Desk structure for the private "courses" workspace. */
-export const coursesStructure: StructureResolver = (S) =>
-  S.list()
-    .title("Courses")
-    .items([
+      S.divider(),
       S.documentTypeListItem("course").title("Courses"),
       S.documentTypeListItem("module").title("Modules"),
       S.documentTypeListItem("lesson").title("Lessons"),

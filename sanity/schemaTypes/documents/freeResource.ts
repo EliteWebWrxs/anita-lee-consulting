@@ -4,7 +4,7 @@ import { mailchimpTagField, needsReviewField, slugField } from "../fields";
 
 /**
  * Lead magnet with its own no-navigation landing page and thank-you page.
- * Delivery files here are FREE and live in the public dataset, so their CDN
+ * Delivery files here are FREE and live in the shared dataset, so their CDN
  * URLs are public by design. Never put paid material here.
  */
 export const freeResource = defineType({

@@ -7,7 +7,7 @@ import { isArrayKey, isPublishedSanityId } from "./ids";
  * Paid lesson downloads (docs/sanity.md, option A). The handler:
  * 1. checks the member's session and has_course_access for a course that
  *    contains the lesson,
- * 2. only then reads the file's CDN URL from the private dataset,
+ * 2. only then reads the file's CDN URL from the shared dataset,
  * 3. streams the file from the server. The CDN URL never reaches the browser.
  *
  * Dependencies are injected so the access rules can be unit-tested.

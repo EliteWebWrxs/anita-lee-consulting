@@ -5,7 +5,7 @@
  * the access it grants:
  *  - Challenge: price ids from env (STRIPE_PRICE_CHALLENGE_GA / _VIP).
  *    GA $97 / VIP $197 per the brief are set on the Stripe prices, not here.
- *  - Courses: `stripePriceId` on the course document in the PRIVATE Sanity
+ *  - Courses: `stripePriceId` on the course document in the shared Sanity
  *    dataset, read server-side (lib/stripe/prices.ts).
  *  - Digital products: STRIPE_DIGITAL_PRODUCTS = "key=price_x,key2=price_y".
  *

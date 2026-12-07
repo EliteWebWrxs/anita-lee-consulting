@@ -65,3 +65,15 @@ export const coursesResolve: Resolve = {
     }),
   },
 };
+
+/** Public website and course sales-page previews share one Studio. */
+export const studioResolve: Resolve = {
+  mainDocuments: defineDocuments([
+    { route: routes.home(), filter: `_id == *[_id == "${SITE_SETTINGS_ID}"][0].homePage._ref` },
+    { route: routes.post(":slug"), filter: `_type == "post" && slug.current == $slug` },
+    { route: routes.freeResource(":slug"), filter: `_type == "freeResource" && slug.current == $slug` },
+    { route: routes.page(":slug"), filter: `_type == "page" && slug.current == $slug` },
+    { route: routes.course(":slug"), filter: `_type == "course" && slug.current == $slug` },
+  ]),
+  locations: { ...websiteResolve.locations, ...coursesResolve.locations },
+};

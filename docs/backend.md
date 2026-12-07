@@ -8,14 +8,14 @@ For the marketing site, no: Sanity is enough. For the member area, yes. Purchase
 
 | Lives in Supabase | Lives in Sanity | Lives in Stripe |
 |---|---|---|
-| auth users, profiles, admins | courses, modules, lessons (private `courses` dataset) | products, prices, payments, refunds, disputes, subscriptions |
+| auth users, profiles, admins | courses, modules, lessons (shared `production` dataset) | products, prices, payments, refunds, disputes, subscriptions |
 | orders (mirror of Checkout Sessions), entitlements, claim tokens | course `stripePriceId` (which price unlocks which course) | receipts, Customer Portal |
 | lesson progress, resume pointer | lesson text, Mux video ids, downloads | |
 | webhook idempotency, outbox, analytics dedupe, access audit log | | |
 
 **Course and lesson keys.** Supabase references Sanity by the **published document `_id`** (`course_key`, `lesson_key`), not the slug. Slugs change (with a redirect) and `_id`s don't. Constraints reject `drafts.` and `versions.` ids. A Sanity id like `course-practice-launch` or a UUID both pass the format `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`.
 
-**Deviation from integrations.md.** That doc asked for a `products` table (price -> courses). It is **not** created. The Sanity `course` document already stores `stripePriceId`, so a second mapping in Supabase would be a second source of truth for Anita to keep in sync. The webhook resolves each paid line item's `price.id` with a server-side, published-perspective query on the courses dataset: `*[_type == "course" && stripePriceId in $priceIds]{_id}`. If a price matches no course, the handler returns 500 so Stripe retries (for up to 3 days) while Anita fixes the course. The order then shows as "paid, not granted" in admin.
+**Deviation from integrations.md.** That doc asked for a `products` table (price -> courses). It is **not** created. The Sanity `course` document already stores `stripePriceId`, so a second mapping in Supabase would be a second source of truth for Anita to keep in sync. The webhook resolves each paid line item's `price.id` with a server-side, published-perspective query on the production dataset: `*[_type == "course" && stripePriceId in $priceIds]{_id}`. If a price matches no course, the handler returns 500 so Stripe retries (for up to 3 days) while Anita fixes the course. The order then shows as "paid, not granted" in admin.
 
 ## 2. Tables
 
@@ -117,7 +117,7 @@ plus `stripe_events where status in ('received','failed') and received_at < now(
 ## 6. How the Next.js server checks access
 
 One rule: **every** paid read goes through `has_course_access` with the **member's own session** (the cookie-based server client and publishable key), on the server, immediately before:
-- fetching lesson body / video id / download refs from the private Sanity dataset,
+- fetching lesson body / video id / download refs from the shared production dataset,
 - signing a Mux playback JWT,
 - streaming a download (or creating a signed Storage URL).
 

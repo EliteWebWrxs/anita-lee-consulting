@@ -4,9 +4,9 @@ import { sanityEnv } from "@/sanity/env";
 import { client } from "@/sanity/lib/client";
 
 /**
- * Enables draft mode for the Website workspace's Presentation tool. The
+ * Enables draft mode for the Studio's Presentation tool. The
  * request is validated against a short-lived secret that the Studio stores in
- * the public dataset; the token is needed to read it and stays server-side.
+ * the shared dataset; the token is needed to read it and stays server-side.
  */
 const token = process.env.SANITY_API_READ_TOKEN;
 

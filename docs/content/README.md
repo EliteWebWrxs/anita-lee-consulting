@@ -98,7 +98,7 @@ Marker counts in `docs/content/` (lines containing a marker, excluding this READ
 - [ ] 40. Reply time for contact and speaking messages
 - [x] 41. Phone 656-264-3331 confirmed 2026-12-07. Display “Call Anita” as a tap-to-call link; do not display the digits.
 - [ ] 42. Live Instagram, Facebook and LinkedIn URLs
-- [ ] 43. Sending address and reply-to address for emails
+- [x] 43. Website sender: Anita Lee Consulting Website <website@elitewebwrxs.com>; default reply-to and business notification inbox: info@anitaleeconsulting.com. Configured 2026-12-07; elitewebwrxs.com is already verified in Resend.
 - [ ] 44. Your preferred response time for "bought with a different email" requests
 
 ### Email list

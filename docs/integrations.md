@@ -442,7 +442,7 @@ Supabase and Sanity variables are defined by their own docs (supabase-architect 
 
 1. **Legal pages (not in scope list):** privacy policy, terms of sale and a **refund policy** are needed before taking payments or collecting emails (Stripe, Mailchimp and consent rules). The refund policy also decides the partial-refund and missed-installment rules in section 3. Q10: a lawyer or Anita should supply them, and we only lay out the pages.
 2. **Sales tax on digital goods/courses:** varies by US state. Ask Anita's accountant whether to enable Stripe Tax (+0.5%). Not in scope.
-3. **Sanity plan:** the Free plan has **public datasets only**, so paid lesson text in Sanity would be readable through the public API. This needs **Sanity Growth ($15/seat/mo)** for a private dataset, and that cost is in the table. Decision belongs to whoever owns the Sanity setup.
+3. **Sanity plan:** the Free plan has **public datasets only**, so paid lesson text in Sanity would be readable through the public API. This needs **Sanity Growth ($15/seat/mo)** to make the single production dataset private before publishing paid lessons. The one-dataset configuration itself does not upgrade the plan.
 4. **Paid downloads:** Sanity file assets are served from a **public CDN URL even in a private dataset** (unguessable but shareable). Protected downloads need either Sanity Media Library private assets with signed URLs (check the plan) or a **private Supabase Storage bucket** with short-lived signed URLs. The second option widens "Supabase only for accounts/access/progress" slightly. Needs sign-off from supabase-architect and the owner.
 5. **Contact/speaking inquiry storage:** email only by default. Storing inquiries needs a private Sanity dataset or a Supabase table outside its stated scope.
 6. **HIPAA:** no PHI anywhere. Intake and contact help text says so. No BAA is needed if this holds. If Anita ever wants health information collected, that is a different project.
@@ -487,7 +487,7 @@ Packages added: `stripe` 23.2.0 (API version pinned `2026-11-18.endive`), `resen
 
 ### Stripe
 
-- **Checkout** (`startCheckout`): the form posts only `offer` (`challenge:ga`, `challenge:vip`, `course:<slug>`, `product:<key>`) and a random attempt id. The server resolves the price: challenge from `STRIPE_PRICE_CHALLENGE_GA` / `_VIP` (amounts $97 / $197 live on the Stripe prices, never in code), courses from `stripePriceId` on the **published** course doc in the private dataset (course must be `open`), digital products from `STRIPE_DIGITAL_PRODUCTS`. It retrieves the price (must be active; recurring -> `subscription` mode) and creates a hosted session with: `client_reference_id` = Supabase user id when signed in; `customer` (existing) or `customer_email`; `customer_creation: always` (payment mode, so the Billing Portal works); `invoice_creation` (payment mode); `consent_collection.promotions: auto`; metadata `{source: alc-site, offer, course_key, entitlement_keys, ga_client_id, ga_session_id}` (also copied to the PaymentIntent / Subscription); idempotency key `checkout:<attempt>:<offer>`. GA ids are read from the `_ga` / `_ga_<id>` cookies, which exist only after analytics consent.
+- **Checkout** (`startCheckout`): the form posts only `offer` (`challenge:ga`, `challenge:vip`, `course:<slug>`, `product:<key>`) and a random attempt id. The server resolves the price: challenge from `STRIPE_PRICE_CHALLENGE_GA` / `_VIP` (amounts $97 / $197 live on the Stripe prices, never in code), courses from `stripePriceId` on the **published** course doc in production (course must be `open`), digital products from `STRIPE_DIGITAL_PRODUCTS`. It retrieves the price (must be active; recurring -> `subscription` mode) and creates a hosted session with: `client_reference_id` = Supabase user id when signed in; `customer` (existing) or `customer_email`; `customer_creation: always` (payment mode, so the Billing Portal works); `invoice_creation` (payment mode); `consent_collection.promotions: auto`; metadata `{source: alc-site, offer, course_key, entitlement_keys, ga_client_id, ga_session_id}` (also copied to the PaymentIntent / Subscription); idempotency key `checkout:<attempt>:<offer>`. GA ids are read from the `_ga` / `_ga_<id>` cookies, which exist only after analytics consent.
 - **Deviation from section 3:** lookup keys and a `products` table were replaced by `stripePriceId` on the Sanity course (supabase-architect's decision, backend.md section 1) plus env price ids for non-course offers. **Check whether `invoice_creation` adds a Stripe Invoicing fee on her plan**; drop it if Anita doesn't need invoices in the portal.
 - **Challenge and product access** use fixed entitlement keys in `entitlements.course_key`: `challenge-clinician-to-ceo` (GA and VIP) and `challenge-clinician-to-ceo-vip` (VIP only), `product-<key>`. They can gate replays, VIP Q&A or downloads later.
 - **Webhook** `/api/stripe/webhook`: `request.text()` raw body -> `stripe.webhooks.constructEvent` (400 on missing/bad signature, nothing written) -> `stripe_event_begin` (false = duplicate -> 200 no-op) -> re-fetch the object from Stripe -> one RPC -> `stripe_event_finish`. Any error: `finish('failed', code)` and **500** so Stripe retries; 2xx only after the RPC committed. Then the outbox is kicked in `after()` (best effort; cron is the durable path).
@@ -553,7 +553,7 @@ Owner: add the intake questions from section 1 in Cal.com, with the no-PHI help 
 
 ### Mux
 
-`getSignedPlayback(lessonId)` is called by the lesson page only after `resolveMemberLesson` passed `has_course_access`. It reads `video{provider, videoId, durationSeconds}` from the private dataset, requires `provider == "mux"`, and signs three RS256 JWTs with jose (`aud` v / t / s, `sub` = playback id, `kid`, optional `playback_restriction_id`, `exp` = now + length + 2 h). The page renders `LessonVideo` (Mux Player, default controls). Missing keys, no Mux video, or a signing/Sanity error -> "Video is temporarily unavailable. Your progress is saved."; text and downloads still render. Auto-saving position from the player is not wired yet (the manual form remains).
+`getSignedPlayback(lessonId)` is called by the lesson page only after `resolveMemberLesson` passed `has_course_access`. It reads `video{provider, videoId, durationSeconds}` from production, requires `provider == "mux"`, and signs three RS256 JWTs with jose (`aud` v / t / s, `sub` = playback id, `kid`, optional `playback_restriction_id`, `exp` = now + length + 2 h). The page renders `LessonVideo` (Mux Player, default controls). Missing keys, no Mux video, or a signing/Sanity error -> "Video is temporarily unavailable. Your progress is saved."; text and downloads still render. Auto-saving position from the player is not wired yet (the manual form remains).
 
 ### `.env.local`: keys you must add (test values only; never paste them in chat)
 
@@ -605,7 +605,7 @@ GA4_API_SECRET=…
 CRON_SECRET=<32+ random characters>    # e.g. `openssl rand -hex 32`
 NEXT_PUBLIC_SIGNUP_POPUP=off
 ```
-Sanity (`SANITY_COURSES_READ_TOKEN`) and Supabase public keys must also be set for course checkout and webhooks to resolve prices and write access.
+Sanity (`SANITY_API_READ_TOKEN`) and Supabase public keys must also be set for course checkout and webhooks to resolve prices and write access.
 
 ### Local Stripe testing
 
@@ -701,3 +701,15 @@ RLS: members read only their own entitlements/orders. Writes happen only through
 Resource landing submissions notify `CONTACT_INBOX_EMAIL` through Resend and add the visitor to Mailchimp with existing double opt-in and suppression rules. Quiz and calculator results are shared only through their optional follow-up forms, with visible sharing consent. Quiz emails include stage, overall score and suggested focus; calculator emails include monthly revenue, costs and profit. Raw answers and service entries aren't emailed, and numeric results aren't sent to Mailchimp or analytics. No results are saved in the site database.
 
 The existing `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_INBOX_EMAIL` and Mailchimp configuration are required. Both delivery paths are attempted independently after validation and spam checks. Resend uses a hash-based idempotency key for repeat submissions. Resource downloads remain available if either integration fails; the thank-you page distinguishes email notification failures from list failures. Tool forms report a notification failure instead of displaying success. Mailchimp tags can trigger follow-up automations configured in Mailchimp; this change doesn't create those automations.
+
+### Website email identity (2026-12-07)
+
+- Sender: `Anita Lee Consulting Website <website@elitewebwrxs.com>`.
+- Default reply-to: `info@anitaleeconsulting.com`.
+- Contact, speaking, resource follow-up and operational notifications: `info@anitaleeconsulting.com`.
+- Inquiry notifications retain the visitor's email as reply-to so Anita can reply directly.
+- These values must also be added to Vercel's environment before redeploying.
+
+The sender uses the existing verified `elitewebwrxs.com` domain, as requested by the user. No additional DNS verification is required for this sender. The pending `anitaleeconsulting.com` domain added during setup is not used by this configuration.
+
+Authentication emails are sent through Supabase SMTP and mailing-list emails through Mailchimp. Their sender settings are managed in those services; changing the website environment does not update those accounts automatically.

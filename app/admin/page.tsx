@@ -105,7 +105,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
       <section aria-labelledby="grant">
         <h2 className="mb-5 text-[1.375rem] font-semibold" id="grant">Grant access by email</h2>
-        {courses ? <GrantForm courses={courses} returnTo={memberRoutes.admin()} /> : <p>The courses dataset is not configured.</p>}
+        {courses ? <GrantForm courses={courses} returnTo={memberRoutes.admin()} /> : <p>Course content is not connected to Sanity yet.</p>}
       </section>
     </article>
   );

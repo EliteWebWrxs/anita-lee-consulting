@@ -3,7 +3,7 @@ import { sanityEnv } from "@/sanity/env";
 import { sanityFetch } from "@/sanity/lib/live";
 
 /**
- * Reads the PUBLIC dataset through `sanityFetch` (live content, drafts in
+ * Reads the shared dataset through `sanityFetch` (live content, drafts in
  * draft mode). Returns null when Sanity isn't configured, so pages render
  * their [NEEDED] fallbacks instead of crashing.
  */

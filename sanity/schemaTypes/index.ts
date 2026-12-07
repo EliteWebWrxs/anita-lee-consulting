@@ -22,8 +22,8 @@ import { pageSectionTypes } from "./sections";
 
 const sharedObjectTypes = [accessibleImage, seo, link, richText];
 
-/** Schema for the PUBLIC "website" workspace (marketing dataset). */
-export const websiteSchemaTypes = [
+/** All website and course schemas in the single production dataset. */
+export const schemaTypes = [
   ...sharedObjectTypes,
   ...pageSectionTypes,
   homeContent,
@@ -39,7 +39,7 @@ export const websiteSchemaTypes = [
   event,
   freeResource,
   redirect,
+  course,
+  courseModule,
+  lesson,
 ];
-
-/** Schema for the PRIVATE "courses" workspace (paid content dataset). */
-export const coursesSchemaTypes = [...sharedObjectTypes, course, courseModule, lesson];
