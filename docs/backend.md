@@ -194,5 +194,5 @@ No migration drops or rewrites anything, so **none can lose data**. Deleting an 
 2. Apply to the **development** project yourself: `npx supabase@latest link --project-ref <dev-ref>` then `npx supabase@latest db push`. Never push the seed to a hosted project.
 3. Hosted Auth settings (config.jsonc only affects local): **Confirm email ON** (auto-claim depends on it), anonymous sign-ins OFF, Site URL + redirect URLs, custom SMTP (Resend), and a raised email rate limit (integrations.md section 5).
 4. Make Anita an admin (SQL editor, after she signs up): `insert into public.admins (user_id, note) select id, 'Owner' from auth.users where email = '<her email>';`
-5. Env naming: `.env.example` (owned by the app) uses `SUPABASE_SERVICE_ROLE_KEY`, while integrations.md says `SUPABASE_SECRET_KEY`. Pick one. New projects issue `sb_secret_...` keys; either name works as long as it is server-only.
+5. Env naming: decided, `SUPABASE_SECRET_KEY` (matches integrations.md and Supabase's publishable/secret key naming). `.env.example` and `lib/supabase/admin.ts` use it.
 6. Decide: partial-refund policy, subscription/plan grace days, the downloads option (section 8), MFA for admins.

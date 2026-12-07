@@ -13,6 +13,33 @@ export const routes = {
   freeResource: (slug: string) => `/resources/${slug}`,
   coursesIndex: () => "/courses",
   course: (slug: string) => `/courses/${slug}`,
+  thanks: (slug: string) => `/thanks/${slug}`,
+} as const;
+
+/** App-owned member, auth and admin URLs. None of these are indexable. */
+export const memberRoutes = {
+  signIn: (next?: string) => (next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in"),
+  signInCode: (next?: string) => (next ? `/sign-in/code?next=${encodeURIComponent(next)}` : "/sign-in/code"),
+  signInPassword: (next?: string) =>
+    next ? `/sign-in/password?next=${encodeURIComponent(next)}` : "/sign-in/password",
+  resetPassword: () => "/reset-password",
+  resetPasswordUpdate: () => "/reset-password/update",
+  authCallback: () => "/auth/callback",
+  dashboard: () => "/members",
+  course: (courseSlug: string) => `/members/courses/${courseSlug}`,
+  lesson: (courseSlug: string, lessonSlug: string) => `/members/courses/${courseSlug}/${lessonSlug}`,
+  account: () => "/members/account",
+  download: (lessonId: string, downloadKey: string) =>
+    `/api/members/downloads/${encodeURIComponent(lessonId)}/${encodeURIComponent(downloadKey)}`,
+  claim: (token: string) => `/claim/${token}`,
+  admin: () => "/admin",
+  adminMember: (userId: string) => `/admin/members/${userId}`,
+} as const;
+
+/** Free tools with their own pages (docs/seo-plan.md section 2.1). */
+export const TOOL_SLUGS = {
+  calculator: "medspa-profit-calculator",
+  quiz: "practice-ownership-readiness-quiz",
 } as const;
 
 /**
@@ -36,4 +63,6 @@ export const RESERVED_PAGE_SLUGS = [
   "admin",
   "checkout",
   "thanks",
+  "auth",
+  "claim",
 ] as const;
