@@ -33,6 +33,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
                   <li key={profile.url}>
                     <a href={profile.url} className={`${linkClass} gap-2 text-small font-semibold`}>
                       {profile.platform.toLowerCase() === "youtube" && <Icon name="youtube" size={20} />}
+                      {profile.platform.toLowerCase() === "instagram" && <Icon name="instagram" size={20} />}
                       <span>{profile.platform}</span>
                     </a>
                   </li>

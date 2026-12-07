@@ -37,6 +37,13 @@ const PATHS = {
       <path d="M10 9v6l5-3z" fill="currentColor" stroke="none" />
     </>
   ),
+  instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <circle cx="12" cy="12" r="3.75" />
+      <path d="M16.75 7.25v.01" />
+    </>
+  ),
   lock: <path d="M6 10.5h12v9.5H6zM8.5 10.5V8a3.5 3.5 0 017 0v2.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
   dash: <path d="M6 12h12" />,

@@ -296,6 +296,7 @@ docs.push({
   footerText: 'Align·Build·Create',
   socialLinks: [
     { _type: 'socialLink', _key: key(), platform: 'youtube', url: 'https://www.youtube.com/@anitaleeconsulting', active: false },
+    { _type: 'socialLink', _key: key(), platform: 'instagram', url: 'https://www.instagram.com/anitalee_consulting/', active: false },
   ],
 });
 

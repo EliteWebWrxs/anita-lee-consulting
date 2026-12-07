@@ -63,6 +63,7 @@ export const FOOTER_COPY = {
   disclaimerLink: "Read the full disclaimer.",
   privacyChoices: "Your privacy choices",
   youtubeSuffix: "(opens YouTube)",
+  instagramSuffix: "on Instagram",
 } as const;
 
 export const CONSENT_COPY = {

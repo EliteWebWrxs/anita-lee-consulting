@@ -71,6 +71,12 @@ export function SiteHeader({
             >
               {NAV_COPY.bookCall}
             </Link>
+            <Link
+              href={memberRoutes.signIn()}
+              className="hidden min-h-12 items-center whitespace-nowrap text-small font-semibold text-link hover:underline lg:inline-flex"
+            >
+              {NAV_COPY.memberSignIn}
+            </Link>
             <Link href="/book" className={buttonClass({ variant: "secondary", className: "hidden lg:inline-flex" })}>
               {NAV_COPY.bookCall}
             </Link>

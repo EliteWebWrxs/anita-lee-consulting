@@ -41,4 +41,5 @@
 - Email: info@anitaleeconsulting.com
 - Phone: **Call Anita** → `tel:+16562643331`. Number confirmed 2026-12-07; show the call label, not the digits.
 - YouTube: youtube.com/@anitaleeconsulting
-- [NEEDED: live Instagram, Facebook and LinkedIn URLs; show none that aren't live]
+- Instagram: @anitalee_consulting
+- [NEEDED: live Facebook and LinkedIn URLs; show none that aren't live]

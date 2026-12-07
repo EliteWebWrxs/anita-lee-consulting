@@ -71,6 +71,15 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                     </span>
                   </a>
                 </li>
+                <li className="border-b border-line">
+                  <a href={direct.instagram.href} className="flex min-h-14 items-start gap-3 py-3 font-semibold text-teal hover:underline">
+                    <Icon name="instagram" className="mt-0.5" />
+                    <span className="min-w-0">
+                      {direct.instagram.label}
+                      <span className="sr-only"> {FOOTER_COPY.instagramSuffix}</span>
+                    </span>
+                  </a>
+                </li>
                 {isRenderable(direct.social) && (
                   <li className="pt-3"><ContentText text={direct.social} /></li>
                 )}

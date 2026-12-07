@@ -47,8 +47,11 @@ export const LEGAL_LINKS: Link[] = [
   link("Disclaimer", "/disclaimer"),
 ];
 
-/** Social profiles shown when Sanity has none: YouTube only until others are confirmed live (4.2). */
-export const DEFAULT_SOCIAL = [{ platform: "YouTube", url: "https://www.youtube.com/@anitaleeconsulting" }];
+/** Social profiles shown when Sanity has none: only profiles confirmed live (4.2). */
+export const DEFAULT_SOCIAL = [
+  { platform: "YouTube", url: "https://www.youtube.com/@anitaleeconsulting" },
+  { platform: "Instagram", url: "https://www.instagram.com/anitalee_consulting/" },
+];
 
 /** A real, absolute social URL (never "#" or empty). */
 export function isLiveSocialUrl(url: string | null | undefined): url is string {
