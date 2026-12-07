@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#173f47" />
+  <path d="M72 142h1056" stroke="#f5f3f1" stroke-opacity=".2" />
+  <g fill="none" stroke="#c9a15a">
+    <circle cx="94" cy="86" r="20" stroke-width="4" />
+    <circle cx="94" cy="86" r="13" stroke="#f5f3f1" stroke-width="1.5" />
+    <circle cx="935" cy="344" r="176" stroke-width="13" />
+    <circle cx="935" cy="344" r="143" stroke="#f5f3f1" stroke-width="2" />
+  </g>
+  <g fill="#c9a15a">
+    <circle cx="74" cy="86" r="3" />
+    <circle cx="114" cy="86" r="3" />
+    <circle cx="759" cy="344" r="12" />
+    <circle cx="1111" cy="344" r="12" />
+  </g>
+  <text x="138" y="100" fill="#f5f3f1" font-family="Georgia, serif" font-size="40">Anita Lee <tspan font-family="Arial, sans-serif" font-size="21" letter-spacing="4">CONSULTING</tspan></text>
+  <g fill="#f5f3f1" font-family="Georgia, serif" font-size="86">
+    <text x="72" y="264">Align.</text>
+    <text x="72" y="359">Build.</text>
+    <text x="72" y="454">Create.</text>
+  </g>
+  <path d="M72 501h90" stroke="#c9a15a" stroke-width="4" />
+  <text x="72" y="558" fill="#f5f3f1" font-family="Arial, sans-serif" font-size="27">For clinicians building their own businesses.</text>
+</svg>

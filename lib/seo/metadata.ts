@@ -4,6 +4,14 @@ import { SITE_NAME } from "@/lib/site";
 
 const TITLE_SUFFIX = ` | ${SITE_NAME}`;
 const MAX_TITLE_LENGTH = 60;
+const DEFAULT_DESCRIPTION = "Business guidance for clinicians starting, structuring and scaling their own businesses.";
+
+export const DEFAULT_SOCIAL_IMAGE = {
+  url: "/social/anita-lee-consulting.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Anita Lee Consulting. Align. Build. Create. Brass rings on a deep-teal background.",
+};
 
 export const NOINDEX: Metadata["robots"] = { index: false, follow: false };
 
@@ -20,7 +28,7 @@ export function pageMetadata(input: {
   noIndex?: boolean;
 }): Metadata {
   const title = input.seo?.title?.trim() || input.title;
-  const description = input.seo?.description?.trim() || input.description?.trim() || undefined;
+  const description = input.seo?.description?.trim() || input.description?.trim() || DEFAULT_DESCRIPTION;
   const noIndex = Boolean(input.noIndex || input.seo?.noIndex);
   const image = input.seo?.image?.url
     ? [
@@ -28,10 +36,10 @@ export function pageMetadata(input: {
           url: input.seo.image.url,
           width: input.seo.image.width ?? undefined,
           height: input.seo.image.height ?? undefined,
-          alt: input.seo.image.alt ?? undefined,
+          alt: input.seo.image.alt?.trim() || `${title} | ${SITE_NAME}`,
         },
       ]
-    : undefined;
+    : [DEFAULT_SOCIAL_IMAGE];
 
   return {
     title: title.length + TITLE_SUFFIX.length > MAX_TITLE_LENGTH ? { absolute: title } : title,
@@ -39,6 +47,7 @@ export function pageMetadata(input: {
     alternates: input.path && !noIndex ? { canonical: input.path } : undefined,
     robots: noIndex ? NOINDEX : undefined,
     openGraph: { title, description, url: input.path, siteName: SITE_NAME, type: "website", images: image },
+    twitter: { card: "summary_large_image", title, description, images: image },
   };
 }
 

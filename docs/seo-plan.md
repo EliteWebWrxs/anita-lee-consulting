@@ -163,7 +163,7 @@ Limits are guidance: title about 50 to 60 characters, description about 140 to 1
 
 Other metadata rules:
 - One H1 per page, matching the page's main intent and written for humans, not copied from the title tag.
-- Open Graph and Twitter images: one per page type, generated or from Sanity. Provide `og:image` with 1200x630 and alt text.
+- Public pages explicitly emit `twitter:card=summary_large_image`, page-specific titles and descriptions, matching Open Graph metadata, and image alt text through `pageMetadata`. A custom Sanity SEO image overrides the shared branded 1200×630 JPEG at `/social/anita-lee-consulting.jpg`; its editable source is the adjacent SVG. No Twitter handle is invented. Set `NEXT_PUBLIC_SITE_URL` to the real public origin in Vercel before building so crawler image URLs and canonical URLs resolve correctly. Verify with Twitterbot server HTML after deployment; localhost previews cannot be fetched by X.
 - `metadataBase` set to the production origin. All canonicals and OG URLs absolute.
 - Duplicate titles or descriptions across indexable pages are a launch-blocker in the crawl.
 - Do not use the current boilerplate ("Home - Anita Lee Consulting", `Strategic Insight for Growth and Leadership`) as description text. The live homepage meta description is a scrape of body text.
